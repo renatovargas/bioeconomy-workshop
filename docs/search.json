@@ -4,14 +4,14 @@
     "href": "tool.html",
     "title": "Bioeconomy Tool",
     "section": "",
-    "text": "Explore Argentina’s 2018–2023 supply and use tables, compare bioeconomy indicators, and see how reclassifying products or activities affects the results.\nOpen the local app"
+    "text": "Explore Argentina’s 2018–2023 supply and use tables, compare bioeconomy indicators, and see how reclassifying products or activities affects the results.\nOpen the app\nThe app opens with any scenario included in the workshop link."
   },
   {
     "objectID": "tool.html#run-the-app-locally",
     "href": "tool.html#run-the-app-locally",
     "title": "Bioeconomy Tool",
     "section": "Run the app locally",
-    "text": "Run the app locally\nClone the English Shiny tool and install the R packages listed in its README. From the tool repository, start the app on port 3838.\nRscript -e 'shiny::runApp(host = \"127.0.0.1\", port = 3838)'\nThe link above opens the app and applies any scenario included in the workshop link."
+    "text": "Run the app locally\nClone the English Shiny tool and install the R packages listed in its README. From the tool repository, start the app on port 3838.\nRscript -e 'shiny::runApp(host = \"127.0.0.1\", port = 3838)'\nOpen the local app."
   },
   {
     "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#three-questions-guide-this-session",

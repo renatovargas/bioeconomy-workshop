@@ -8,11 +8,10 @@ Explore Argentina’s 2018–2023 supply and use tables, compare bioeconomy indi
 ```{r}
 #| echo: false
 #| results: asis
-deployed <- Sys.getenv("WORKSHOP_TOOL_URL")
-app_url <- if (nzchar(deployed)) deployed else "http://127.0.0.1:3838/"
+app_url <- Sys.getenv("WORKSHOP_TOOL_URL", unset = yaml::read_yaml("_quarto.yml")[["workshop-tool-url"]])
 cat(as.character(htmltools::tags$a(
   id = "open-tool", class = "btn btn-primary", href = app_url,
-  if (nzchar(deployed)) "Open the app" else "Open the local app"
+  "Open the app"
 )))
 ```
 
@@ -27,6 +26,8 @@ cat(as.character(htmltools::tags$a(
 </script>
 ```
 
+The app opens with any scenario included in the workshop link.
+
 ## Run the app locally
 
 Clone the [English Shiny tool](https://github.com/renatovargas/bioeconomy-workshop-tool) and install the R packages listed in its README. From the tool repository, start the app on port 3838.
@@ -35,4 +36,4 @@ Clone the [English Shiny tool](https://github.com/renatovargas/bioeconomy-worksh
 Rscript -e 'shiny::runApp(host = "127.0.0.1", port = 3838)'
 ```
 
-The link above opens the app and applies any scenario included in the workshop link.
+[Open the local app](http://127.0.0.1:3838/).

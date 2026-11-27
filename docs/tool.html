@@ -153,7 +153,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="./tool.html" aria-current="page"> 
+    <a class="nav-link" href="https://renatovargas-bioeconomy-workshop.share.connect.posit.cloud/" target="_blank"> <i class="bi bi-box-arrow-up-right" role="img">
+</i> 
 <span class="menu-text">Tool</span></a>
   </li>  
 </ul>
@@ -192,7 +193,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Explore Argentina’s 2018–2023 supply and use tables, compare bioeconomy indicators, and see how reclassifying products or activities affects the results.</p>
-<p><a id="open-tool" class="btn btn-primary" href="http://127.0.0.1:3838/">Open the local app</a></p>
+<p><a id="open-tool" class="btn btn-primary" href="https://renatovargas-bioeconomy-workshop.share.connect.posit.cloud/">Open the app</a></p>
 <script>
   const appLink = document.getElementById("open-tool");
   const appURL = new URL(appLink.href);
@@ -201,11 +202,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
   appLink.href = appURL.href;
 </script>
+<p>The app opens with any scenario included in the workshop link.</p>
 <section id="run-the-app-locally" class="level2">
 <h2 class="anchored" data-anchor-id="run-the-app-locally">Run the app locally</h2>
 <p>Clone the <a href="https://github.com/renatovargas/bioeconomy-workshop-tool">English Shiny tool</a> and install the R packages listed in its README. From the tool repository, start the app on port 3838.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'shiny::runApp(host = "127.0.0.1", port = 3838)'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The link above opens the app and applies any scenario included in the workshop link.</p>
+<p><a href="http://127.0.0.1:3838/">Open the local app</a>.</p>
 
 
 </section>

@@ -23,6 +23,7 @@ project:
     - .nojekyll
 
 lang: en-US
+workshop-tool-url: &workshop-tool-url https://renatovargas-bioeconomy-workshop.share.connect.posit.cloud/
 
 website:
   title: "Bioeconomy Workshop"
@@ -40,8 +41,10 @@ website:
       - href: about.qmd
         text: About
     right:
-      - href: tool.qmd
+      - href: *workshop-tool-url
         text: Tool
+        icon: box-arrow-up-right
+        target: _blank
   sidebar:
     - title: Materials
       style: docked

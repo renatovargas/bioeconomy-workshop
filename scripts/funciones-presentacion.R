@@ -583,7 +583,7 @@ lamina_lookup <- function(scn, a,
 
 # Shiny Tool
 # --------------------
-URL_HERRAMIENTA <- Sys.getenv("WORKSHOP_TOOL_URL", unset = "../../tool.html")
+URL_HERRAMIENTA <- Sys.getenv("WORKSHOP_TOOL_URL", unset = yaml::read_yaml("_quarto.yml")[["workshop-tool-url"]])
 
 # Link to the tool with a scenario: changes = list(p = c(cod = cat), a = c (cod = Cat)
 enlace_herramienta <- function(tab = "Reclasificar", p = NULL, a = NULL, anio = NULL) {

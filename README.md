@@ -24,4 +24,4 @@ The site is rendered to `docs/` for GitHub Pages. The committed RDS files are su
 
 ## Shiny tool link
 
-The workshop’s tool page links to a local Shiny app on port 3838 by default. Once the English app is hosted, set `WORKSHOP_TOOL_URL` to its public URL when you run `quarto render`. Links from the exercises retain the selected year and reclassification scenario.
+The Tool tab, launch page, and exercises use the Posit Connect Cloud URL in `_quarto.yml`. Links from the exercises retain the selected year and reclassification scenario. When previewing another app instance, set `WORKSHOP_TOOL_URL` before rendering to override the launch page and exercise links.
