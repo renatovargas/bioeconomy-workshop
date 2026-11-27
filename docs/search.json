@@ -424,7 +424,7 @@
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "About this site\nThe workshop applies the method from two publications in ECLAC’s Natural Resources and Development series to Argentina’s supply and use tables.\n\n\nAuthors\nRenato Vargas, economist and data analyst, prepared the workshop. He developed the first presentation with Andrés Mondaini and Adrián Rodríguez of ECLAC.\n\n\nHow to cite\nFor the method:\n\nVargas, R., Mondaini, A., & Rodríguez, A. G. (2023). Cuentas satélite de bioeconomía para 13 países de América Latina y el Caribe: Metodología y resultados [Bioeconomy satellite accounts for 13 Latin American and Caribbean countries: Methodology and results]. Natural Resources and Development Series No. 219 (LC/TS.2023/138). Economic Commission for Latin America and the Caribbean.\n\n\nVargas, R., Alvarado, I., Rodríguez, M., Rodríguez, A., & Wander, P. (2022). Cuenta satélite de bioeconomía para Costa Rica: Propuesta metodológica y aplicación práctica [Bioeconomy satellite account for Costa Rica: Methodological proposal and practical application]. Natural Resources and Development Series No. 214 (LC/TS.2022/223). Economic Commission for Latin America and the Caribbean.\n\nFor the results for Argentina:\n\nVargas, R. (2026). Bioeconomy in Argentina’s national accounts: Public policy insights from the 2018–2023 supply and use tables. Bioeconomy Workshop.\n\n\n\nSources and responsibility\nINDEC publishes the supply and use tables. The author’s estimates for 2019–2023 are unofficial and have received no review from INDEC or ECLAC. The 2018 results reproduce ECLAC’s estimates when calculated with the original classification. The workshop assigns local activity 050, Fishing, to section A and the bioeconomy, raising estimated bioeconomy value added slightly in every year.\nThe policy options are presented for discussion. The author is responsible for the views and any errors or omissions in the materials."
+    "text": "Renato Vargas is an independent economist, data scientist, and technical writer. He uses R and Python to help organizations analyze economic, environmental, and social issues. His work on national accounts includes co-authoring ECLAC studies that developed and applied methods for measuring the bioeconomy in Costa Rica and across 13 Latin American and Caribbean countries.\n\nContact on LinkedIn\nrenatovargas.com\n\n\n\n\n\n\n\n\n\nECLAC · 2023 · In Spanish\n\nThe accounting method and comparative results for 13 countries.\n\n\n\n\n\n\n\nECLAC · 2022 · In Spanish\n\nA methodological proposal and its application to Costa Rica’s supply and use tables."
   },
   {
     "objectID": "index.html",
@@ -995,5 +995,26 @@
     "title": "From findings to public policy",
     "section": "",
     "text": "Thank you\nrenatovargas.com"
+  },
+  {
+    "objectID": "about.html#about-the-workshop",
+    "href": "about.html#about-the-workshop",
+    "title": "About",
+    "section": "About the workshop",
+    "text": "About the workshop\nThe workshop applies the method from two publications in ECLAC’s Natural Resources and Development series to Argentina’s supply and use tables.\nRenato Vargas prepared the workshop and developed the first presentation with Andrés Mondaini and Adrián Rodríguez of ECLAC."
+  },
+  {
+    "objectID": "about.html#how-to-cite",
+    "href": "about.html#how-to-cite",
+    "title": "About",
+    "section": "How to cite",
+    "text": "How to cite\nFor the method:\n\nVargas, R., Mondaini, A., & Rodríguez, A. G. (2023). Cuentas satélite de bioeconomía para 13 países de América Latina y el Caribe: Metodología y resultados [Bioeconomy satellite accounts for 13 Latin American and Caribbean countries: Methodology and results]. Natural Resources and Development Series No. 219 (LC/TS.2023/138). Economic Commission for Latin America and the Caribbean.\n\n\nVargas, R., Alvarado, I., Rodríguez, M., Rodríguez, A., & Wander, P. (2022). Cuenta satélite de bioeconomía para Costa Rica: Propuesta metodológica y aplicación práctica [Bioeconomy satellite account for Costa Rica: Methodological proposal and practical application]. Natural Resources and Development Series No. 214 (LC/TS.2022/223). Economic Commission for Latin America and the Caribbean.\n\nFor the results for Argentina:\n\nVargas, R. (2026). Bioeconomy in Argentina’s national accounts: Public policy insights from the 2018–2023 supply and use tables. Bioeconomy Workshop."
+  },
+  {
+    "objectID": "about.html#sources-and-responsibility",
+    "href": "about.html#sources-and-responsibility",
+    "title": "About",
+    "section": "Sources and responsibility",
+    "text": "Sources and responsibility\nINDEC publishes the supply and use tables. The author’s estimates for 2019–2023 are unofficial and have received no review from INDEC or ECLAC. The 2018 results reproduce ECLAC’s estimates when calculated with the original classification. The workshop assigns local activity 050, Fishing, to section A and the bioeconomy, raising estimated bioeconomy value added slightly in every year.\nThe policy options are presented for discussion. The author is responsible for the views and any errors or omissions in the materials."
   }
 ]

@@ -1,16 +1,24 @@
 ---
 title: "About"
+toc: false
 ---
 
-# About this site
+```{r}
+#| echo: false
+source("scripts/about-content.R")
+workshop_about(
+  "slides/01-bioeconomia-cuentas-nacionales/images/paste-40.png",
+  "slides/01-bioeconomia-cuentas-nacionales/images/paste-25.png"
+)
+```
+
+## About the workshop
 
 The workshop applies the method from two publications in ECLAC’s *Natural Resources and Development* series to Argentina’s supply and use tables.
 
-# Authors
+Renato Vargas prepared the workshop and developed the first presentation with Andrés Mondaini and Adrián Rodríguez of ECLAC.
 
-Renato Vargas, economist and data analyst, prepared the workshop. He developed the first presentation with Andrés Mondaini and Adrián Rodríguez of ECLAC.
-
-# How to cite
+## How to cite
 
 For the method:
 
@@ -22,7 +30,7 @@ For the results for Argentina:
 
 > Vargas, R. (2026). *Bioeconomy in Argentina’s national accounts: Public policy insights from the 2018–2023 supply and use tables*. Bioeconomy Workshop.
 
-# Sources and responsibility
+## Sources and responsibility
 
 INDEC publishes the supply and use tables. The author’s estimates for 2019–2023 are unofficial and have received no review from INDEC or ECLAC. The 2018 results reproduce ECLAC’s estimates when calculated with the original classification. The workshop assigns local activity 050, Fishing, to section A and the bioeconomy, raising estimated bioeconomy value added slightly in every year.
 
