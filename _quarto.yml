@@ -1,0 +1,72 @@
+project:
+  type: website
+  output-dir: docs
+  execute-dir: project
+  render:
+    - "*.qmd"
+    - "materiales/**/*.qmd"
+    - "slides/**/*.qmd"
+    - "!refs/"
+  resources:
+    - data/indec-cou/
+    - data/bd/ARG_SCN_BD_2023.xlsx
+    - data/config/
+    - data/reference/
+    - slides/01-bioeconomia-cuentas-nacionales/regional-2018.csv
+    - data/salidas/ARG_cuadros_bioeconomia_2023.xlsx
+    - scripts/01-procesar-cou-argentina.R
+    - scripts/02-cuadros-y-resultados.R
+    - scripts/funciones-presentacion.R
+    - scripts/categorias.R
+    - scripts/english-labels.R
+    - assets/
+    - .nojekyll
+
+lang: en-US
+
+website:
+  title: "Bioeconomy Workshop"
+  description: "Thematic bioeconomy accounts using Argentina’s supply and use tables"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: materiales/index.qmd
+        text: Materials
+      - href: materiales/clasificacion.qmd
+        text: Classification
+      - href: materiales/descargas.qmd
+        text: Downloads
+      - href: about.qmd
+        text: About
+    right:
+      - href: tool.qmd
+        text: Tool
+  sidebar:
+    - title: Materials
+      style: docked
+      search: false
+      contents:
+        - text: "Materials"
+          href: materiales/index.qmd
+        - section: Presentations
+          contents:
+            - materiales/presentaciones/01-bioeconomia-cuentas-nacionales.qmd
+            - materiales/presentaciones/02-cuadros-oferta-utilizacion.qmd
+            - materiales/presentaciones/03-hallazgos-politica-publica.qmd
+        - section: Documents
+          contents:
+            - text: "The bioeconomy and public policy in Argentina"
+              href: materiales/documentos/bioeconomia-argentina-politica-publica/index.qmd
+        - text: "Classification of products and activities"
+          href: materiales/clasificacion.qmd
+        - text: "Downloads and scripts"
+          href: materiales/descargas.qmd
+
+format:
+  html:
+    theme:
+      - cosmo
+      - styles.scss
+    css: styles.css
+    toc: true

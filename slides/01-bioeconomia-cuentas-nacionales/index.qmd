@@ -1,0 +1,675 @@
+---
+title: "National accounting and the bioeconomy"
+subtitle: "A practical look at the system of national accounts, with the case of Argentina"
+author:
+  - name: "Renato Vargas"
+    affiliations:
+      - name: Economist / Data Analyst
+  - name: "Andrés Mondaini"
+    affiliations:
+      - name: ECLAC
+  - name: "Adrián Rodríguez"
+    affiliations:
+      - name: ECLAC
+lang: en-US
+bibliography: ../refs.bib
+csl: ../../assets/apa.csl
+format:
+  revealjs:
+    theme: [simple, ../pstyles.scss]
+    width: 1280
+    height: 720
+    margin: 0.05
+    slide-number: true
+    hash: true
+    footer: "National accounting and the bioeconomy"
+    title-slide-attributes:
+      data-background-gradient: "linear-gradient(125deg, #0B4A3A 0%, #0F7B5F 65%, #C27C0E 135%)"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+source("scripts/funciones-presentacion.R")
+r <- readRDS("data/salidas/resultados.rds")
+scn <- readRDS("data/bd/arg_scn.rds")
+A <- r$anio
+anios <- sort(unique(scn$Año))
+periodo <- paste0(min(anios), "–", max(anios))
+s_a <- r$series |> filter(Año == A, Bio == "Bioeconomía")
+arg <- function(k) pct(s_a$pct[s_a$Componente == k])
+m <- r$mult
+md <- r$medidas |> filter(Año == A)
+n_muy <- sum(m$Grupo == "1. Muy alta")
+mitad <- ceiling(n_muy / 2)
+regional <- read.csv("slides/01-bioeconomia-cuentas-nacionales/regional-2018.csv", check.names = FALSE)
+regional_chart <- function(indicator) {
+  d <- filter(regional, .data$indicator == .env$indicator)
+  categories <- c("Bioeconomy", "Extended bioeconomy", "Outside the bioeconomy")
+  d <- d |>
+    mutate(economy = factor(economy, levels = economy)) |>
+    pivot_longer(all_of(categories), names_to = "category", values_to = "share", values_drop_na = TRUE) |>
+    mutate(category = factor(category, levels = categories))
+  stacked <- !indicator %in% c("implicit-tax-rate", "capital-formation")
+  chart_colors <- setNames(c("#28609B", "#AF620D", "#A7B0B4"), categories)
+  bar_position <- if (stacked) position_fill(reverse = TRUE) else position_dodge(width = 0.88)
+  label_position <- if (stacked) position_fill(vjust = 0.5, reverse = TRUE) else bar_position
+  ggplot(d, aes(economy, share, fill = category)) +
+    geom_col(position = bar_position, width = 0.84) +
+    geom_text(aes(label = paste0(num(share, 1), "%"), color = category),
+              position = label_position, vjust = if (stacked) 0.5 else -0.3,
+              size = if (indicator == "implicit-tax-rate") 2.55 else 3.1, show.legend = FALSE) +
+    scale_fill_manual(values = chart_colors) +
+    scale_color_manual(values = setNames(if (stacked) c("white", "white", "#1F2A2E") else rep("#1F2A2E", 3), categories)) +
+    scale_y_continuous(labels = \(x) paste0(if (stacked) 100 * x else x, "%"), expand = expansion(mult = c(0, 0.09))) +
+    labs(x = NULL, y = NULL) +
+    tema_bio(16)
+}
+```
+
+## Bioeconomic products in the economy
+
+::: {.cifras style="--col:4;"}
+::: {.cifra}
+[`r arg("Producción")`]{.n}
+[of production at basic prices]{.t}
+[Regional average: 17.2%]{.p}
+:::
+::: {.cifra}
+[`r arg("Consumo intermedio")`]{.n}
+[of inputs from all industries]{.t}
+[Regional average: 18.6%]{.p}
+:::
+::: {.cifra}
+[`r arg("Importaciones")`]{.n}
+[of imports]{.t}
+[Regional average: 12.5%]{.p}
+:::
+::: {.cifra}
+[`r arg("Exportaciones")`]{.n}
+[of exports]{.t}
+[Regional average: 28.6%]{.p}
+:::
+::: {.cifra .ambar}
+[`r arg("Impuestos menos subvenciones")`]{.n}
+[of net product taxes]{.t}
+[Regional average: 24.5%]{.p}
+:::
+::: {.cifra .ambar}
+[`r arg("Consumo final")`]{.n}
+[of final consumption]{.t}
+[Regional average: 24.9%]{.p}
+:::
+::: {.cifra .ambar}
+[`r arg("Formación bruta de capital")`]{.n}
+[gross capital formation]{.t}
+[Regional average: 3.7%]{.p}
+:::
+::: {.cifra .azul}
+[Argentina, `r A`]{.n style="font-size:1.05em;"}
+[Large figures: own production with the INDEC SUT. Average of 13 countries: @vargas2023.]{.t}
+:::
+:::
+
+# Definitions {.seccion background-color="#0B4A3A"}
+
+What are we talking about when we talk about bioeconomy?
+
+## Definitions of bioeconomy
+
+:::: {.columns}
+::: {.column width="28%"}
+![](images/paste-1.png)
+:::
+::: {.column width="72%"}
+> "The production, use, conservation and regeneration of biological resources, including knowledge, science, technology and innovation related to such resources, to provide information, products, processes and services to all economic sectors, with the aim of moving towards a sustainable economy."
+
+::: {style="text-align:right"}
+[Government of Costa Rica, 2020; German Bioeconomy Council, 2018]{.pequeno}
+:::
+:::
+::::
+
+## Definitions of bioeconomy
+
+:::: {.columns}
+::: {.column width="24%"}
+![](images/paste-46.png)
+:::
+::: {.column width="24%"}
+![](images/paste-47.png)
+:::
+::: {.column width="52%"}
+> "The bioeconomy is the production of goods and services that is based on the sustainable use of biological resources and their derivatives obtained from productive processes, to promote the creation of employment and contribute to the reduction of poverty."
+
+::: {style="text-align:right"}
+[White Paper on the Sustainable Bioeconomy of Ecuador]{.pequeno}
+:::
+:::
+::::
+
+## What should be understood by biological resources?
+
+:::: {.columns}
+::: {.column width="33%"}
+::: resource-col
+::: {.recurso .fragment style="--c:#0F7B5F;"}
+Biomass grown to produce **food, fodder, fibers and energy**.
+:::
+::: {.recurso .fragment style="--c:#2F6DB5;"}
+Biomass of **marine resources and aquaculture**.
+:::
+:::
+:::
+::: {.column width="33%"}
+::: resource-col
+::: {.recurso .fragment style="--c:#6B8E23;"}
+Biomass **forest**.
+:::
+::: {.recurso .fragment style="--c:#C27C0E;"}
+**Residual biomass** in the agricultural, fisheries and aquaculture, forestry and agro-industrial sectors.
+:::
+::: {.recurso .fragment style="--c:#8A5A44;"}
+Biomass that can be recovered from **urban waste**.
+:::
+:::
+:::
+::: {.column width="33%"}
+::: resource-col
+::: {.recurso .fragment style="--c:#B3261E;"}
+**Liquid waste** of livestock and human activity.
+:::
+::: {.recurso .fragment style="--c:#1E8FA3;"}
+**Terrestrial and marine biodiversity**, including continental water biodiversity.
+:::
+:::
+:::
+::::
+
+# National accounts and thematic accounts {.seccion background-color="#0B4A3A"}
+
+The supply and use tables are the backbone of the system.
+
+## National accounts and thematic accounts
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.caja}
+**System of National Accounts**
+:::
+
+::: incremental
+- Economic performance: production, consumption and income distribution.
+- The annual benefit of economic activities.
+- Strict accounting rules, definitions and classifications.
+:::
+:::
+::: {.column width="50%"}
+::: {.caja .ambar}
+**Thematic accounts**
+:::
+
+::: incremental
+- They extend the scope of the System of National Accounts.
+- They isolate a particular subject to reveal its value.
+- They use complementary but compatible information (physical, for example).
+- In some cases, they modify definitions.
+:::
+:::
+::::
+
+## Argentina’s supply table, `r A`
+
+```{r}
+cuadro_basico(r$basicos$oferta, "oferta")
+```
+
+[Billions of pesos at current prices. Author’s calculations using @indec2023.]{.pequeno}
+
+## Argentina’s use table, `r A`
+
+```{r}
+cuadro_basico(r$basicos$utilizacion, "utilizacion")
+```
+
+[Billions of pesos at current prices. Author’s calculations using @indec2023.]{.pequeno}
+
+## Value added and GDP by production method
+
+```{r}
+cuadro_pib(r$basicos)
+```
+
+[Billions of pesos at current prices, Argentina, `r A`. Margins and CIF/FOB adjustment do not affect the total.]{.pequeno}
+
+# Methodology and approach {.seccion background-color="#0B4A3A"}
+
+Reorder classifications without touching the accounting balances.
+
+## The key activity approach
+
+The earlier method compared the definition of the bioeconomy with ISIC Rev. 4 for activities and CPC 2.1 for products. The national classifications were then organized by their full or partial correspondence with these international categories.
+
+| Code | Activity category | Code | Product category |
+|---|---|---|---|
+| BA01 | Characteristic activities | BP01 | Characteristic products |
+| BA02 | Extended characteristic activities | BP02 | Extended characteristic products |
+| BA03 | Non-characteristic activities | BP03 | Non-characteristic products |
+
+National classifications may combine or split categories differently from the international classifications.
+
+## Three categories, in the terminology of 2025 SNA
+
+The 2025 SNA calls **thematic accounts** to the old satellite accounts and organizes them around a **key activity** with a precise border [@sna2025, para. 38.2, 38.21 and 38.29].
+
+```{r}
+tibble(
+  `2022 method (ECLAC)` = c("BA01 / BP01. Characteristic", "BA02 / BP02. Extended characteristic", "BA03 / BP03. Non-characteristic"),
+  `Category in this account` = en(niveles_bio),
+  `2025 SNA concept` = categorias$`2025 SNA concept (English)`
+) |>
+  tabla_simple("cou grande", izq = 3)
+```
+
+::: {.caja .ambar}
+The 2025 SNA calls for disaggregating the rows and columns that cross the boundary [@sna2025, para. 38.32]. INDEC's SUT does not have that detail, which is why **partial bioeconomy** remains its own category.
+:::
+
+## Tidy data
+
+:::: {.columns}
+::: {.column width="28%"}
+[![](images/paste-48.png)](https://r4ds.hadley.nz/)
+:::
+::: {.column width="72%"}
+> In tidy data, each column is a variable and each row is an observation. A consistent structure allows you to focus on the questions you want to answer.
+
+::: {style="text-align:right"}
+[Wickham, Çetinkaya-Rundel and Grolemund, *R for Data Science* (2nd ed.)]{.pequeno}
+:::
+
+![Excerpt from a published use matrix. Rows identify products and columns identify economic activities.](images/paste-69.png){fig-align="center" height="210"}
+:::
+::::
+
+## Starting with a supply matrix
+
+| Product | Output, activity 1 | Output, activity 2 | Imports |
+|---|---:|---:|---:|
+| Product 1 | 56 | 85 | 37 |
+| Product 2 | 27 | | |
+| Product 3 | | 69 | 43 |
+
+## Step 1. Flatten the matrix
+
+:::: {.columns}
+::: {.column width="48%"}
+**Original matrix**
+
+| Product | Output, activity 1 | Output, activity 2 | Imports |
+|---|---:|---:|---:|
+| Product 1 | 56 | 85 | 37 |
+| Product 2 | 27 | | |
+| Product 3 | | 69 | 43 |
+:::
+
+::: {.column width="52%"}
+**One row per nonzero cell**
+
+| Component | Product | Activity | Value |
+|---|---|---|---:|
+| Output | Product 1 | Activity 1 | 56 |
+| Output | Product 1 | Activity 2 | 85 |
+| Imports | Product 1 | | 37 |
+| Output | Product 2 | Activity 1 | 27 |
+| Output | Product 3 | Activity 2 | 69 |
+| Imports | Product 3 | | 43 |
+:::
+::::
+
+## Step 2. Add categories from the lookups
+
+```{r}
+lamina_lookup(scn, A)
+```
+
+[Values of `r A` in millions of pesos. The validity allows the same lookup to serve for all years: "651/652" only exists since 2020. [See full classification](../../materiales/clasificacion.qmd).]{.pequeno}
+
+## Step 3. Rebuild the matrix with bioeconomy categories
+
+| Product category | Product | Output, bioeconomy activity 1 | Output, outside activity 2 | Imports |
+|---|---|---:|---:|---:|
+| **Bioeconomy** | **Subtotal** | **56** | **85** | **37** |
+| Bioeconomy | Product 1 | 56 | 85 | 37 |
+| **Partial bioeconomy** | **Subtotal** | **27** | **0** | **0** |
+| Partial bioeconomy | Product 2 | 27 | | |
+| **Outside the bioeconomy** | **Subtotal** | **0** | **69** | **43** |
+| Outside the bioeconomy | Product 3 | | 69 | 43 |
+
+## What we did with the SUT of Argentina
+
+::: {.cifras style="--col:3;"}
+::: {.cifra}
+[`r num(sum(scn$Año == A))`]{.n}
+[rows with a value at the base of `r A`: one for each cell other than zero]{.t}
+:::
+::: {.cifra .ambar}
+[3]{.n}
+[tables in a single table: offer, use and value added]{.t}
+:::
+::: {.cifra .azul}
+[`r periodo`]{.n style="font-size:1.45em;"}
+[`r length(anios)` years in a single dataset, with the same routine and classification]{.t}
+:::
+:::
+
+. . .
+
+```{r}
+scn |>
+  filter(Año == A, Cuadro == "Oferta", Componente == "Producción", `Bioeconomía Productos` == "Bioeconomía") |>
+  arrange(desc(Valor)) |>
+  slice(1:5) |>
+  transmute(
+    Cuadro,
+    Producto = str_trunc(unname(english$products[`Código fila`]), 42),
+    `Product category` = `Bioeconomía Productos`,
+    Actividad = str_trunc(unname(english$activities[`Código columna`]), 42),
+    `Activity category` = `Bioeconomía Actividades`,
+    Valor = num(Valor)
+  ) |>
+  tabla_simple("cou mediano", izq = 5)
+```
+
+::: {.pequeno}
+The routine checks that the offer is equal to the use for each product, that each row adds the total of INDEC and, with the original classification, reproduces cell by cell the 2018 base published by the ECLAC. The only subsequent correction is the activity 050 Fishing, which passes to section A and to bioeconomy. Values in millions of pesos. The script and base are in the download section, and the [bioeconomy tool](`r URL_HERRAMIENTA`){target="_blank"} allows to explore and reclassify products and activities.
+:::
+
+## Building custom tables and charts
+
+Once the base is sorted, the input content of any activity comes out with a few filters.
+
+```{r}
+#| fig-width: 12
+#| fig-height: 4.5
+g_insumos(scn, A, c(
+  "1511" = "Meat processing",
+  "552" = "Restaurants and bars",
+  "242" = "Other chemicals",
+  "45" = "Construction"
+), base = 18)
+```
+
+[Composition of intermediate consumption of four activities, Argentina, `r A`.]{.pequeno}
+
+# Results {.seccion background-color="#0B4A3A"}
+
+Argentina’s supply and use tables with the bioeconomy classification.
+
+## Argentina’s bioeconomy supply table, `r A`
+
+```{r}
+cuadro_bio_html(r$bio$oferta)
+```
+
+[Billions of pesos at current prices. Author’s calculations using @indec2023.]{.pequeno}
+
+## Argentina’s bioeconomy use table, `r A`
+
+```{r}
+cuadro_bio_html(r$bio$utilizacion, va = r$bio$va)
+```
+
+[Billions of pesos at current prices. Author’s calculations using @indec2023.]{.pequeno}
+
+# Calculation of value added {.seccion background-color="#0B4A3A"}
+
+Two ways to measure, with different results.
+
+## Value added by economic activity method
+
+```{r}
+cuadro_va_act(r$va_act)
+```
+
+::: {.caja .neutra}
+This is the traditional calculation: it is decided in advance which activities are bioeconomic and its value added is added. Bioeconomic activities contribute **`r pct(md$apriori_bio)`** and those of partial bioeconomy **`r pct(md$apriori_ext)`**.
+:::
+
+## The limits of classifying by activity
+
+```{r}
+cuadro_bio_html(r$bio$utilizacion, va = r$bio$va, marcar = TRUE)
+```
+
+::: {.leyenda}
+[<i style="background:#FBE7D3;"></i>**Underestimation:** Bioeconomy inputs used by activities outside the bioeconomy]{}
+[<i style="background:#F8D8D6;"></i>**Overestimation:** Inputs from outside the bioeconomy used by bioeconomy activities]{}
+:::
+
+## Value added by the intermediate consumption method
+
+```{r}
+cuadro_va_ci(r$va_ci)
+```
+
+::: {.caja}
+Each section provides value added in proportion to its bioeconomic inputs: **`r pct(md$via_ci)` of the total**. This yields a continuous measure of each section’s reliance on bioeconomy inputs [@vargas2023].
+:::
+
+## Multipliers for the use of bioeconomic inputs
+
+::: incremental
+- The supply and use tables support an input–output model. It estimates the pesos of bioeconomy and partial-bioeconomy inputs used directly and indirectly per peso of final demand.
+- The multiplier captures inputs used by the activity itself and by its suppliers.
+- It goes beyond the primary sector.
+- The activities are then grouped according to the median absolute deviation (MAD).
+:::
+
+. . .
+
+::: {.caja .neutra}
+**Scope.** It is a learning exercise: it uses industry technology, values at purchasers’ prices and total use, without separating domestic inputs from imported. Compare activities better than it measures levels.
+:::
+
+## Median absolute deviation (MAD)
+
+MAD measures spread around the median and is less sensitive to extreme values than standard deviation.
+
+::: {.cifras style="--col:3;"}
+::: {.cifra .fragment}
+[+1 MAD]{.n}
+[**Over the median.** Above the central value, but still close to it.]{.t}
+:::
+::: {.cifra .ambar .fragment}
+[+2 MAD]{.n}
+[**High.** Clearly higher than the typical value.]{.t}
+:::
+::: {.cifra .azul .fragment}
+[+3 MAD]{.n}
+[**Very high.** Positive atypical values, with a much higher use of bioeconomic inputs.]{.t}
+:::
+:::
+
+. . .
+
+[In Argentina, `r A` the median is `r num(r$med_dam[["mediana"]], 2)` and the MAD is `r num(r$med_dam[["dam"]], 2)`, in pesos of inputs per peso of final demand.]{.pequeno}
+
+## Very high dependence on bioeconomic inputs (1)
+
+```{r}
+lista_mult(m, "1. Muy alta", 1, mitad)
+```
+
+## Very high dependence on bioeconomic inputs (2)
+
+```{r}
+lista_mult(m, "1. Muy alta", mitad + 1)
+```
+
+## High and above-median dependence
+
+```{r}
+lista_mult(m, c("2. Alta", "3. Sobre la mediana"))
+```
+
+## Value added by input use group
+
+```{r}
+cuadro_grupos_va(m)
+```
+
+::: {.caja}
+Activities using bioeconomic inputs higher than the median plus a MAD generate **`r pct(sum(m$va[m$Grupo != "4. Mediana o abajo"]) / sum(m$va))`** of the value added of Argentina.
+:::
+
+# Argentina, `r periodo` {.seccion background-color="#0B4A3A"}
+
+The same measure with `r length(anios)` years of data.
+
+## Shares by product category
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.7
+g_series(r$series, base = 15)
+```
+
+[Current prices. Shares also reflect relative prices and exchange rate.]{.pequeno}
+
+## Implicit tax rate
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.2
+g_tasas(r$tasas, base = 17)
+```
+
+[Taxes minus subsidies on products divided by gross output of the same products.]{.pequeno}
+
+## Bioeconomic value added according to method
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.2
+g_medidas(r$medidas, base = 17, tam = 5)
+```
+
+[Percentage of gross value added. Method of activities: only bioeconomic activities. Intermediate consumption method: each section in proportion to its bioeconomic inputs.]{.pequeno}
+
+## Trade balance by product category
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.2
+g_saldo(r$comercio, base = 17, tam = 5)
+```
+
+[Exports minus imports from each product group as a percentage of GDP at current prices.]{.pequeno}
+
+## Composition of bioeconomic exports
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.4
+g_export_comp(r$export_bio, base = 17, tam = 5)
+```
+
+[Share in exports of bioeconomic products, current prices. The five products are the most exported in `r A`.]{.pequeno}
+
+# Results in the Latin American context {.seccion background-color="#0B4A3A"}
+
+Thirteen countries measured using the same method (circa 2018).
+
+## Available publications
+
+Click on the images:
+
+:::: {.columns}
+::: {.column width="50%"}
+[![](images/paste-40.png){height="470" fig-align="center"}](https://www.cepal.org/es/publicaciones/68683-cuentas-satelite-bioeconomia-13-paises-america-latina-caribe-metodologia)
+:::
+::: {.column width="50%"}
+[![](images/paste-25.png){height="470" fig-align="center"}](https://www.cepal.org/es/publicaciones/48641-cuenta-satelite-bioeconomia-costa-rica-propuesta-metodologica-aplicacion)
+:::
+::::
+
+## Output, 2018
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.1
+regional_chart("output")
+```
+
+## Intermediate consumption (year 2018, percentages)
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.1
+regional_chart("intermediate")
+```
+
+## Imports (year 2018, percentages)
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.1
+regional_chart("imports")
+```
+
+## Exports (year 2018, percentages)
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.1
+regional_chart("exports")
+```
+
+## Net subsidy taxes (year 2018, percentages)
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.1
+regional_chart("taxes")
+```
+
+## Implicit tax rate (year 2018, percentages)
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.1
+regional_chart("implicit-tax-rate")
+```
+
+## Final consumption (year 2018, percentages)
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.1
+regional_chart("final-consumption")
+```
+
+## Gross capital formation (year 2018, percentages)
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 5.1
+regional_chart("capital-formation")
+```
+
+## References
+
+::: {#refs}
+:::
+
+##  {.center background-gradient="linear-gradient(125deg, #0B4A3A 0%, #0F7B5F 65%, #C27C0E 135%)"}
+
+::: {style="text-align:center;color:#fff;"}
+[Thank you]{style="font-size:2.4em;font-family:Roboto,sans-serif;font-weight:700;"}
+
+[renatovargas.com](https://renatovargas.com/){style="color:#fff;"}
+:::

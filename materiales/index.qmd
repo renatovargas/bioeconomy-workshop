@@ -1,0 +1,57 @@
+---
+title: "Materials"
+subtitle: "Presentations, policy brief, and workshop files"
+toc: false
+---
+
+:::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+### Presentations
+
+The method, practical exercise and public policy discussion.
+
+[See presentations](presentaciones/01-bioeconomia-cuentas-nacionales.qmd){.btn .btn-primary}
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+### Document
+
+A policy brief on the accounting method and what Argentina’s results mean for public policy.
+
+[See document](documentos/bioeconomia-argentina-politica-publica/index.qmd){.btn .btn-primary}
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+### Downloads
+
+The official supply and use tables, Excel dataset, and R scripts.
+
+[See downloads](descargas.qmd){.btn .btn-primary}
+:::
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.card .h-100 .shadow-sm}
+::: {.card-body}
+### Tool
+
+Explore the tables and multipliers from 2018 to 2023, reclassify products and activities and compare your scenario with the original classification.
+
+[Open tool](../tool.qmd){.btn .btn-primary target="_blank"} [See classification](clasificacion.qmd){.btn .btn-outline-primary}
+:::
+:::
+:::
+
+::::

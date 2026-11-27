@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en-US"><head>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Renato Vargas">
+  <title>Bioeconomy Workshop – From findings to public policy</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2d4cb12cb47fa64f129f1f1d2a597b9c.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-gradient="linear-gradient(125deg, #0B4A3A 0%, #0F7B5F 65%, #C27C0E 135%)" class="quarto-title-block center">
+  <h1 class="title">From findings to public policy</h1>
+  <p class="subtitle">What Argentina’s bioeconomy account shows and what it means for policy</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Renato Vargas
+</div>
+        <p class="quarto-title-affiliation">
+            Economist / Data Analyst
+          </p>
+    </div>
+</div>
+
+</section>
+<section id="three-questions-guide-this-session" class="slide level2">
+<h2>Three questions guide this session</h2>
+<div class="cifras" style="--col:3;">
+<div class="guia" style="--c:#2F6DB5;">
+<p><span class="g-n">Question 1</span></p>
+<p><span class="g-q">Where is Argentina’s bioeconomy most significant?</span></p>
+<p>In production, in currency or in collection.</p>
+<p><span class="g-r">Findings 1 and 2 → courses 1 and 2,</span></p>
+</div>
+<div class="guia" style="--c:#C27C0E;">
+<p><span class="g-n">Question 2</span></p>
+<p><span class="g-q">What does it depend on?</span></p>
+<p>From what inputs and from what productive chains, inside and outside agriculture.</p>
+<p><span class="g-r">Findings 3 and 4 → courses 3 and 4,</span></p>
+</div>
+<div class="guia" style="--c:#0F7B5F;">
+<p><span class="g-n">Question 3</span></p>
+<p><span class="g-q">What aren’t we seeing?</span></p>
+<p>What the account does not yet measure well and how it affects what we conclude.</p>
+<p><span class="g-r">Findings 5 and 6 → courses 5 and 6,</span></p>
+</div>
+</div>
+<div class="fragment">
+<p><strong>The path of each finding</strong></p>
+<div class="flujo" style="font-size:0.66em;">
+<div class="paso">
+<p><strong>Question</strong><br>What do we want to know?</p>
+</div>
+<p><span class="op">→</span></p>
+<div class="paso">
+<p><strong>Finding</strong><br>showing the account</p>
+</div>
+<p><span class="op">→</span></p>
+<div class="paso clave">
+<p><strong>Therefore</strong><br>what it implies</p>
+</div>
+<p><span class="op">→</span></p>
+<div class="paso">
+<p><strong>Option of action</strong><br>What can be done</p>
+</div>
+<p><span class="op">→</span></p>
+<div class="paso">
+<p><strong>Indicator</strong><br>How to know if it works</p>
+</div>
+</div>
+</div>
+</section>
+<section id="starting-point-bioeconomy-in-four-figures" class="slide level2">
+<h2>Starting point: bioeconomy in four figures</h2>
+<div class="cifras" style="--col:4;">
+<div class="cifra">
+<p><span class="n">16.8%</span> <span class="t">of production, and 12.8% of value added by the business method</span></p>
+</div>
+<div class="cifra ambar">
+<p><span class="n">44.3%</span> <span class="t">of exports of goods and services</span></p>
+</div>
+<div class="cifra azul">
+<p><span class="n">13.1%</span> <span class="t">of implicit rate on bioeconomic products, compared to 8.1% on other products</span></p>
+</div>
+<div class="cifra">
+<p><span class="n">6.2%</span> <span class="t">gross capital formation is recorded in bioeconomic products</span></p>
+</div>
+</div>
+<div class="fragment">
+<div class="caja" style="font-size:1.05em;margin-top:0.8em;">
+<p><strong>Central message.</strong> Bioeconomy holds much of Argentina’s foreign exchange and revenue with a concentrated base of products. It weighs more than its production indicates, and the policy discussion is about how it is taxed, how it diversifies, and what inputs it depends on.</p>
+</div>
+<p><span class="pequeno">Argentina, 2023, current prices. Own elaboration with data of <span class="citation" data-cites="indec2023">Instituto Nacional de Estadística y Censos (<a href="#/references" role="doc-biblioref" onclick="">s.f.</a>)</span> and method of <span class="citation" data-cites="vargas2023">Vargas et al. (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>.</span></p>
+</div>
+</section>
+<section id="the-bioeconomys-share-varies-across-aggregates" class="slide level2">
+<h2>The bioeconomy’s share varies across aggregates</h2>
+
+<img data-src="index_files/figure-revealjs/unnamed-chunk-2-1.png" width="2480" class="r-stretch"><div class="amarre" style="--c:#2F6DB5;">
+<p><span class="por">Therefore</span> <span class="txt">Its share of exports (44.3%) and of net taxes (23.8%), far exceeds its share of output (16.8%). The first two findings look at what it pays and what it contributes in foreign exchange.</span> <span class="dest">→ Findings 1 and 2</span></p>
+</div>
+</section>
+<section>
+<section id="findings" class="title-slide slide level1 seccion center" data-background-color="#0B4A3A">
+<h1>Findings</h1>
+<p>Six account results, grouped according to the three questions.</p>
+</section>
+<section id="tax-more-than-the-rest-of-the-economy" class="slide level2">
+<h2>1. Tax more than the rest of the economy</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-3-1.png" width="1520"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="caja">
+<p>The gap persists in 6 years. The bioeconomic rate is <strong>1.6 times</strong> the rest.</p>
+</div>
+<div class="caja ambar">
+<p><strong>Part is tobacco and beverages:</strong> contribute 25.9% of what is collected in bioeconomic products. Without them, the rate drops to <strong>10.4%</strong>, and remains above the rest.</p>
+</div>
+<div class="caja neutra">
+<p>There is no tax policy towards bioeconomy: the rate adds instruments created for different purposes, and the SUT does not separate them <span class="citation" data-cites="vargas2023">(<a href="#/references" role="doc-biblioref" onclick="">Vargas et al., 2023</a>)</span>.</p>
+</div>
+</div></div>
+<div class="amarre" style="--c:#2F6DB5;">
+<p><span class="por">Therefore</span> <span class="txt">The load does not respond to a design. Before deciding whether it is high or low, it is necessary to know which instrument explains it.</span> <span class="dest">→ Option 1 · Tax coherence</span></p>
+</div>
+</section>
+<section id="the-rate-changes-a-lot-between-products" class="slide level2">
+<h2>The rate changes a lot between products</h2>
+
+<img data-src="index_files/figure-revealjs/unnamed-chunk-4-1.png" width="2480" class="r-stretch"><p><span class="pequeno">Products with more than 1% of bioeconomic exports, plus tobacco and beverages. Net taxes / gross output.</span></p>
+<div class="amarre" style="--c:#2F6DB5;">
+<p><span class="por">Therefore</span> <span class="txt">High oil and oil cake rates suggest that export duties are weighed. The low rate programmed for soya will allow it to be verified.</span> <span class="dest">→ Option 1 · Tax coherence</span></p>
+</div>
+</section>
+<section id="generates-a-highly-concentrated-external-surplus" class="slide level2">
+<h2>2. Generates a highly concentrated external surplus</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<p><strong>Trade balance on product condition</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-5-1.png" width="1240"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="caja">
+<p><strong>75.1%</strong> of bioeconomic exports come from five products.</p>
+</div>
+</div><div class="column" style="width:54%;">
+<p><strong>Major bioeconomic exports</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-6-1.png" width="1400"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="pequeno">Billions of pesos, 2023.</span></p>
+</div></div>
+</section>
+<section id="the-surplus-and-its-concentration-over-time" class="slide level2">
+<h2>The surplus and its concentration over time</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-7-1.png" width="1320"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="pequeno">Trade balance as a percentage of GDP.</span></p>
+</div><div class="column" style="width:50%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-8-1.png" width="1320"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="pequeno">Share in bioeconomic exports.</span></p>
+</div></div>
+<div class="amarre" style="--c:#2F6DB5;">
+<p><span class="por">Therefore</span> <span class="txt">The surplus fell from 9.5% of GDP in 2021 to 4.3% in 2023, and five products account for between 71% and 82% of bioeconomy exports: the surplus earns foreign exchange and is exposed to commodity prices and weather.</span> <span class="dest">→ Option 2 · Diversification</span></p>
+</div>
+</section>
+<section id="depends-on-key-imported-inputs" class="slide level2">
+<h2>3. Depends on key imported inputs</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="cifras" style="--col:1;">
+<div class="cifra ambar">
+<p><span class="n">28.4%</span> <span class="t">of the supply at basic prices of <strong>fertilizers and pesticides</strong>, a product of partial bioeconomy, is imported (613 of 2,162 billion pesos).</span></p>
+</div>
+<div class="cifra azul">
+<p><span class="n">-2,814</span> <span class="t">billions: trade balance of products of partial bioeconomy, where there is a deficit</span></p>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><strong>Higher imports of partial bioeconomy</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="cou mediano caption-top">
+<thead>
+<tr class="header">
+<th class="izq" data-quarto-table-cell-role="th">Product</th>
+<th data-quarto-table-cell-role="th">Imports</th>
+<th data-quarto-table-cell-role="th">Output</th>
+<th data-quarto-table-cell-role="th">Imported share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="izq">Pharmaceutical products</td>
+<td>990</td>
+<td>2,945</td>
+<td>25.2%</td>
+</tr>
+<tr class="even">
+<td class="izq">Basic organic chemicals</td>
+<td>789</td>
+<td>1,227</td>
+<td>39.1%</td>
+</tr>
+<tr class="odd">
+<td class="izq">Fertilizers and pesticides</td>
+<td>613</td>
+<td>1,549</td>
+<td>28.4%</td>
+</tr>
+<tr class="even">
+<td class="izq">Chemical products n.e.c.</td>
+<td>350</td>
+<td>609</td>
+<td>36.5%</td>
+</tr>
+<tr class="odd">
+<td class="izq">Pulp, paper and paperboard</td>
+<td>319</td>
+<td>2,711</td>
+<td>10.5%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><span class="pequeno">Billions of pesos, 2023. Less direct biological link: review product by product.</span></p>
+</div></div>
+<div class="amarre" style="--c:#C27C0E;">
+<p><span class="por">Therefore</span> <span class="txt">Agriculture, the nucleus of the bioeconomy, depends on inputs that are imported to a large extent. Bioinputs are a way to reduce this exposure.</span> <span class="dest">→ Option 3 · Bioinputs</span></p>
+</div>
+</section>
+<section id="value-chain-linkages-extend-beyond-agriculture" class="slide level2">
+<h2>4. Value-chain linkages extend beyond agriculture</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-10-1.png" width="1760"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="cifras" style="--col:1;">
+<div class="cifra">
+<p><span class="n">22.2%</span> <span class="t">of the value added is in activities using bioeconomic inputs exceeding the median plus a MAD</span></p>
+</div>
+<div class="cifra ambar">
+<p><span class="n" style="font-size:1.45em;">2.48 vs.&nbsp;2.03</span> <span class="t">average demand multiplier: bioeconomic and non-bioeconomic activities</span></p>
+</div>
+</div>
+<p><span class="pequeno">Total use multipliers, per peso of final demand. They serve to compare activities; their level is overestimated because they do not separate imports.</span></p>
+</div></div>
+<div class="amarre" style="--c:#C27C0E;">
+<p><span class="por">Therefore</span> <span class="txt">32 activities depend heavily on biological inputs, including much of agro-industry and restaurants. A peso of final demand for these activities requires more bioeconomy inputs.</span> <span class="dest">→ Option 4 · Value-chain linkages</span></p>
+</div>
+</section>
+<section id="investment-and-innovation-are-hardly-visible" class="slide level2">
+<h2>5. Investment and innovation are hardly visible</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-11-1.png" width="1520"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="cifra ambar">
+<p><span class="n">6.2%</span> <span class="t">gross capital formation, versus 16.8% production</span></p>
+</div>
+<div class="caja neutra">
+<p><strong>It is measured by type of good.</strong> A tractor purchased by an agricultural producer counts outside the bioeconomy. And much of the innovation is intellectual property, which is registered with difficulty <span class="citation" data-cites="vargas2023">(<a href="#/references" role="doc-biblioref" onclick="">Vargas et al., 2023</a>)</span>.</p>
+</div>
+</div></div>
+<div class="amarre" style="--c:#0F7B5F;">
+<p><span class="por">Therefore</span> <span class="txt">What is not measured is difficult to finance. It is necessary to measure the investment of bioeconomic activities, not only of their products.</span> <span class="dest">→ Option 5 · Investment</span></p>
+</div>
+</section>
+<section id="measurement-itself-is-a-decision" class="slide level2">
+<h2>6. Measurement itself is a decision</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="index_files/figure-revealjs/unnamed-chunk-12-1.png" width="1520"></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="caja">
+<p>In 4 of 6 years, the method of intermediate consumption gives <strong>more</strong> than that of activities, as in 10 of 13 countries <span class="citation" data-cites="vargas2023">(<a href="#/references" role="doc-biblioref" onclick="">Vargas et al., 2023</a>)</span>. It is invested in 2020 and 2021;</p>
+</div>
+<div class="caja ambar">
+<p>In 2023, with drought, the method of activities fell (14.1% to 12.8%, but that of intermediate consumption hardly changed. The tables are at <strong>current prices</strong>. The shares do not isolate volumes.</p>
+</div>
+</div></div>
+<div class="amarre" style="--c:#0F7B5F;">
+<p><span class="por">Therefore</span> <span class="txt">The figures depend on the method and classification. To use them in decisions, the account has to be regular, open and comparable.</span> <span class="dest">→ Option 6 · Information system</span></p>
+</div>
+</section></section>
+<section>
+<section id="from-findings-to-public-policy" class="title-slide slide level1 seccion center" data-background-color="#0B4A3A">
+<h1>From findings to public policy</h1>
+<p>Each finding opens up a policy option. All require contrasting with current regulations and sectoral evidence.</p>
+</section>
+<section id="the-map-from-each-finding-to-a-policy-option" class="slide level2">
+<h2>The map: from each finding to a policy option</h2>
+<div class="mapa">
+<div class="cab">
+<p>Question</p>
+</div>
+<div class="cab">
+<p>Finding</p>
+</div>
+<div class="cab">
+<p>Option of action</p>
+</div>
+<div class="cab">
+<p>Follow-up indicator</p>
+</div>
+<div class="mq" style="--c:#2F6DB5;">
+<p>1 · Where is it most significant?</p>
+</div>
+<div class="mh" style="--c:#2F6DB5;">
+<p><strong>1 · Tax plus.</strong> Implicit rate of 13.1% versus 8.1% in the rest.</p>
+</div>
+<div class="mc" style="--c:#2F6DB5;--cl:#E3EDF8;">
+<p><strong>1 · Fiscal coherence.</strong> Knowing which instrument explains the burden and what objective it fulfills.</p>
+</div>
+<div class="mi">
+<p>Implicit rate per product and per instrument.</p>
+</div>
+<div class="mh" style="--c:#2F6DB5;">
+<p><strong>2 · Concentrated surplus.</strong> Five products, 75.1% of bioeconomic exports.</p>
+</div>
+<div class="mc" style="--c:#2F6DB5;--cl:#E3EDF8;">
+<p><strong>2 · Diversification and circularity.</strong> More chains, more value per unit of biomass.</p>
+</div>
+<div class="mi">
+<p>Export concentration and residual biomass.</p>
+</div>
+<div class="mq" style="--c:#C27C0E;">
+<p>2 · What does it depend on?</p>
+</div>
+<div class="mh" style="--c:#C27C0E;">
+<p><strong>3 · Imported inputs</strong> 28.4% from the offer of fertilizers and pesticides.</p>
+</div>
+<div class="mc" style="--c:#C27C0E;--cl:#FBEFD9;">
+<p><strong>3 · Inputs and bioinputs.</strong> Replace without losing yields.</p>
+</div>
+<div class="mi">
+<p>Imported percentage, with a row of its own for bioinputs.</p>
+</div>
+<div class="mh" style="--c:#C27C0E;">
+<p><strong>4 · Chains.</strong> 32 activities with very high dependence, inside and outside the agriculture.</p>
+</div>
+<div class="mc" style="--c:#C27C0E;--cl:#FBEFD9;">
+<p><strong>4 · Chains.</strong> Suppliers, public purchases and regional focus.</p>
+</div>
+<div class="mi">
+<p>National multiplier, employment and emissions by activity.</p>
+</div>
+<div class="mq" style="--c:#0F7B5F;">
+<p>3 · What do we not see?</p>
+</div>
+<div class="mh" style="--c:#0F7B5F;">
+<p><strong>5 · Invisible investment.</strong> 6.2% of capital formation, measured by type of good.</p>
+</div>
+<div class="mc" style="--c:#0F7B5F;--cl:#DCEFE8;">
+<p><strong>5 · Investment and innovation.</strong> Measure and finance bioeconomic capital.</p>
+</div>
+<div class="mi">
+<p>Investment and R &amp; D of bioeconomic activities.</p>
+</div>
+<div class="mh" style="--c:#0F7B5F;">
+<p><strong>6 · Measurement decides.</strong> The result changes according to method and classification.</p>
+</div>
+<div class="mc" style="--c:#0F7B5F;--cl:#DCEFE8;">
+<p><strong>6 · Information system.</strong> A regular, open and comparable account.</p>
+</div>
+<div class="mi">
+<p>An annual account, published and used in decisions.</p>
+</div>
+</div>
+</section>
+<section id="a-common-framework-the-principles-of-the-g20-on-bioeconomy" class="slide level2">
+<h2>A common framework: the principles of the G20 on bioeconomy</h2>
+<p><span class="pequeno">Ten voluntary principles agreed upon in 2024 <span class="citation" data-cites="g20gib2024">(<a href="#/references" role="doc-biblioref" onclick="">Iniciativa do G20 sobre Bioeconomia, 2024</a>)</span>. The three outstanding are directly related to this account. The bioeconomy should:</span></p>
+<div class="principios">
+<div class="pr">
+<p><span class="k">1</span> Contribute to sustainable development and eradicate hunger and poverty</p>
+</div>
+<div class="pr">
+<p><span class="k">2</span> Be inclusive and equitable, with indigenous peoples and local communities</p>
+</div>
+<div class="pr">
+<p><span class="k">3</span> Encourage mitigation and adaptation to climate change</p>
+</div>
+<div class="pr">
+<p><span class="k">4</span> Preserve biodiversity and share its benefits fairly</p>
+</div>
+<div class="pr clave">
+<p><span class="k">5</span> Use biological resources efficiently and <strong>circular</strong></p>
+</div>
+<div class="pr">
+<p><span class="k">6</span> Based on science, technology and innovation, with assessed risks</p>
+</div>
+<div class="pr clave">
+<p><span class="k">7</span> Building on <strong>robust and coherent policy frameworks</strong></p>
+</div>
+<div class="pr clave">
+<p><span class="k">8</span> Measure with <strong>transparent, comparable and measurable methodologies</strong></p>
+</div>
+<div class="pr">
+<p><span class="k">9</span> International cooperation and financing</p>
+</div>
+<div class="pr">
+<p><span class="k">10</span> Respond to the priorities and circumstances of each country</p>
+</div>
+</div>
+<div class="fragment">
+<div class="caja ambar">
+<p><strong>A warning.</strong> “Bioeconomy is not inherently sustainable”: it can compete with food and pressure soils if it is not accompanied by incentives for sustainable practices <span class="citation" data-cites="oecd2019">(<a href="#/references" role="doc-biblioref" onclick="">Diakosavvas &amp; Frezal, 2019</a>)</span>. Making it bigger is not, by itself, a policy objective.</p>
+</div>
+</div>
+</section>
+<section id="option-1-fiscal-coherence" class="slide level2">
+<h2>Option 1: fiscal coherence</h2>
+<div class="ruta" style="--c:#2F6DB5;">
+<p><span class="de">It comes from finding 1</span> <span class="q">Is the combined load on each chain consistent with the objectives the country sets itself for it?</span></p>
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="caja azul">
+<p><strong>The data.</strong> Implicit rate of 13.1% versus 8.1%. Bioeconomic products contribute 23.8% of net taxes on products, compared to 32.9% in 2021.</p>
+</div>
+<div class="caja ambar">
+<p><strong>A natural test.</strong> Export duties are taxes on products in the SNA. The schedule for soya is reduced from 24% in 2026 to 21% at the end of 2027 and 15% from late 2028 <span class="citation" data-cites="retenciones2026">(<a href="#/references" role="doc-biblioref" onclick="">Hoy Día, 2026</a>)</span>. If they weigh on the rate, it should be seen in the SUTs of those years.</p>
+</div>
+</div><div class="column" style="width:52%;">
+<div class="curso" style="--c:#2F6DB5;">
+<p><span class="curso-t">Options</span></p>
+<ul>
+<li>Disaggregate the fee per instrument: export duties, VAT, internal taxes and subsidies.</li>
+<li>Simulate the fiscal cost of each adjustment before proposing it.</li>
+<li>Distinguishing objectives: public health (tobacco and drinks), collection, productive incentive.</li>
+</ul>
+<p><span class="curso-t">Voltage</span></p>
+<p>A general reduction affects collection. The useful question is where each peso of forgone revenue has the greatest effect. Principle 7 of the G20 calls for coherence between these objectives.</p>
+<p><span class="curso-t">Indicator</span></p>
+<p>Implicit rate per product and per instrument, year by year.</p>
+</div>
+</div></div>
+</section>
+<section id="option-2-diversification-and-circularity" class="slide level2">
+<h2>Option 2: Diversification and circularity</h2>
+<div class="ruta" style="--c:#2F6DB5;">
+<p><span class="de">It comes from finding 2</span> <span class="q">How to reduce exposure to prices and climate, and better exploit the same biomass, including its residues?</span></p>
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="caja azul">
+<p><strong>The data.</strong> Five products concentrate 75.1% of bioeconomic exports, which contribute 44.3% of the country’s exports. With the drought, the bioeconomic surplus fell to 4.3% GDP in 2023.</p>
+</div>
+<div class="caja neutra">
+<p><strong>What remains to be measured.</strong> The SUT does not record waste that is not sold. A residual biomass account, compatible with the SNA and SEEA, would be its natural complement.</p>
+</div>
+</div><div class="column" style="width:52%;">
+<div class="curso" style="--c:#2F6DB5;">
+<p><span class="curso-t">Options</span></p>
+<ul>
+<li>Prioritize chains with small external sales and high value added.</li>
+<li>Labels, standards, certification and green public purchases for organic products <span class="citation" data-cites="oecd2019">(<a href="#/references" role="doc-biblioref" onclick="">Diakosavvas &amp; Frezal, 2019</a>)</span>.</li>
+<li>Use agro-industrial waste in biorefineries (G20 principle 5).</li>
+</ul>
+<p><span class="curso-t">Voltage</span></p>
+<p>More local processing requires energy, logistics and scale. Each chain needs its own analysis, according to the conditions of each country <span class="citation" data-cites="rodriguez2019">(<a href="#/references" role="doc-biblioref" onclick="">Rodríguez et al., 2019</a>)</span>.</p>
+<p><span class="curso-t">Indicator</span></p>
+<p>Export concentration, value added per peso of output and a residual biomass account.</p>
+</div>
+</div></div>
+</section>
+<section id="option-3-inputs-and-bioinputs" class="slide level2">
+<h2>Option 3: Inputs and bioinputs</h2>
+<div class="ruta" style="--c:#C27C0E;">
+<p><span class="de">It comes from finding 3</span> <span class="q">Can some of the imported inputs be replaced by bioinputs without losing yields?</span></p>
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="caja ambar">
+<p><strong>Data.</strong> Imported 28.4% from the supply of fertilizers and pesticides, at basic prices. Agriculture allocates 45.8% from its intermediate consumption to bioeconomic products.</p>
+</div>
+<div class="caja azul">
+<p><strong>What already exists.</strong> Action plan for bioinputs (2020), PROBIAAR (2021) <span class="citation" data-cites="probiaar2021">(<a href="#/references" role="doc-biblioref" onclick="">Ministerio de Agricultura, Ganadería y Pesca, 2021</a>)</span>, registration in SENASA (2023) <span class="citation" data-cites="senasa2023">(<a href="#/references" role="doc-biblioref" onclick="">Servicio Nacional de Sanidad y Calidad Agroalimentaria, 2023</a>)</span> and a common definition in Mercosur (2026).</p>
+</div>
+</div><div class="column" style="width:52%;">
+<div class="curso" style="--c:#C27C0E;">
+<p><span class="curso-t">Options</span></p>
+<ul>
+<li>Research and adoption of bioinputs with agronomic evaluation.</li>
+<li>Agile registration, with the standards that already exist.</li>
+<li>Monitor the currency exposure of agricultural inputs.</li>
+</ul>
+<p><span class="curso-t">Voltage</span></p>
+<p>The SUT groups biological and synthesis pesticides in one row: today the success of this policy would be invisible in the account (I find 6). And substitution only applies if it maintains yields.</p>
+<p><span class="curso-t">Indicator</span></p>
+<p>Percentage imported by input, with a separate row for bioinputs.</p>
+</div>
+</div></div>
+</section>
+<section id="option-4-chains" class="slide level2">
+<h2>Option 4: Chains</h2>
+<div class="ruta" style="--c:#C27C0E;">
+<p><span class="de">It comes from finding 4</span> <span class="q">Where does an additional peso of demand have the greatest effect, and who receives it?</span></p>
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="caja ambar">
+<p><strong>The data.</strong> 32 Activities have very high dependence on bioeconomic inputs, including meat, dairy, animal feed, hides and restaurants.</p>
+</div>
+<div class="caja neutra">
+<p><strong>Careful reading.</strong> Multipliers order activities, but do not predict impacts: they do not separate imported inputs.</p>
+</div>
+</div><div class="column" style="width:52%;">
+<div class="curso" style="--c:#C27C0E;">
+<p><span class="curso-t">Options</span></p>
+<ul>
+<li>Supplier development programmes in the largest drag chains.</li>
+<li>Public food purchases from local suppliers.</li>
+<li>Instruments with a regional focus for the economies of the interior.</li>
+</ul>
+<p><span class="curso-t">Voltage</span></p>
+<p>A high multiplier does not imply efficiency or environmental sustainability. Principles 1 and 3 of the G20 also call for looking at employment and climate.</p>
+<p><span class="curso-t">Indicator</span></p>
+<p>Multiplier for national use, employment and emissions by activity, where such data are available.</p>
+</div>
+</div></div>
+</section>
+<section id="option-5-investment-and-innovation" class="slide level2">
+<h2>Option 5: Investment and innovation</h2>
+<div class="ruta" style="--c:#0F7B5F;">
+<p><span class="de">It comes from finding 5</span> <span class="q">How to finance an investment well that is not measured today?</span></p>
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="caja">
+<p><strong>Data</strong> Only 6.2% of gross capital formation corresponds to bioeconomic products, compared to 16.8% of production.</p>
+</div>
+<div class="caja neutra">
+<p><strong>Careful reading.</strong> The figure is measured by type of capital good. It does not show all the investment made by bioeconomy companies, and intellectual property is misregistered <span class="citation" data-cites="vargas2023">(<a href="#/references" role="doc-biblioref" onclick="">Vargas et al., 2023</a>)</span>.</p>
+</div>
+</div><div class="column" style="width:52%;">
+<div class="curso" style="--c:#0F7B5F;">
+<p><span class="curso-t">Options</span></p>
+<ul>
+<li>Measure the investment of bioeconomic activities with specific surveys.</li>
+<li>Risk financing for biotechnology and scaling up.</li>
+<li>Link science and businesses around concrete productive challenges.</li>
+</ul>
+<p><span class="curso-t">Voltage</span></p>
+<p>The maturation deadlines are long and the results are uncertain. G20 principle 6 calls for a science-based assessment of benefits and risks.</p>
+<p><span class="curso-t">Indicator</span></p>
+<p>Investment and R &amp; D of bioeconomic activities.</p>
+</div>
+</div></div>
+</section>
+<section id="option-6-information-system" class="slide level2">
+<h2>Option 6: Information system</h2>
+<div class="ruta" style="--c:#0F7B5F;">
+<p><span class="de">It comes from finding 6</span> <span class="q">Who maintains the account, how often and with what additional data?</span></p>
+</div>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="caja">
+<p><strong>The data.</strong> Argentina already publishes the SUTs that allow this account. With a reproducible routine, 6 years were processed on a single basis, and the <a href="../../tool.html" target="_blank">tool</a> allows anyone to test the classification.</p>
+</div>
+<div class="caja neutra">
+<p><strong>Why it matters.</strong> Without an agreed definition it is difficult to set objectives and evaluate policies <span class="citation" data-cites="oecd2019">(<a href="#/references" role="doc-biblioref" onclick="">Diakosavvas &amp; Frezal, 2019</a>)</span>. Courses 2, 3, 4 and 5 depend on data that are missing today.</p>
+</div>
+</div><div class="column" style="width:52%;">
+<div class="curso" style="--c:#0F7B5F;">
+<p><span class="curso-t">Options</span></p>
+<ul>
+<li>To agree on the classification with the sectors and publish it, with its validity per year.</li>
+<li>Add employment, constant prices and an input–output matrix.</li>
+<li>Incorporate physical, environmental and residual biomass accounts under the 2025 SNA thematic accounts <span class="citation" data-cites="sna2025">(<a href="#/references" role="doc-biblioref" onclick="">Comisión Europea et al., 2025</a>)</span>.</li>
+</ul>
+<p><span class="curso-t">Voltage</span></p>
+<p>More detail requires more resources. It is important to start with what already exists. Principle 8 of the G20 calls for transparent and comparable methodologies.</p>
+<p><span class="curso-t">Indicator</span></p>
+<p>An annual account published and cited in policy decisions.</p>
+</div>
+</div></div>
+</section>
+<section id="compare-the-policy-options" class="slide level2">
+<h2>Compare the policy options</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="cou grande caption-top">
+<thead>
+<tr class="header">
+<th class="izq" data-quarto-table-cell-role="th">Option</th>
+<th data-quarto-table-cell-role="th">Account evidence</th>
+<th data-quarto-table-cell-role="th">G20 principle</th>
+<th data-quarto-table-cell-role="th">Horizon</th>
+<th data-quarto-table-cell-role="th">Fiscal cost</th>
+<th data-quarto-table-cell-role="th">Key actors</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="izq">1. Tax coherence</td>
+<td>13.1%</td>
+<td>7</td>
+<td>Short to medium</td>
+<td>High</td>
+<td>Treasury and industries</td>
+</tr>
+<tr class="even">
+<td class="izq">2. Diversification and circularity</td>
+<td>75.1%</td>
+<td>5 and 10</td>
+<td>Medium to long</td>
+<td>Medium</td>
+<td>Industry and foreign affairs</td>
+</tr>
+<tr class="odd">
+<td class="izq">3. Inputs and bioinputs</td>
+<td>28.4%</td>
+<td>5 and 6</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Agriculture, SENASA, and researchers</td>
+</tr>
+<tr class="even">
+<td class="izq">4. Value-chain linkages</td>
+<td>32 activities</td>
+<td>1 and 3</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Industry and provincial governments</td>
+</tr>
+<tr class="odd">
+<td class="izq">5. Investment and innovation</td>
+<td>6.2%</td>
+<td>6</td>
+<td>Long</td>
+<td>Medium to high</td>
+<td>Researchers and public banks</td>
+</tr>
+<tr class="even">
+<td class="izq">6. Information system</td>
+<td>6 years</td>
+<td>8</td>
+<td>Short</td>
+<td>Low</td>
+<td>INDEC and ministries</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><span class="pequeno">Qualitative assessment, proposed as a starting point for discussion. G20 principles on bioeconomy <span class="citation" data-cites="g20gib2024">(<a href="#/references" role="doc-biblioref" onclick="">Iniciativa do G20 sobre Bioeconomia, 2024</a>)</span>.</span></p>
+</section>
+<section id="what-these-data-do-not-allow-us-to-affirm" class="slide level2">
+<h2>What these data do not allow us to affirm</h2>
+<div class="cifras" style="--col:2;">
+<div class="caja neutra">
+<p><strong>Causality.</strong> They are accounting identities that show the structure of a year. Measuring the effect of a policy requires another design.</p>
+</div>
+<div class="caja neutra">
+<p><strong>Volumes.</strong> They are at current prices, in a period of high inflation and relative price changes.</p>
+</div>
+<div class="caja neutra">
+<p><strong>Employment and environment.</strong> The SUT does not include them. A large bioeconomy is not by itself a sustainable bioeconomy <span class="citation" data-cites="oecd2019">(<a href="#/references" role="doc-biblioref" onclick="">Diakosavvas &amp; Frezal, 2019</a>)</span>.</p>
+</div>
+<div class="caja neutra">
+<p><strong>Classification.</strong> The results depend on what is considered bioeconomic, especially in chemicals, pharmaceuticals and textiles.</p>
+</div>
+</div>
+</section>
+<section id="three-messages-to-carry" class="slide level2">
+<h2>Three messages to carry</h2>
+<div class="cifras" style="--col:3;font-size:1.2em;margin-top:0.8em;">
+<div class="guia" style="--c:#2F6DB5;">
+<p><span class="g-n">Where is it most significant?</span></p>
+<p><span class="g-q">It weighs more on foreign exchange and taxes than on production.</span></p>
+<p>That’s why it matters how he pays and how concentrated his surplus is.</p>
+<p><span class="g-r">Courses 1 and 2: fiscal coherence and diversification</span></p>
+</div>
+<div class="guia" style="--c:#C27C0E;">
+<p><span class="g-n">What does it depend on?</span></p>
+<p><span class="g-q">Depends on imported inputs and chains that go beyond the field.</span></p>
+<p>That’s why bioinputs and local suppliers matter.</p>
+<p><span class="g-r">Courses 3 and 4: bioinputs and chains</span></p>
+</div>
+<div class="guia" style="--c:#0F7B5F;">
+<p><span class="g-n">What don’t we see?</span></p>
+<p><span class="g-q">What is not measured cannot be managed.</span></p>
+<p>That’s why it’s important to measure the investment and hold the account over time.</p>
+<p><span class="g-r">Courses 5 and 6: Investment and information system</span></p>
+</div>
+</div>
+</section>
+<section id="group-exercise" class="slide level2">
+<h2>Group exercise</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="caja">
+<p><strong>1. Choose a course.</strong> With the tool, look for three figures to back it up and one to question it.</p>
+</div>
+<div class="caja ambar">
+<p><strong>2. Identify winners and losers.</strong> Which sector, region or group wins? Who pays?</p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="caja azul">
+<p><strong>3. Decide what is missing.</strong> What data outside the SUT would you need before recommending it? What principle of the G20 remains unmet?</p>
+</div>
+<div class="caja neutra">
+<p><strong>4. Suggest an indicator.</strong> One single, measurable every year, to know if politics works.</p>
+</div>
+</div></div>
+<p><a href="../../tool.html" target="_blank">Open the bioeconomy tool</a> · <a href="../../data/bd/ARG_SCN_BD_2023.xlsx">Download the database</a> • <a href="../../data/salidas/ARG_cuadros_bioeconomia_2023.xlsx">Download tables</a></p>
+</section>
+<section id="questions-for-discussion" class="slide level2">
+<h2>Questions for discussion</h2>
+<ol type="1">
+<li class="fragment">With the <a href="../../tool.html?tab=Reclasificar&amp;anio=2023&amp;p=346%3A3" target="_blank">tool</a>; remove fertilizers and pesticides from the partial bioeconomy. What indicator changes the most? Would your reading of bioinput policy change?</li>
+<li class="fragment">If soy export duties fall to 15%, what do you expect to happen to the implicit rate of bioeconomy? And with your share of taxes?</li>
+<li class="fragment">What principle of the G20 is worst covered by the information available in Argentina? What data would be needed?</li>
+<li class="fragment">The OECD warns that the bioeconomy is not inherently sustainable. What indicator would you add to this account to find out if it is?</li>
+</ol>
+</section>
+<section id="references" class="slide level2 smaller scrollable">
+<h2>References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-sna2025" class="csl-entry" role="listitem">
+Comisión Europea, Fondo Monetario Internacional, Organización para la Cooperación y el Desarrollo Económico, Naciones Unidas, &amp; Banco Mundial. (2025). <em>System of national accounts 2025</em>. Naciones Unidas. <a href="https://unstats.un.org/unsd/nationalaccount/SNAUpdate/2025/2025SNA_CH38_V11.pdf">https://unstats.un.org/unsd/nationalaccount/SNAUpdate/2025/2025SNA_CH38_V11.pdf</a>
+</div>
+<div id="ref-oecd2019" class="csl-entry" role="listitem">
+Diakosavvas, D., &amp; Frezal, C. (2019). <em>Bio-economy and the sustainability of the agriculture and food system: Opportunities and policy challenges</em> (OECD Food, Agriculture and Fisheries Papers No. 136). OCDE. <a href="https://doi.org/10.1787/d0ad045d-en">https://doi.org/10.1787/d0ad045d-en</a>
+</div>
+<div id="ref-retenciones2026" class="csl-entry" role="listitem">
+Hoy Día. (2026). <em>Retenciones al agro: Oficializan una baja gradual y fijan un cronograma hasta 2028</em>. Nota de prensa. <a href="https://hoydia.com.ar/economia/retenciones-agro-oficializan-baja-gradual-cronograma-2028/amp/">https://hoydia.com.ar/economia/retenciones-agro-oficializan-baja-gradual-cronograma-2028/amp/</a>
+</div>
+<div id="ref-g20gib2024" class="csl-entry" role="listitem">
+Iniciativa do G20 sobre Bioeconomia. (2024). <em>Princípios de alto nível sobre bioeconomia</em>. Presidencia brasileña del G20. <a href="https://uploads.eixos.com.br/2024/09/G20-Initiative-on-Bioeconomy-GIB-G20-High-Level-Principles-on-Bioeconomy-PT-BR.pdf">https://uploads.eixos.com.br/2024/09/G20-Initiative-on-Bioeconomy-GIB-G20-High-Level-Principles-on-Bioeconomy-PT-BR.pdf</a>
+</div>
+<div id="ref-indec2023" class="csl-entry" role="listitem">
+Instituto Nacional de Estadística y Censos. (s.f.). <em>Matrices de oferta y de utilización a precios de comprador (CIIU rev. 3/CPC 1.1), 2018 a 2023</em>. Archivos de Excel; INDEC.
+</div>
+<div id="ref-probiaar2021" class="csl-entry" role="listitem">
+Ministerio de Agricultura, Ganadería y Pesca. (2021). <em>Creación del programa de bioinsumos agropecuarios argentinos (PROBIAAR)</em>. Boletín Oficial de la República Argentina, 5 de agosto de 2021. <a href="https://www.boletinoficial.gob.ar/pdf/aviso/primera/247724/20210805">https://www.boletinoficial.gob.ar/pdf/aviso/primera/247724/20210805</a>
+</div>
+<div id="ref-rodriguez2019" class="csl-entry" role="listitem">
+Rodríguez, A. G., Rodrigues, M., &amp; Sotomayor, O. (2019). <em>Hacia una bioeconomía sostenible en américa latina y el caribe: Elementos para una visión regional</em> (Serie Recursos Naturales y Desarrollo No. 191). Comisión Económica para América Latina y el Caribe (CEPAL). <a href="https://www.cepal.org/pt-br/node/49445">https://www.cepal.org/pt-br/node/49445</a>
+</div>
+<div id="ref-senasa2023" class="csl-entry" role="listitem">
+Servicio Nacional de Sanidad y Calidad Agroalimentaria. (2023). <em>Resolución 1004/2023: Procedimiento para el registro de bioinsumos en los registros nacionales de terapéutica vegetal</em>. Boletín Oficial de la República Argentina, 18 de octubre de 2023. <a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/296202/20231018">https://www.boletinoficial.gob.ar/detalleAviso/primera/296202/20231018</a>
+</div>
+<div id="ref-vargas2023" class="csl-entry" role="listitem">
+Vargas, R., Mondaini, A., &amp; Rodríguez, A. G. (2023). <em>Cuentas satélite de bioeconomía para 13 países de <span>América</span> <span>Latina</span> y el <span>Caribe</span>: Metodología y resultados</em> (Serie Recursos Naturales y Desarrollo 219 (LC/TS.2023/138)). Comisión Económica para América Latina y el Caribe (CEPAL). <a href="https://www.cepal.org/es/publicaciones/68683-cuentas-satelite-bioeconomia-13-paises-america-latina-caribe-metodologia">https://www.cepal.org/es/publicaciones/68683-cuentas-satelite-bioeconomia-13-paises-america-latina-caribe-metodologia</a>
+</div>
+</div>
+</section>
+<section id="section" class="slide level2 center" data-background-gradient="linear-gradient(125deg, #0B4A3A 0%, #0F7B5F 65%, #C27C0E 135%)">
+<h2></h2>
+<div style="text-align:center;color:#fff;">
+<p><span style="font-size:2.4em;font-family:Roboto,sans-serif;font-weight:700;">Thank you</span></p>
+<p><a href="https://renatovargas.com/" style="color:#fff;">renatovargas.com</a></p>
+</div>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>From findings to public policy</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 5.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

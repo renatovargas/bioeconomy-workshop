@@ -1,0 +1,880 @@
+---
+title: "From findings to public policy"
+subtitle: "What Argentina’s bioeconomy account shows and what it means for policy"
+author:
+  - name: "Renato Vargas"
+    affiliations:
+      - name: Economist / Data Analyst
+lang: en-US
+bibliography: ../refs.bib
+csl: ../../assets/apa.csl
+format:
+  revealjs:
+    theme: [simple, ../pstyles.scss]
+    width: 1280
+    height: 720
+    margin: 0.05
+    slide-number: true
+    hash: true
+    footer: "From findings to public policy"
+    title-slide-attributes:
+      data-background-gradient: "linear-gradient(125deg, #0B4A3A 0%, #0F7B5F 65%, #C27C0E 135%)"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+source("scripts/funciones-presentacion.R")
+r <- readRDS("data/salidas/resultados.rds")
+s <- r$series
+A <- r$anio
+anios <- sort(unique(s$Año))
+sh <- function(k, b = "Bioeconomía", a = A) s$pct[s$Componente == k & s$Bio == b & s$Año == a]
+ta <- function(b, a = A) r$tasas$tasa[r$tasas$Bio == b & r$tasas$Año == a]
+md <- function(k, a = A) r$medidas[[k]][r$medidas$Año == a]
+sp <- function(b, a = A) r$comercio$saldo_pib[r$comercio$Bio == b & r$comercio$Año == a]
+conc_a <- function(a) r$conc$top5[r$conc$Año == a]
+inv <- r$medidas$Año[r$medidas$via_ci < r$medidas$apriori_bio]
+y_lista <- function(x) if (length(x) <= 1) as.character(x) else paste(paste(head(x, -1), collapse = ", "), "and", tail(x, 1))
+p <- r$productos |>
+  rename(VBP = Producción, X = Exportaciones, M = Importaciones, CI = `Consumo intermedio`, Imp = `Impuestos menos subvenciones`)
+bio <- p |> filter(Bio == "Bioeconomía")
+top5 <- bio |> arrange(desc(X)) |> slice(1:5)
+conc <- sum(top5$X) / sum(bio$X)
+saldo <- p |> group_by(Bio) |> summarise(s = sum(X) - sum(M), .groups = "drop")
+sal <- function(b) saldo$s[saldo$Bio == b]
+
+# Bioeconomic rate without tobacco or beverages, whose taxes are specific
+exc <- c("250", "241", "243", "244")
+tasa_sin <- with(filter(bio, !Código %in% exc), sum(Imp) / sum(VBP))
+peso_exc <- with(filter(bio, Código %in% exc), sum(Imp) / sum(bio$Imp))
+
+abono <- p |> filter(Código == "346")
+abono_m <- abono$M / (abono$VBP + abono$M)
+m <- r$mult
+ar_grupos <- m |> group_by(Grupo) |> summarise(va = sum(va), n = n(), .groups = "drop") |> mutate(pv = va / sum(va))
+por_encima <- 1 - ar_grupos$pv[ar_grupos$Grupo == "4. Mediana o abajo"]
+md_bio <- with(filter(m, `Bioeconomía Actividades` == "Bioeconomía"), weighted.mean(m_demanda, vbp))
+md_nob <- with(filter(m, `Bioeconomía Actividades` == B_FUE), weighted.mean(m_demanda, vbp))
+```
+
+## Three questions guide this session
+
+::: {.cifras style="--col:3;"}
+::: {.guia style="--c:#2F6DB5;"}
+[Question 1]{.g-n}
+
+[Where is Argentina’s bioeconomy most significant?]{.g-q}
+
+In production, in currency or in collection.
+
+[Findings 1 and 2 → courses 1 and 2,]{.g-r}
+:::
+::: {.guia style="--c:#C27C0E;"}
+[Question 2]{.g-n}
+
+[What does it depend on?]{.g-q}
+
+From what inputs and from what productive chains, inside and outside agriculture.
+
+[Findings 3 and 4 → courses 3 and 4,]{.g-r}
+:::
+::: {.guia style="--c:#0F7B5F;"}
+[Question 3]{.g-n}
+
+[What aren't we seeing?]{.g-q}
+
+What the account does not yet measure well and how it affects what we conclude.
+
+[Findings 5 and 6 → courses 5 and 6,]{.g-r}
+:::
+:::
+
+. . .
+
+**The path of each finding**
+
+::: {.flujo style="font-size:0.66em;"}
+::: {.paso}
+**Question**<br>What do we want to know?
+:::
+
+[→]{.op}
+
+::: {.paso}
+**Finding**<br>showing the account
+:::
+
+[→]{.op}
+
+::: {.paso .clave}
+**Therefore**<br>what it implies
+:::
+
+[→]{.op}
+
+::: {.paso}
+**Option of action**<br>What can be done
+:::
+
+[→]{.op}
+
+::: {.paso}
+**Indicator**<br>How to know if it works
+:::
+:::
+
+## Starting point: bioeconomy in four figures
+
+::: {.cifras style="--col:4;"}
+::: {.cifra}
+[`r pct(sh("Producción"))`]{.n}
+[of production, and `r pct(md("apriori_bio"))` of value added by the business method]{.t}
+:::
+::: {.cifra .ambar}
+[`r pct(sh("Exportaciones"))`]{.n}
+[of exports of goods and services]{.t}
+:::
+::: {.cifra .azul}
+[`r pct(ta("Bioeconomía"))`]{.n}
+[of implicit rate on bioeconomic products, compared to `r pct(ta(B_FUE))` on other products]{.t}
+:::
+::: {.cifra}
+[`r pct(sh("Formación bruta de capital"))`]{.n}
+[gross capital formation is recorded in bioeconomic products]{.t}
+:::
+:::
+
+. . .
+
+::: {.caja style="font-size:1.05em;margin-top:0.8em;"}
+**Central message.** Bioeconomy holds much of Argentina's foreign exchange and revenue with a concentrated base of products. It weighs more than its production indicates, and the policy discussion is about how it is taxed, how it diversifies, and what inputs it depends on.
+:::
+
+[Argentina, `r A`, current prices. Own elaboration with data of @indec2023 and method of @vargas2023.]{.pequeno}
+
+## The bioeconomy’s share varies across aggregates
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 4.4
+g_participacion(r$series, base = 18)
+```
+
+::: {.amarre style="--c:#2F6DB5;"}
+[Therefore]{.por} [Its share of exports (`r pct(sh("Exportaciones"))`) and of net taxes (`r pct(sh("Impuestos menos subvenciones"))`), far exceeds its share of output (`r pct(sh("Producción"))`). The first two findings look at what it pays and what it contributes in foreign exchange.]{.txt} [→ Findings 1 and 2]{.dest}
+:::
+
+# Findings {.seccion background-color="#0B4A3A"}
+
+Six account results, grouped according to the three questions.
+
+## 1. Tax more than the rest of the economy
+
+:::: {.columns}
+::: {.column width="56%"}
+```{r}
+#| fig-width: 7.6
+#| fig-height: 4.5
+g_tasas(r$tasas, base = 15)
+```
+:::
+::: {.column width="44%"}
+::: {.caja}
+The gap persists in `r length(anios)` years. The bioeconomic rate is **`r num(ta("Bioeconomía") / ta(B_FUE), 1)` times** the rest.
+:::
+
+::: {.caja .ambar}
+**Part is tobacco and beverages:** contribute `r pct(peso_exc)` of what is collected in bioeconomic products. Without them, the rate drops to **`r pct(tasa_sin)`**, and remains above the rest.
+:::
+
+::: {.caja .neutra}
+There is no tax policy towards bioeconomy: the rate adds instruments created for different purposes, and the SUT does not separate them [@vargas2023].
+:::
+:::
+::::
+
+::: {.amarre style="--c:#2F6DB5;"}
+[Therefore]{.por} [The load does not respond to a design. Before deciding whether it is high or low, it is necessary to know which instrument explains it.]{.txt} [→ Option 1 · Tax coherence]{.dest}
+:::
+
+## The rate changes a lot between products
+
+```{r}
+#| fig-width: 12.4
+#| fig-height: 3.8
+bio |>
+  filter(X > 0.01 * sum(X) | Código %in% c("250", "243", "244")) |>
+  mutate(
+    t = Imp / VBP,
+    Producto = str_trunc(unname(english$products[Código]), 46)
+  ) |>
+  arrange(t) |>
+  mutate(
+    Producto = factor(Producto, levels = Producto),
+    Lab = pct(t),
+    Bio = "Bioeconomía"
+  ) |>
+  g_barras("t", "Producto", etq = "Lab", base = 16, leyenda = FALSE)
+```
+
+[Products with more than 1% of bioeconomic exports, plus tobacco and beverages. Net taxes / gross output.]{.pequeno}
+
+::: {.amarre style="--c:#2F6DB5;"}
+[Therefore]{.por} [High oil and oil cake rates suggest that export duties are weighed. The low rate programmed for soya will allow it to be verified.]{.txt} [→ Option 1 · Tax coherence]{.dest}
+:::
+
+## 2. Generates a highly concentrated external surplus
+
+:::: {.columns}
+::: {.column width="46%"}
+**Trade balance on product condition**
+
+```{r}
+#| fig-width: 6.2
+#| fig-height: 3.2
+g_balanza(r$productos, base = 15)
+```
+
+::: {.caja}
+**`r pct(conc)`** of bioeconomic exports come from five products.
+:::
+:::
+
+::: {.column width="54%"}
+**Major bioeconomic exports**
+
+```{r}
+#| fig-width: 7
+#| fig-height: 4.6
+bio |>
+  arrange(desc(X)) |>
+  slice(1:8) |>
+  mutate(
+    Producto = factor(unname(english$products[Código]), levels = rev(unname(english$products[Código]))),
+    Lab = num(X),
+    Bio = "Bioeconomía"
+  ) |>
+  g_barras("X", "Producto", etq = "Lab", base = 15, leyenda = FALSE)
+```
+
+[Billions of pesos, `r A`.]{.pequeno}
+:::
+::::
+
+## The surplus and its concentration over time
+
+:::: {.columns}
+::: {.column width="50%"}
+```{r}
+#| fig-width: 6.6
+#| fig-height: 4.3
+g_saldo(r$comercio, base = 14, tam = 3.4)
+```
+
+[Trade balance as a percentage of GDP.]{.pequeno}
+:::
+::: {.column width="50%"}
+```{r}
+#| fig-width: 6.6
+#| fig-height: 4.3
+g_export_comp(r$export_bio, base = 13, tam = 3.4) + theme(legend.position = "bottom") + guides(fill = guide_legend(ncol = 2, reverse = TRUE))
+```
+
+[Share in bioeconomic exports.]{.pequeno}
+:::
+::::
+
+::: {.amarre style="--c:#2F6DB5;"}
+[Therefore]{.por} [The surplus fell from `r pct(sp("Bioeconomía", 2021))` of GDP in 2021 to `r pct(sp("Bioeconomía"))` in `r A`, and five products account for between `r pct(min(r$conc$top5), 0)` and `r pct(max(r$conc$top5), 0)` of bioeconomy exports: the surplus earns foreign exchange and is exposed to commodity prices and weather.]{.txt} [→ Option 2 · Diversification]{.dest}
+:::
+
+## 3. Depends on key imported inputs
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.cifras style="--col:1;"}
+::: {.cifra .ambar}
+[`r pct(abono_m)`]{.n}
+[of the supply at basic prices of **fertilizers and pesticides**, a product of partial bioeconomy, is imported (`r num(abono$M)` of `r num(abono$VBP + abono$M)` billion pesos).]{.t}
+:::
+::: {.cifra .azul}
+[`r num(sal(B_PAR))`]{.n}
+[billions: trade balance of products of partial bioeconomy, where there is a deficit]{.t}
+:::
+:::
+:::
+::: {.column width="50%"}
+**Higher imports of partial bioeconomy**
+
+```{r}
+p |>
+  filter(Bio == B_PAR) |>
+  arrange(desc(M)) |>
+  slice(1:5) |>
+  transmute(
+    Producto = str_trunc(unname(english$products[Código]), 44),
+    Importaciones = num(M),
+    Producción = num(VBP),
+    `Imported share` = pct(M / (M + VBP))
+  ) |>
+  tabla_simple("cou mediano")
+```
+
+[Billions of pesos, `r A`. Less direct biological link: review product by product.]{.pequeno}
+:::
+::::
+
+::: {.amarre style="--c:#C27C0E;"}
+[Therefore]{.por} [Agriculture, the nucleus of the bioeconomy, depends on inputs that are imported to a large extent. Bioinputs are a way to reduce this exposure.]{.txt} [→ Option 3 · Bioinputs]{.dest}
+:::
+
+## 4. Value-chain linkages extend beyond agriculture
+
+:::: {.columns}
+::: {.column width="56%"}
+```{r}
+#| fig-width: 8.8
+#| fig-height: 5
+top <- m |> arrange(desc(m_total)) |> slice(1:10)
+top |>
+  mutate(
+    A = str_trunc(unname(english$activities[Código]), 45),
+    A = factor(A, levels = rev(A)),
+    Lab = num(m_total, 2),
+    Bio = `Bioeconomía Actividades`
+  ) |>
+  g_barras("m_total", "A", etq = "Lab", base = 14, leyenda = TRUE)
+```
+:::
+::: {.column width="44%"}
+::: {.cifras style="--col:1;"}
+::: {.cifra}
+[`r pct(por_encima)`]{.n}
+[of the value added is in activities using bioeconomic inputs exceeding the median plus a MAD]{.t}
+:::
+::: {.cifra .ambar}
+[`r num(md_bio, 2)` vs. `r num(md_nob, 2)`]{.n style="font-size:1.45em;"}
+[average demand multiplier: bioeconomic and non-bioeconomic activities]{.t}
+:::
+:::
+
+[Total use multipliers, per peso of final demand. They serve to compare activities; their level is overestimated because they do not separate imports.]{.pequeno}
+:::
+::::
+
+::: {.amarre style="--c:#C27C0E;"}
+[Therefore]{.por} [`r ar_grupos$n[1]` activities depend heavily on biological inputs, including much of agro-industry and restaurants. A peso of final demand for these activities requires more bioeconomy inputs.]{.txt} [→ Option 4 · Value-chain linkages]{.dest}
+:::
+
+## 5. Investment and innovation are hardly visible
+
+:::: {.columns}
+::: {.column width="56%"}
+```{r}
+#| fig-width: 7.6
+#| fig-height: 4.0
+r$series |>
+  filter(Componente %in% c("Producción", "Formación bruta de capital")) |>
+  g_series(base = 15) +
+  facet_wrap(~Componente, ncol = 2, labeller = as_labeller(en))
+```
+:::
+::: {.column width="44%"}
+::: {.cifra .ambar}
+[`r pct(sh("Formación bruta de capital"))`]{.n}
+[gross capital formation, versus `r pct(sh("Producción"))` production]{.t}
+:::
+
+::: {.caja .neutra}
+**It is measured by type of good.** A tractor purchased by an agricultural producer counts outside the bioeconomy. And much of the innovation is intellectual property, which is registered with difficulty [@vargas2023].
+:::
+:::
+::::
+
+::: {.amarre style="--c:#0F7B5F;"}
+[Therefore]{.por} [What is not measured is difficult to finance. It is necessary to measure the investment of bioeconomic activities, not only of their products.]{.txt} [→ Option 5 · Investment]{.dest}
+:::
+
+## 6. Measurement itself is a decision
+
+:::: {.columns}
+::: {.column width="56%"}
+```{r}
+#| fig-width: 7.6
+#| fig-height: 4.4
+g_medidas(r$medidas, base = 15, tam = 3.6)
+```
+:::
+::: {.column width="44%"}
+::: {.caja}
+In `r length(anios) - length(inv)` of `r length(anios)` years, the method of intermediate consumption gives **more** than that of activities, as in 10 of 13 countries [@vargas2023]. It is invested in `r y_lista(inv)`;
+:::
+
+::: {.caja .ambar}
+In 2023, with drought, the method of activities fell (`r pct(md("apriori_bio", 2022))` to `r pct(md("apriori_bio"))`, but that of intermediate consumption hardly changed. The tables are at **current prices**. The shares do not isolate volumes.
+:::
+:::
+::::
+
+::: {.amarre style="--c:#0F7B5F;"}
+[Therefore]{.por} [The figures depend on the method and classification. To use them in decisions, the account has to be regular, open and comparable.]{.txt} [→ Option 6 · Information system]{.dest}
+:::
+
+# From findings to public policy {.seccion background-color="#0B4A3A"}
+
+Each finding opens up a policy option. All require contrasting with current regulations and sectoral evidence.
+
+## The map: from each finding to a policy option
+
+::: {.mapa}
+::: {.cab}
+Question
+:::
+::: {.cab}
+Finding
+:::
+::: {.cab}
+Option of action
+:::
+::: {.cab}
+Follow-up indicator
+:::
+
+::: {.mq style="--c:#2F6DB5;"}
+1 · Where is it most significant?
+:::
+::: {.mh style="--c:#2F6DB5;"}
+**1 · Tax plus.** Implicit rate of `r pct(ta("Bioeconomía"))` versus `r pct(ta(B_FUE))` in the rest.
+:::
+::: {.mc style="--c:#2F6DB5;--cl:#E3EDF8;"}
+**1 · Fiscal coherence.** Knowing which instrument explains the burden and what objective it fulfills.
+:::
+::: {.mi}
+Implicit rate per product and per instrument.
+:::
+
+::: {.mh style="--c:#2F6DB5;"}
+**2 · Concentrated surplus.** Five products, `r pct(conc)` of bioeconomic exports.
+:::
+::: {.mc style="--c:#2F6DB5;--cl:#E3EDF8;"}
+**2 · Diversification and circularity.** More chains, more value per unit of biomass.
+:::
+::: {.mi}
+Export concentration and residual biomass.
+:::
+
+::: {.mq style="--c:#C27C0E;"}
+2 · What does it depend on?
+:::
+::: {.mh style="--c:#C27C0E;"}
+**3 · Imported inputs** `r pct(abono_m)` from the offer of fertilizers and pesticides.
+:::
+::: {.mc style="--c:#C27C0E;--cl:#FBEFD9;"}
+**3 · Inputs and bioinputs.** Replace without losing yields.
+:::
+::: {.mi}
+Imported percentage, with a row of its own for bioinputs.
+:::
+
+::: {.mh style="--c:#C27C0E;"}
+**4 · Chains.** `r ar_grupos$n[1]` activities with very high dependence, inside and outside the agriculture.
+:::
+::: {.mc style="--c:#C27C0E;--cl:#FBEFD9;"}
+**4 · Chains.** Suppliers, public purchases and regional focus.
+:::
+::: {.mi}
+National multiplier, employment and emissions by activity.
+:::
+
+::: {.mq style="--c:#0F7B5F;"}
+3 · What do we not see?
+:::
+::: {.mh style="--c:#0F7B5F;"}
+**5 · Invisible investment.** `r pct(sh("Formación bruta de capital"))` of capital formation, measured by type of good.
+:::
+::: {.mc style="--c:#0F7B5F;--cl:#DCEFE8;"}
+**5 · Investment and innovation.** Measure and finance bioeconomic capital.
+:::
+::: {.mi}
+Investment and R & D of bioeconomic activities.
+:::
+
+::: {.mh style="--c:#0F7B5F;"}
+**6 · Measurement decides.** The result changes according to method and classification.
+:::
+::: {.mc style="--c:#0F7B5F;--cl:#DCEFE8;"}
+**6 · Information system.** A regular, open and comparable account.
+:::
+::: {.mi}
+An annual account, published and used in decisions.
+:::
+:::
+
+## A common framework: the principles of the G20 on bioeconomy
+
+[Ten voluntary principles agreed upon in 2024 [@g20gib2024]. The three outstanding are directly related to this account. The bioeconomy should:]{.pequeno}
+
+::: {.principios}
+::: {.pr}
+[1]{.k} Contribute to sustainable development and eradicate hunger and poverty
+:::
+::: {.pr}
+[2]{.k} Be inclusive and equitable, with indigenous peoples and local communities
+:::
+::: {.pr}
+[3]{.k} Encourage mitigation and adaptation to climate change
+:::
+::: {.pr}
+[4]{.k} Preserve biodiversity and share its benefits fairly
+:::
+::: {.pr .clave}
+[5]{.k} Use biological resources efficiently and **circular**
+:::
+::: {.pr}
+[6]{.k} Based on science, technology and innovation, with assessed risks
+:::
+::: {.pr .clave}
+[7]{.k} Building on **robust and coherent policy frameworks**
+:::
+::: {.pr .clave}
+[8]{.k} Measure with **transparent, comparable and measurable methodologies**
+:::
+::: {.pr}
+[9]{.k} International cooperation and financing
+:::
+::: {.pr}
+[10]{.k} Respond to the priorities and circumstances of each country
+:::
+:::
+
+. . .
+
+::: {.caja .ambar}
+**A warning.** "Bioeconomy is not inherently sustainable": it can compete with food and pressure soils if it is not accompanied by incentives for sustainable practices [@oecd2019]. Making it bigger is not, by itself, a policy objective.
+:::
+
+## Option 1: fiscal coherence
+
+::: {.ruta style="--c:#2F6DB5;"}
+[It comes from finding 1]{.de} [Is the combined load on each chain consistent with the objectives the country sets itself for it?]{.q}
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.caja .azul}
+**The data.** Implicit rate of `r pct(ta("Bioeconomía"))` versus `r pct(ta(B_FUE))`. Bioeconomic products contribute `r pct(sh("Impuestos menos subvenciones"))` of net taxes on products, compared to `r pct(sh("Impuestos menos subvenciones", a = 2021))` in 2021.
+:::
+
+::: {.caja .ambar}
+**A natural test.** Export duties are taxes on products in the SNA. The schedule for soya is reduced from 24% in 2026 to 21% at the end of 2027 and 15% from late 2028 [@retenciones2026]. If they weigh on the rate, it should be seen in the SUTs of those years.
+:::
+:::
+::: {.column width="52%"}
+::: {.curso style="--c:#2F6DB5;"}
+[Options]{.curso-t}
+
+- Disaggregate the fee per instrument: export duties, VAT, internal taxes and subsidies.
+- Simulate the fiscal cost of each adjustment before proposing it.
+- Distinguishing objectives: public health (tobacco and drinks), collection, productive incentive.
+
+[Voltage]{.curso-t}
+
+A general reduction affects collection. The useful question is where each peso of forgone revenue has the greatest effect. Principle 7 of the G20 calls for coherence between these objectives.
+
+[Indicator]{.curso-t}
+
+Implicit rate per product and per instrument, year by year.
+:::
+:::
+::::
+
+## Option 2: Diversification and circularity
+
+::: {.ruta style="--c:#2F6DB5;"}
+[It comes from finding 2]{.de} [How to reduce exposure to prices and climate, and better exploit the same biomass, including its residues?]{.q}
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.caja .azul}
+**The data.** Five products concentrate `r pct(conc)` of bioeconomic exports, which contribute `r pct(sh("Exportaciones"))` of the country's exports. With the drought, the bioeconomic surplus fell to `r pct(sp("Bioeconomía", 2023))` GDP in 2023.
+:::
+
+::: {.caja .neutra}
+**What remains to be measured.** The SUT does not record waste that is not sold. A residual biomass account, compatible with the SNA and SEEA, would be its natural complement.
+:::
+:::
+::: {.column width="52%"}
+::: {.curso style="--c:#2F6DB5;"}
+[Options]{.curso-t}
+
+- Prioritize chains with small external sales and high value added.
+- Labels, standards, certification and green public purchases for organic products [@oecd2019].
+- Use agro-industrial waste in biorefineries (G20 principle 5).
+
+[Voltage]{.curso-t}
+
+More local processing requires energy, logistics and scale. Each chain needs its own analysis, according to the conditions of each country [@rodriguez2019].
+
+[Indicator]{.curso-t}
+
+Export concentration, value added per peso of output and a residual biomass account.
+:::
+:::
+::::
+
+## Option 3: Inputs and bioinputs
+
+::: {.ruta style="--c:#C27C0E;"}
+[It comes from finding 3]{.de} [Can some of the imported inputs be replaced by bioinputs without losing yields?]{.q}
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.caja .ambar}
+**Data.** Imported `r pct(abono_m)` from the supply of fertilizers and pesticides, at basic prices. Agriculture allocates `r pct(r$va_ci$pct_bio[r$va_ci$Seccion == "A"])` from its intermediate consumption to bioeconomic products.
+:::
+
+::: {.caja .azul}
+**What already exists.** Action plan for bioinputs (2020), PROBIAAR (2021) [@probiaar2021], registration in SENASA (2023) [@senasa2023] and a common definition in Mercosur (2026).
+:::
+:::
+::: {.column width="52%"}
+::: {.curso style="--c:#C27C0E;"}
+[Options]{.curso-t}
+
+- Research and adoption of bioinputs with agronomic evaluation.
+- Agile registration, with the standards that already exist.
+- Monitor the currency exposure of agricultural inputs.
+
+[Voltage]{.curso-t}
+
+The SUT groups biological and synthesis pesticides in one row: today the success of this policy would be invisible in the account (I find 6). And substitution only applies if it maintains yields.
+
+[Indicator]{.curso-t}
+
+Percentage imported by input, with a separate row for bioinputs.
+:::
+:::
+::::
+
+## Option 4: Chains
+
+::: {.ruta style="--c:#C27C0E;"}
+[It comes from finding 4]{.de} [Where does an additional peso of demand have the greatest effect, and who receives it?]{.q}
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.caja .ambar}
+**The data.** `r ar_grupos$n[1]` Activities have very high dependence on bioeconomic inputs, including meat, dairy, animal feed, hides and restaurants.
+:::
+
+::: {.caja .neutra}
+**Careful reading.** Multipliers order activities, but do not predict impacts: they do not separate imported inputs.
+:::
+:::
+::: {.column width="52%"}
+::: {.curso style="--c:#C27C0E;"}
+[Options]{.curso-t}
+
+- Supplier development programmes in the largest drag chains.
+- Public food purchases from local suppliers.
+- Instruments with a regional focus for the economies of the interior.
+
+[Voltage]{.curso-t}
+
+A high multiplier does not imply efficiency or environmental sustainability. Principles 1 and 3 of the G20 also call for looking at employment and climate.
+
+[Indicator]{.curso-t}
+
+Multiplier for national use, employment and emissions by activity, where such data are available.
+:::
+:::
+::::
+
+## Option 5: Investment and innovation
+
+::: {.ruta style="--c:#0F7B5F;"}
+[It comes from finding 5]{.de} [How to finance an investment well that is not measured today?]{.q}
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.caja}
+**Data** Only `r pct(sh("Formación bruta de capital"))` of gross capital formation corresponds to bioeconomic products, compared to `r pct(sh("Producción"))` of production.
+:::
+
+::: {.caja .neutra}
+**Careful reading.** The figure is measured by type of capital good. It does not show all the investment made by bioeconomy companies, and intellectual property is misregistered [@vargas2023].
+:::
+:::
+::: {.column width="52%"}
+::: {.curso style="--c:#0F7B5F;"}
+[Options]{.curso-t}
+
+- Measure the investment of bioeconomic activities with specific surveys.
+- Risk financing for biotechnology and scaling up.
+- Link science and businesses around concrete productive challenges.
+
+[Voltage]{.curso-t}
+
+The maturation deadlines are long and the results are uncertain. G20 principle 6 calls for a science-based assessment of benefits and risks.
+
+[Indicator]{.curso-t}
+
+Investment and R & D of bioeconomic activities.
+:::
+:::
+::::
+
+## Option 6: Information system
+
+::: {.ruta style="--c:#0F7B5F;"}
+[It comes from finding 6]{.de} [Who maintains the account, how often and with what additional data?]{.q}
+:::
+
+:::: {.columns}
+::: {.column width="48%"}
+::: {.caja}
+**The data.** Argentina already publishes the SUTs that allow this account. With a reproducible routine, `r length(anios)` years were processed on a single basis, and the [tool](`r URL_HERRAMIENTA`){target="_blank"} allows anyone to test the classification.
+:::
+
+::: {.caja .neutra}
+**Why it matters.** Without an agreed definition it is difficult to set objectives and evaluate policies [@oecd2019]. Courses 2, 3, 4 and 5 depend on data that are missing today.
+:::
+:::
+::: {.column width="52%"}
+::: {.curso style="--c:#0F7B5F;"}
+[Options]{.curso-t}
+
+- To agree on the classification with the sectors and publish it, with its validity per year.
+- Add employment, constant prices and an input–output matrix.
+- Incorporate physical, environmental and residual biomass accounts under the 2025 SNA thematic accounts [@sna2025].
+
+[Voltage]{.curso-t}
+
+More detail requires more resources. It is important to start with what already exists. Principle 8 of the G20 calls for transparent and comparable methodologies.
+
+[Indicator]{.curso-t}
+
+An annual account published and cited in policy decisions.
+:::
+:::
+::::
+
+## Compare the policy options
+
+```{r}
+tibble(
+  Option = c("1. Tax coherence", "2. Diversification and circularity", "3. Inputs and bioinputs", "4. Value-chain linkages", "5. Investment and innovation", "6. Information system"),
+  `Account evidence` = c(pct(ta("Bioeconomía")), pct(conc), pct(abono_m), paste(ar_grupos$n[1], "activities"), pct(sh("Formación bruta de capital")), paste(length(anios), "years")),
+  `G20 principle` = c("7", "5 and 10", "5 and 6", "1 and 3", "6", "8"),
+  Horizon = c("Short to medium", "Medium to long", "Medium", "Medium", "Long", "Short"),
+  `Fiscal cost` = c("High", "Medium", "Medium", "Medium", "Medium to high", "Low"),
+  `Key actors` = c("Treasury and industries", "Industry and foreign affairs", "Agriculture, SENASA, and researchers", "Industry and provincial governments", "Researchers and public banks", "INDEC and ministries")
+) |>
+  tabla_simple("cou grande")
+```
+
+[Qualitative assessment, proposed as a starting point for discussion. G20 principles on bioeconomy [@g20gib2024].]{.pequeno}
+
+## What these data do not allow us to affirm
+
+::: {.cifras style="--col:2;"}
+::: {.caja .neutra}
+**Causality.** They are accounting identities that show the structure of a year. Measuring the effect of a policy requires another design.
+:::
+::: {.caja .neutra}
+**Volumes.** They are at current prices, in a period of high inflation and relative price changes.
+:::
+::: {.caja .neutra}
+**Employment and environment.** The SUT does not include them. A large bioeconomy is not by itself a sustainable bioeconomy [@oecd2019].
+:::
+::: {.caja .neutra}
+**Classification.** The results depend on what is considered bioeconomic, especially in chemicals, pharmaceuticals and textiles.
+:::
+:::
+
+## Three messages to carry
+
+::: {.cifras style="--col:3;font-size:1.2em;margin-top:0.8em;"}
+::: {.guia style="--c:#2F6DB5;"}
+[Where is it most significant?]{.g-n}
+
+[It weighs more on foreign exchange and taxes than on production.]{.g-q}
+
+That's why it matters how he pays and how concentrated his surplus is.
+
+[Courses 1 and 2: fiscal coherence and diversification]{.g-r}
+:::
+::: {.guia style="--c:#C27C0E;"}
+[What does it depend on?]{.g-n}
+
+[Depends on imported inputs and chains that go beyond the field.]{.g-q}
+
+That's why bioinputs and local suppliers matter.
+
+[Courses 3 and 4: bioinputs and chains]{.g-r}
+:::
+::: {.guia style="--c:#0F7B5F;"}
+[What don't we see?]{.g-n}
+
+[What is not measured cannot be managed.]{.g-q}
+
+That's why it's important to measure the investment and hold the account over time.
+
+[Courses 5 and 6: Investment and information system]{.g-r}
+:::
+:::
+
+## Group exercise
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.caja}
+**1. Choose a course.** With the tool, look for three figures to back it up and one to question it.
+:::
+
+::: {.caja .ambar}
+**2. Identify winners and losers.** Which sector, region or group wins? Who pays?
+:::
+:::
+::: {.column width="50%"}
+::: {.caja .azul}
+**3. Decide what is missing.** What data outside the SUT would you need before recommending it? What principle of the G20 remains unmet?
+:::
+
+::: {.caja .neutra}
+**4. Suggest an indicator.** One single, measurable every year, to know if politics works.
+:::
+:::
+::::
+
+[Open the bioeconomy tool](`r URL_HERRAMIENTA`){target="_blank"} · [Download the database](../../data/bd/ARG_SCN_BD_2023.xlsx) • [Download tables](../../data/salidas/ARG_cuadros_bioeconomia_2023.xlsx)
+
+## Questions for discussion
+
+::: incremental
+1. With the [tool](`r enlace_herramienta(p = c("346" = B_FUE), anio = A)`){target="_blank"}; remove fertilizers and pesticides from the partial bioeconomy. What indicator changes the most? Would your reading of bioinput policy change?
+2. If soy export duties fall to 15%, what do you expect to happen to the implicit rate of bioeconomy? And with your share of taxes?
+3. What principle of the G20 is worst covered by the information available in Argentina? What data would be needed?
+4. The OECD warns that the bioeconomy is not inherently sustainable. What indicator would you add to this account to find out if it is?
+:::
+
+## References
+
+::: {#refs}
+:::
+
+##  {.center background-gradient="linear-gradient(125deg, #0B4A3A 0%, #0F7B5F 65%, #C27C0E 135%)"}
+
+::: {style="text-align:center;color:#fff;"}
+[Thank you]{style="font-size:2.4em;font-family:Roboto,sans-serif;font-weight:700;"}
+
+[renatovargas.com](https://renatovargas.com/){style="color:#fff;"}
+:::

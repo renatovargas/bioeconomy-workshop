@@ -1,0 +1,20 @@
+---
+title: "Supply and use tables"
+subtitle: "Practical exercise with SUT 2023 in Argentina"
+---
+
+::::{.slide-embed}
+<iframe class="slide-deck" src="../../slides/02-cuadros-oferta-utilizacion/index.html" title="Supply and use tables" loading="lazy"></iframe>
+::::
+
+::::{.slide-links}
+[⁇  Full screen](../../slides/02-cuadros-oferta-utilizacion/index.html){target="_blank"}
+::::
+
+## Objectives
+
+- Recognize the components of supply and use
+- Understanding valuation at basic and purchasers’ prices
+- Find data in the official INDEC table
+- Answer questions about bioeconomy with the tool
+- Test the classification and see what results change

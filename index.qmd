@@ -1,0 +1,28 @@
+---
+title: "Bioeconomy Workshop"
+subtitle: "Measuring the bioeconomy with national accounts and using the results to inform policy"
+toc: false
+---
+
+::: portada
+## The bioeconomy in numbers, using data from Argentina
+
+Learn how to build a thematic bioeconomy account, work through Argentina’s 2023 supply and use tables, and discuss policy options.
+:::
+
+The workshop builds on ECLAC’s bioeconomy accounts for Costa Rica and 13 Latin American and Caribbean countries. The examples use the supply and use tables published by Argentina’s National Institute of Statistics and Censuses (INDEC).
+
+# Workshop materials
+
+The [materials](materiales/index.qmd) include three presentations on the method, a hands-on exercise with the official tables, and a policy discussion. A policy brief summarizes the method and interprets the results for Argentina.
+
+Use the [bioeconomy tool](tool.qmd) to explore the 2018–2023 tables and multipliers, reclassify products and activities, and see how the aggregates change. The [downloads](materiales/descargas.qmd) include the official tables, an Excel dataset, the bioeconomy tables, and the R scripts.
+
+# Objectives
+
+- Understand what the bioeconomy is and how the System of National Accounts can measure it.
+- Read a supply and use table.
+- Use the bioeconomy tool to answer questions about the data.
+- Test how classification choices affect the results.
+- Interpret Argentina’s estimates and their limitations.
+- Develop policy options informed by the evidence.

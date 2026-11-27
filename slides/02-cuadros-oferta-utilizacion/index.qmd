@@ -1,0 +1,628 @@
+---
+title: "Supply and use tables"
+subtitle: "How they are read, where the data are and how much the account depends on their classification"
+author:
+  - name: "Renato Vargas"
+    affiliations:
+      - name: Economist / Data Analyst
+lang: en-US
+bibliography: ../refs.bib
+csl: ../../assets/apa.csl
+format:
+  revealjs:
+    theme: [simple, ../pstyles.scss]
+    width: 1280
+    height: 720
+    margin: 0.05
+    slide-number: true
+    hash: true
+    footer: "Supply and use tables"
+    title-slide-attributes:
+      data-background-gradient: "linear-gradient(125deg, #0B4A3A 0%, #0F7B5F 65%, #C27C0E 135%)"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+source("scripts/funciones-presentacion.R")
+r <- readRDS("data/salidas/resultados.rds")
+A <- r$anio
+scn_todos <- readRDS("data/bd/arg_scn.rds")
+scn <- scn_todos |> filter(Año == A)
+cfg <- readxl::read_excel("data/config/arg_config.xlsx", "config") |> filter(Año == A)
+ruta_cou <- file.path("../../data/indec-cou", cfg$Archivo)
+n_prod <- n_distinct(scn$`Código fila`[scn$`Tipo fila` == "Producto"])
+
+prod <- function(cod) scn |> filter(`Código Nomenclatura Local de Productos` == cod)
+miles <- function(x) num(x, 0)
+
+# First round: replies read from the base, which matches the INDEC file
+vinos <- scn |>
+  filter(Componente == "Producción", `Código Clasificación Actividades` == "1552") |>
+  summarise(v = sum(Valor)) |> pull(v)
+margen_carne <- prod("211") |> filter(`Código columna` == "Mg D") |> pull(Valor)
+margen_620 <- prod("620") |> filter(`Código columna` == "Mg D") |> pull(Valor)
+ui_oleag <- prod("014") |> filter(Componente == "Consumo intermedio") |> summarise(v = sum(Valor)) |> pull(v)
+x_cereal <- prod("011") |> filter(Componente == "Exportaciones") |> pull(Valor)
+
+ce <- prod("011") |>
+  group_by(Componente) |>
+  summarise(v = sum(Valor) / 1e3, .groups = "drop")
+ce_v <- function(k) {
+  x <- ce$v[ce$Componente == k]
+  if (length(x)) x else 0
+}
+
+# Second round: answers given by the tool
+s_a <- r$series |> filter(Año == A)
+p_x <- s_a |> filter(Componente == "Exportaciones", Bio == "Bioeconomía") |> pull(pct)
+t_a <- r$tasas |> filter(Año == A)
+md_a <- r$medidas |> filter(Año == A)
+ci_manu <- r$va_ci |> filter(Seccion == "C")
+sp_a <- function(b) r$comercio$saldo_pib[r$comercio$Bio == b & r$comercio$Año == A]
+
+# Reclassification exercise
+candidatos <- r$productos |>
+  filter(Código %in% c("346", "352", "341", "861")) |>
+  mutate(Producto = str_trunc(unname(english$products[Código]), 44)) |>
+  arrange(desc(Importaciones))
+comp_esc <- c("Producción", "Consumo intermedio", "Importaciones", "Exportaciones", "Impuestos menos subvenciones", "Consumo final")
+part_bio <- function(d, k, b = B_PAR) sum(d[[k]][d$Bio == b]) / sum(d[[k]])
+tasa_bio <- function(d, b = B_PAR) sum(d$`Impuestos menos subvenciones`[d$Bio == b]) / sum(d$Producción[d$Bio == b])
+original <- r$productos |> filter(Bio %in% names(COL_BIO))
+cambiado <- original |> mutate(Bio = if_else(Código == "346", B_FUE, Bio))
+escenario <- tibble(
+  Indicador = c(comp_esc, "Tasa impositiva implícita"),
+  Original = c(vapply(comp_esc, \(k) part_bio(original, k), 0), tasa_bio(original)),
+  Escenario = c(vapply(comp_esc, \(k) part_bio(cambiado, k), 0), tasa_bio(cambiado))
+) |>
+  mutate(
+    `Change (pp)` = num(100 * (Escenario - Original), 1),
+    Original = pct(Original),
+    Escenario = pct(Escenario)
+  )
+
+# Scenario: each activity takes the category of its main product
+regla <- regla_producto_principal(scn_todos, A)
+rv <- regla$va |> filter(Año == A)
+```
+
+## Three questions guide this session
+
+::: {.cifras style="--col:3;"}
+::: {.guia style="--c:#2F6DB5;"}
+[Question 1]{.g-n}
+
+[How do you read a supply and use table?]{.g-q}
+
+What is production, how it is valued and why each product fits.
+
+[The concepts behind each cell]{.g-r}
+:::
+::: {.guia style="--c:#C27C0E;"}
+[Question 2]{.g-n}
+
+[Where are the data in the INDEC file?]{.g-q}
+
+How the official tableau is organized and how to find a data by hand.
+
+[First round, by hand · second, with tool]{.g-r}
+:::
+::: {.guia style="--c:#0F7B5F;"}
+[Question 3]{.g-n}
+
+[How much does the account depend on how we classify?]{.g-q}
+
+What changes in results when a product or activity changes category.
+
+[Exercise and reclassification scenario]{.g-r}
+:::
+:::
+
+. . .
+
+**The course of the meeting**
+
+::: {.flujo style="font-size:0.66em;"}
+::: {.paso}
+**Concepts**<br>production account
+:::
+
+[→]{.op}
+
+::: {.paso}
+**The file**<br>the INDEC SUT
+:::
+
+[→]{.op}
+
+::: {.paso .clave}
+**By hand**<br>search the official Excel
+:::
+
+[→]{.op}
+
+::: {.paso}
+**With the tool**<br>the same questions
+:::
+
+[→]{.op}
+
+::: {.paso}
+**Reclassify**<br>test the account
+:::
+:::
+
+[Presentation 1 showed how the table becomes a classified database. Here we use it.]{.pequeno}
+
+# How do you read a supply and use table? {.seccion background-color="#0B4A3A"}
+
+Question 1 · The concepts behind each cell.
+
+## The production account
+
+::: incremental
+- "The production account is the first of the succession of accounts prepared for the units and institutional sectors that shows how income is generated, distributed and used in the economy.
+- The activities defined as production determine the magnitude of GDP and the income level of the economy.
+- Strictly speaking, the production account for the total economy is the aggregation of the production accounts of each unit of production." [@sna2008, p. 109]
+:::
+
+## What is production?
+
+> "Production is an activity carried out under the responsibility, control and management of an institutional unit, which uses inputs of labour, capital and goods and services to obtain other goods and service." [@sna2008, p. 109]
+
+. . .
+
+::: {.caja .ambar}
+The balancing item of the production account is **value added**, calculated as output less intermediate consumption.
+:::
+
+::: {.amarre style="--c:#2F6DB5;"}
+[Therefore]{.por} [The value added exists by activity, not by product. To measure that of the bioeconomy it is necessary to decide which part of each activity corresponds to it.]{.txt} [→ Methods of presentation 1]{.dest}
+:::
+
+## From basic prices to purchasers’ prices
+
+::: flujo
+::: {.paso .clave}
+Basic prices
+:::
+::: op
++
+:::
+::: paso
+Taxes on products excluding VAT invoiced
+:::
+::: op
+−
+:::
+::: paso
+Subsidies for products
+:::
+::: op
+=
+:::
+::: {.paso .clave}
+Producer prices
+:::
+:::
+
+. . .
+
+::: flujo
+::: {.paso .clave}
+Producer prices
+:::
+::: op
++
+:::
+::: paso
+VAT not deductible by the buyer
+:::
+::: op
++
+:::
+::: paso
+Separately invoiced transportation
+:::
+::: op
++
+:::
+::: paso
+Wholesale and retail trade margins
+:::
+::: op
+=
+:::
+::: {.paso .clave}
+Purchasers’ prices
+:::
+:::
+
+. . .
+
+::: {.caja .azul}
+In the INDEC SUT, the **supply sheet** runs this path by product: from production at basic prices (`OPB`) to total supply at purchasers’ prices (`OPC`). Trade margins add up to zero in the total economy: they are subtracted from the line of commercial services and added to the goods that carry them.
+:::
+
+::: {.amarre style="--c:#2F6DB5;"}
+[Therefore]{.por} [The taxes that separate one price from the other are those that give the implicit rate of the bioeconomy.]{.txt} [→ Finding 1 of the presentation 3]{.dest}
+:::
+
+## The balance of products
+
+:::: {.columns}
+::: {.column width="46%"}
+For each good or service, what is available is equal to what is used:
+
+::: {.caja}
+**Supply** = output + imports + net taxes + margins
+:::
+
+::: {.caja .ambar}
+**Use** = intermediate consumption + final consumption + capital formation + exports
+:::
+:::
+
+::: {.column width="54%"}
+**Example: cereals in Argentina, `r A`**
+
+```{r}
+f <- function(et, v, cl = "") paste0("<tr class='", cl, "'><td class='izq'>", et, "</td><td>", num(v, 1), "</td></tr>")
+html_salida(paste0(
+  "<table class='cou mediano'><thead><tr><th class='izq'>Billions of pesos</th><th>Value</th></tr></thead><tbody>",
+  f("Output at basic prices", ce_v("Producción")),
+  f("(+) Imports", ce_v("Importaciones")),
+  f("(+) Taxes less subsidies", ce_v("Impuestos menos subvenciones")),
+  f("(+) Margins", ce_v("Márgenes de distribución")),
+  f("(=) Total supply", sum(ce_v("Producción"), ce_v("Importaciones"), ce_v("Impuestos menos subvenciones"), ce_v("Márgenes de distribución")), "total"),
+  f("Intermediate consumption", ce_v("Consumo intermedio")),
+  f("(+) Final consumption", ce_v("Consumo final")),
+  f("(+) Capital formation and inventories", ce_v("Formación bruta de capital")),
+  f("(+) Exports", ce_v("Exportaciones")),
+  f("(=) Total use", sum(ce_v("Consumo intermedio"), ce_v("Consumo final"), ce_v("Formación bruta de capital"), ce_v("Exportaciones")), "total"),
+  "</tbody></table>"
+))
+```
+:::
+::::
+
+::: {.amarre style="--c:#2F6DB5;"}
+[Therefore]{.por} [Classifying a product row assigns its output, imports, taxes, and uses to the same category.]{.txt} [→ That is why products are classified]{.dest}
+:::
+
+## What role do supply and use tables play?
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.caja}
+**Production account.** They show the production account of all sectors of the economy in a single instrument (or two).
+:::
+:::
+::: {.column width="50%"}
+::: {.caja .ambar}
+**Product balance.** They show the balance of all goods and services recognized by the institution in charge of preparing them.
+:::
+:::
+::::
+
+. . .
+
+```{r}
+#| fig-width: 11.5
+#| fig-height: 2.9
+d <- r$basicos$oferta
+sec <- c("A-B Sector primario", "C Manufacturas", "D-S Servicios")
+va <- r$basicos$va$v
+tibble(
+  Medida = factor(c("Gross output", "Intermediate consumption", "Gross value added"),
+                  levels = rev(c("Gross output", "Intermediate consumption", "Gross value added"))),
+  v = c(sum(d[, sec]), sum(r$basicos$utilizacion[, sec]), sum(va))
+) |>
+  ggplot(aes(v, Medida)) +
+  geom_col(fill = "#0F7B5F", width = 0.65) +
+  geom_text(aes(label = num(v)), hjust = -0.1, size = 5.6, color = TINTA) +
+  scale_x_continuous(labels = NULL, expand = expansion(mult = c(0, 0.15))) +
+  labs(x = paste0("Billions of pesos, ", A), y = NULL) +
+  tema_bio(17) +
+  theme(panel.grid = element_blank(), axis.text.y = element_text(color = TINTA))
+```
+
+::: {.amarre style="--c:#2F6DB5;"}
+[Therefore]{.por} [Columns show activities and rows, products. The bioeconomy account classifies the two dimensions separately, and for that one has to know where each data is.]{.txt} [→ Question 2]{.dest}
+:::
+
+# Where are the data in the INDEC file? {.seccion background-color="#0B4A3A"}
+
+Question 2 · Finding answers in the official workbook.
+
+## Tables of supply and use of Argentina
+
+::: {.cifras style="--col:4;"}
+::: {.cifra}
+[107]{.n}
+[economic activities (ISIC Rev. 3)]{.t}
+:::
+::: {.cifra .ambar}
+[`r n_prod`]{.n}
+[Balanced goods and services (CPC 1.1)]{.t}
+:::
+::: {.cifra .azul}
+[2]{.n}
+[sheets: offer and use; value added is at the bottom of the second]{.t}
+:::
+::: {.cifra}
+[`r A`]{.n}
+[last available year, at current prices, at `r tolower(en(cfg$"Unidad INDEC"))`]{.t}
+:::
+:::
+
+. . .
+
+::: {.caja .azul}
+**The sheet `r paste0("<code>", cfg$"Hoja oferta", "</code>")`** runs from output by activity (columns C to DE) to the total supply at purchasers’ prices (`OPC`): `OPB`, `IMPO`, `DI`, `IP`, `Mg D`, `IVA`, `CSCD`.
+:::
+
+::: {.caja .ambar}
+**Sheet `r paste0("<code>", cfg$"Hoja utilización", "</code>")`** contains intermediate consumption by activity and final-use columns for household and government consumption (`CH`, `CP`), exports (`EX`), fixed capital formation (`Fbc Fijo`), valuables (`OV`), and changes in inventories. `DEMANDA` is total demand.
+:::
+
+::: {.caja .neutra}
+**Careful comparison between years.** Classifications change: "715 CSCD" appears since 2019, 651 and 652 appear together since 2020 and "841 L" no longer appears since 2021. And the unit also: 2018 to 2022 come in thousands of pesos and 2023 in millions.
+:::
+
+## Materials for this session {.center}
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.caja}
+**Official INDEC supply and use tables, `r A`**
+
+[Download `r cfg$Archivo`](`r ruta_cou`)
+
+Use the Spanish workbook as published by INDEC to answer the first set of questions.
+:::
+:::
+::: {.column width="50%"}
+::: {.caja .ambar}
+**Bioeconomy tool**
+
+[Open tool](`r URL_HERRAMIENTA`){target="_blank"}
+
+The same table already classified, from 2018 to `r A`, to respond in seconds and reclassify products and activities.
+:::
+:::
+::::
+
+## First round. Read the official Excel workbook
+
+Open **`r cfg$Archivo`** to answer the questions. The answers are in millions of pesos, as in the file.
+
+```{r}
+qa(
+  c(
+    "In the supply matrix, what is the total output of <strong class='destacar'>wine and other fermented beverage production</strong>?",
+    "In the supply matrix, what is the distribution margin for <strong class='destacar'>meat and meat products</strong>?",
+    "What is the margin for <strong class='destacar'>620 Retail trade services</strong>? What stands out?",
+    "In the use matrix, what is the total intermediate consumption of <strong class='destacar'>oilseeds and oleaginous fruits</strong>?",
+    "In the use matrix, how much do <strong class='destacar'>cereal</strong> exports total?"
+  ),
+  c(miles(vinos), miles(margen_carne), miles(margen_620), miles(ui_oleag), miles(x_cereal)),
+  negativas = 3
+)
+```
+
+. . .
+
+::: {.caja .neutra}
+**The peculiarity of question 3.** The margin of trade is negative because it moves: its value leaves the row of commercial services and is divided among the goods that carry it. That is why the margin column sums to zero.
+:::
+
+## Second round: with the tool
+
+The questions now are about the bioeconomy, and each indicates on which screen the answer is.
+
+```{r}
+qa(
+  c(
+    "<strong>Overview.</strong> What share of exports consists of <strong class='destacar'>bioeconomy products</strong>?",
+    "<strong>Overview.</strong> What is the bioeconomy’s contribution to <strong class='destacar'>value added</strong> under the activity and intermediate consumption methods?",
+    "<strong>Reclassify → All indicators.</strong> What are the implicit tax rates for products <strong class='destacar'>in the bioeconomy</strong> and <strong class='azul-t'>outside the bioeconomy</strong>?",
+    "<strong>Tables → Value added by intermediate consumption.</strong> What share of <strong class='destacar'>manufacturing</strong> intermediate consumption consists of bioeconomy inputs?",
+    "<strong>Reclassify → All indicators.</strong> What is each category’s trade balance as a share of GDP?"
+  ),
+  c(
+    pct(p_x),
+    paste(pct(md_a$apriori_bio), "and", pct(md_a$via_ci)),
+    paste(pct(t_a$tasa[t_a$Bio == "Bioeconomía"]), "and", pct(t_a$tasa[t_a$Bio == B_FUE])),
+    pct(ci_manu$pct_bio),
+    paste(pct(sp_a("Bioeconomía")), pct(sp_a(B_PAR)), pct(sp_a(B_FUE)), sep = "; ")
+  )
+)
+```
+
+::: {.amarre style="--c:#C27C0E;"}
+[Therefore]{.por} [All these responses depend on which products and activities we call bioeconomic. What if we classify different?]{.txt} [→ Question 3]{.dest}
+:::
+
+# How much does the account depend on how we classify? {.seccion background-color="#0B4A3A"}
+
+Question 3 · Classification is the most debatable decision on the account. Let's test it.
+
+## Exercise: What if we classify differently?
+
+With the [bioeconomy tool](`r URL_HERRAMIENTA`){target="_blank"}:
+
+::: {.cifras style="--col:4;"}
+::: {.cifra}
+[1]{.n}
+[Choose a dubious product from the [list in Annex](../../materiales/documentos/bioeconomia-argentina-politica-publica/index.qmd#anexo) or from the screen **Classification**.]{.t}
+:::
+::: {.cifra .ambar}
+[2]{.n}
+[Write down what you expect to change, before you touch anything.]{.t}
+:::
+::: {.cifra .azul}
+[3]{.n}
+[Change your category on the screen **Reclassify** and apply the scenario.]{.t}
+:::
+::: {.cifra}
+[4]{.n}
+[Compare the original classification and your scenario. Explain your decision.]{.t}
+:::
+:::
+
+. . .
+
+```{r}
+candidatos |>
+  transmute(
+    Candidate = Producto,
+    `Current category` = Bio,
+    `Exportaciones` = num(Exportaciones),
+    `Importaciones` = num(Importaciones),
+    `Net taxes` = num(`Impuestos menos subvenciones`)
+  ) |>
+  tabla_simple("cou mediano", izq = 2)
+```
+
+[Some candidates to begin with. Billions of pesos, `r A`.]{.pequeno}
+
+## Example: removing fertilizers and pesticides from the partial bioeconomy
+
+:::: {.columns}
+::: {.column width="62%"}
+```{r}
+tabla_simple(escenario, "cou grande")
+```
+
+[Partial bioeconomy, `r A`, with 346 out of the bioeconomy. [Open in tool](`r enlace_herramienta(p = c("346" = B_FUE), anio = A)`){target="_blank"}.]{.pequeno}
+:::
+::: {.column width="38%"}
+::: {.caja}
+**What does not change.** The bioeconomy in the strict sense: continues with `r pct(part_bio(original, "Exportaciones", "Bioeconomía"))` of exports.
+:::
+
+::: {.caja .ambar}
+**What changes the most.** Imports from the partial bioeconomy, because the product is imported a lot.
+:::
+
+::: {.caja .neutra}
+**To discuss.** Should a synthetic pesticide count? And a biological one? The SUT groups them together in a single row.
+:::
+:::
+::::
+
+::: {.amarre style="--c:#0F7B5F;"}
+[Therefore]{.por} [As long as the row does not part, a bioinput policy would be invisible in the account, no matter how we classify it.]{.txt} [→ Course 3 of presentation 3]{.dest}
+:::
+
+## Scenario. Classify each activity by its main product
+
+:::: {.columns}
+::: {.column width="64%"}
+```{r}
+regla$tabla |>
+  arrange(desc(sh)) |>
+  transmute(
+    Actividad = paste(Código, str_trunc(unname(english$activities[Código]), 32)),
+    `Main product` = str_trunc(unname(english$products[product_code]), 32),
+    `%` = pct(sh, 0),
+    `Before → after` = paste0(pill_corta(Antes), " → ", pill_corta(Ahora))
+  ) |>
+  tabla_simple("cou regla", izq = 2)
+```
+
+[Each activity takes the category of its main product, the one with the highest production by `r A`. %: its weight in the production of the activity.]{.pequeno}
+:::
+::: {.column width="36%"}
+::: {.cifras style="--col:1;"}
+::: {.cifra .ambar}
+[`r pct(rv$par0)` → `r pct(rv$par1)`]{.n style="font-size:1.25em;"}
+[value added of partial bioeconomy, method of activities]{.t}
+:::
+::: {.cifra}
+[`r pct(rv$bio0)` → `r pct(rv$bio1)`]{.n style="font-size:1.25em;"}
+[value added of bioeconomy, method of activities]{.t}
+:::
+:::
+
+::: {.caja .neutra}
+**What does not change:** shares in aggregates, the implicit rate, value added via intermediate consumption and multipliers. All depend on the classification of **products**.
+:::
+:::
+::::
+
+## To discuss the scenario
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.incremental style="font-size:0.78em;"}
+- **Is the main product enough?** In 222 Printing, the main item is only `r pct(regla$tabla$sh[regla$tabla$Código == "222"], 0)` of what the activity produces. In 900 Wastes, it is 100%.
+- **Restaurants.** Your product, the food service, is outside the bioeconomy, but `r pct(sum(scn$Valor[scn$Componente == "Consumo intermedio" & scn[["Código columna"]] == "552" & scn[["Bioeconomía Productos"]] == B_BIO]) / sum(scn$Valor[scn$Componente == "Consumo intermedio" & scn[["Código columna"]] == "552"]), 0)` of your inputs are bioeconomy. Where should you see that dependence: in its category or in its multiplier?
+- **Comparability.** ECLAC publications use the original classification. What is more: internal coherence or being able to compare with other countries?
+- **The method.** Value added via intermediate consumption does not move with this scenario. Is it an advantage?
+:::
+:::
+::: {.column width="45%"}
+::: {.caja}
+**Try it.** This link opens the tool with the `r nrow(regla$tabla)` activities already moved:
+
+[Open the scenario in the tool](`r regla$url`){target="_blank"}
+:::
+
+::: {.caja .ambar}
+**Variant.** On the screen **Reclassify**, undo one by one changes that do not convince you and see which indicator moves.
+:::
+:::
+::::
+
+::: {.amarre style="--c:#0F7B5F;"}
+[Therefore]{.por} [Classification is a debatable technical decision. Therefore it has to be public, valid per year and be able to be tested.]{.txt} [→ Course 6 of presentation 3]{.dest}
+:::
+
+## Three Ideas to Take
+
+::: {.cifras style="--col:3;font-size:1.2em;margin-top:0.8em;"}
+::: {.guia style="--c:#2F6DB5;"}
+[How do you read it?]{.g-n}
+
+[Each product fits: what is offered is what is used.]{.g-q}
+
+Therefore, sorting a row carries with it all its uses.
+:::
+::: {.guia style="--c:#C27C0E;"}
+[Where are the data?]{.g-n}
+
+[Data is in the official table, if searchable.]{.g-q}
+
+Knowing the INDEC file allows you to verify any account numbers.
+:::
+::: {.guia style="--c:#0F7B5F;"}
+[How much depends?]{.g-n}
+
+[Classification is a decision, and can be tested.]{.g-q}
+
+Some results move a lot and others almost nothing.
+:::
+:::
+
+::: {.amarre style="--c:#0B4A3A;margin-top:1em;"}
+[What follows]{.por} [With the account constructed and tested, we read its results for public policy.]{.txt} [→ Presentation 3]{.dest}
+:::
+
+## References
+
+::: {#refs}
+:::
+
+##  {.center background-gradient="linear-gradient(125deg, #0B4A3A 0%, #0F7B5F 65%, #C27C0E 135%)"}
+
+::: {style="text-align:center;color:#fff;"}
+[Thank you]{style="font-size:2.4em;font-family:Roboto,sans-serif;font-weight:700;"}
+
+[renatovargas.com](https://renatovargas.com/){style="color:#fff;"}
+:::

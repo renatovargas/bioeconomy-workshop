@@ -1,0 +1,19 @@
+---
+title: "From findings to public policy"
+subtitle: "Results of Argentina and courses of action to discuss"
+---
+
+::::{.slide-embed}
+<iframe class="slide-deck" src="../../slides/03-hallazgos-politica-publica/index.html" title="From findings to public policy" loading="lazy"></iframe>
+::::
+
+::::{.slide-links}
+[⁇  Full screen](../../slides/03-hallazgos-politica-publica/index.html){target="_blank"}
+::::
+
+## Objectives
+
+- Review the main results of the Argentina account
+- Moving from data to public policy questions
+- Compare six courses of action and their tensions
+- Recognize what these data do not allow to affirm

@@ -1,0 +1,38 @@
+---
+title: "Bioeconomy Tool"
+toc: false
+---
+
+Explore Argentina’s 2018–2023 supply and use tables, compare bioeconomy indicators, and see how reclassifying products or activities affects the results.
+
+```{r}
+#| echo: false
+#| results: asis
+deployed <- Sys.getenv("WORKSHOP_TOOL_URL")
+app_url <- if (nzchar(deployed)) deployed else "http://127.0.0.1:3838/"
+cat(as.character(htmltools::tags$a(
+  id = "open-tool", class = "btn btn-primary", href = app_url,
+  if (nzchar(deployed)) "Open the app" else "Open the local app"
+)))
+```
+
+```{=html}
+<script>
+  const appLink = document.getElementById("open-tool");
+  const appURL = new URL(appLink.href);
+  for (const [key, value] of new URLSearchParams(window.location.search)) {
+    if (["tab", "anio", "p", "a"].includes(key)) appURL.searchParams.set(key, value);
+  }
+  appLink.href = appURL.href;
+</script>
+```
+
+## Run the app locally
+
+Clone the [English Shiny tool](https://github.com/renatovargas/bioeconomy-workshop-tool) and install the R packages listed in its README. From the tool repository, start the app on port 3838.
+
+```bash
+Rscript -e 'shiny::runApp(host = "127.0.0.1", port = 3838)'
+```
+
+The link above opens the app and applies any scenario included in the workshop link.

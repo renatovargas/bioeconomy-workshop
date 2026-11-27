@@ -1,0 +1,20 @@
+---
+title: "National accounting and the bioeconomy"
+subtitle: "The method, with the tables of Argentina"
+---
+
+::::{.slide-embed}
+<iframe class="slide-deck" src="../../slides/01-bioeconomia-cuentas-nacionales/index.html" title="National accounting and the bioeconomy" loading="lazy"></iframe>
+::::
+
+::::{.slide-links}
+[⁇  Full screen](../../slides/01-bioeconomia-cuentas-nacionales/index.html){target="_blank"}
+::::
+
+## Objectives
+
+- Understanding what bioeconomy is and what resources it encompasses
+- See how a supply and use table is reordered to make it visible
+- Compare two ways to measure your value added
+- Identifying activities that are most dependent on bioeconomic inputs
+- Locate Argentina in the Latin American Context

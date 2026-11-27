@@ -1,0 +1,999 @@
+[
+  {
+    "objectID": "tool.html",
+    "href": "tool.html",
+    "title": "Bioeconomy Tool",
+    "section": "",
+    "text": "Explore Argentina’s 2018–2023 supply and use tables, compare bioeconomy indicators, and see how reclassifying products or activities affects the results.\nOpen the local app"
+  },
+  {
+    "objectID": "tool.html#run-the-app-locally",
+    "href": "tool.html#run-the-app-locally",
+    "title": "Bioeconomy Tool",
+    "section": "Run the app locally",
+    "text": "Run the app locally\nClone the English Shiny tool and install the R packages listed in its README. From the tool repository, start the app on port 3838.\nRscript -e 'shiny::runApp(host = \"127.0.0.1\", port = 3838)'\nThe link above opens the app and applies any scenario included in the workshop link."
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#three-questions-guide-this-session",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#three-questions-guide-this-session",
+    "title": "Supply and use tables",
+    "section": "Three questions guide this session",
+    "text": "Three questions guide this session\n\n\nQuestion 1\nHow do you read a supply and use table?\nWhat is production, how it is valued and why each product fits.\nThe concepts behind each cell\n\n\nQuestion 2\nWhere are the data in the INDEC file?\nHow the official tableau is organized and how to find a data by hand.\nFirst round, by hand · second, with tool\n\n\nQuestion 3\nHow much does the account depend on how we classify?\nWhat changes in results when a product or activity changes category.\nExercise and reclassification scenario\n\n\n\nThe course of the meeting\n\n\nConceptsproduction account\n\n→\n\nThe filethe INDEC SUT\n\n→\n\nBy handsearch the official Excel\n\n→\n\nWith the toolthe same questions\n\n→\n\nReclassifytest the account\n\n\nPresentation 1 showed how the table becomes a classified database. Here we use it."
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#the-production-account",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#the-production-account",
+    "title": "Supply and use tables",
+    "section": "The production account",
+    "text": "The production account\n\n“The production account is the first of the succession of accounts prepared for the units and institutional sectors that shows how income is generated, distributed and used in the economy.\nThe activities defined as production determine the magnitude of GDP and the income level of the economy.\nStrictly speaking, the production account for the total economy is the aggregation of the production accounts of each unit of production.” (Comisión Europea et al., 2008, p. 109)"
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#what-is-production",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#what-is-production",
+    "title": "Supply and use tables",
+    "section": "What is production?",
+    "text": "What is production?\n\n“Production is an activity carried out under the responsibility, control and management of an institutional unit, which uses inputs of labour, capital and goods and services to obtain other goods and service.” (Comisión Europea et al., 2008, p. 109)\n\n\n\nThe balancing item of the production account is value added, calculated as output less intermediate consumption.\n\n\nTherefore The value added exists by activity, not by product. To measure that of the bioeconomy it is necessary to decide which part of each activity corresponds to it. → Methods of presentation 1"
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#from-basic-prices-to-purchasers-prices",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#from-basic-prices-to-purchasers-prices",
+    "title": "Supply and use tables",
+    "section": "From basic prices to purchasers’ prices",
+    "text": "From basic prices to purchasers’ prices\n\n\nBasic prices\n\n\n\n\n\n\n\nTaxes on products excluding VAT invoiced\n\n\n−\n\n\nSubsidies for products\n\n\n=\n\n\nProducer prices\n\n\n\n\n\nProducer prices\n\n\n\n\n\n\n\nVAT not deductible by the buyer\n\n\n\n\n\n\n\nSeparately invoiced transportation\n\n\n\n\n\n\n\nWholesale and retail trade margins\n\n\n=\n\n\nPurchasers’ prices\n\n\n\n\n\nIn the INDEC SUT, the supply sheet runs this path by product: from production at basic prices (OPB) to total supply at purchasers’ prices (OPC). Trade margins add up to zero in the total economy: they are subtracted from the line of commercial services and added to the goods that carry them.\n\n\nTherefore The taxes that separate one price from the other are those that give the implicit rate of the bioeconomy. → Finding 1 of the presentation 3"
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#the-balance-of-products",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#the-balance-of-products",
+    "title": "Supply and use tables",
+    "section": "The balance of products",
+    "text": "The balance of products\n\n\nFor each good or service, what is available is equal to what is used:\n\nSupply = output + imports + net taxes + margins\n\n\nUse = intermediate consumption + final consumption + capital formation + exports\n\n\nExample: cereals in Argentina, 2023\n\n\n\n\n\nBillions of pesos\nValue\n\n\n\n\nOutput at basic prices\n5,184.9\n\n\n(+) Imports\n35.9\n\n\n(+) Taxes less subsidies\n385.6\n\n\n(+) Margins\n13.4\n\n\n(=) Total supply\n5,619.8\n\n\nIntermediate consumption\n2,533.3\n\n\n(+) Final consumption\n62.5\n\n\n(+) Capital formation and inventories\n584.2\n\n\n(+) Exports\n2,439.8\n\n\n(=) Total use\n5,619.8\n\n\n\n\n\n\n\nTherefore Classifying a product row assigns its output, imports, taxes, and uses to the same category. → That is why products are classified"
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#what-role-do-supply-and-use-tables-play",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#what-role-do-supply-and-use-tables-play",
+    "title": "Supply and use tables",
+    "section": "What role do supply and use tables play?",
+    "text": "What role do supply and use tables play?\n\n\n\nProduction account. They show the production account of all sectors of the economy in a single instrument (or two).\n\n\n\nProduct balance. They show the balance of all goods and services recognized by the institution in charge of preparing them.\n\n\n\n\n\n\n\n\n\n\n\n\n\nTherefore Columns show activities and rows, products. The bioeconomy account classifies the two dimensions separately, and for that one has to know where each data is. → Question 2"
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#tables-of-supply-and-use-of-argentina",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#tables-of-supply-and-use-of-argentina",
+    "title": "Supply and use tables",
+    "section": "Tables of supply and use of Argentina",
+    "text": "Tables of supply and use of Argentina\n\n\n107 economic activities (ISIC Rev. 3)\n\n\n222 Balanced goods and services (CPC 1.1)\n\n\n2 sheets: offer and use; value added is at the bottom of the second\n\n\n2023 last available year, at current prices, at millions of pesos\n\n\n\n\nThe sheet Mat_Of_pc_2023 runs from output by activity (columns C to DE) to the total supply at purchasers’ prices (OPC): OPB, IMPO, DI, IP, Mg D, IVA, CSCD.\n\n\nSheet Mat_Ut_pc_2023 contains intermediate consumption by activity and final-use columns for household and government consumption (CH, CP), exports (EX), fixed capital formation (Fbc Fijo), valuables (OV), and changes in inventories. DEMANDA is total demand.\n\n\nCareful comparison between years. Classifications change: “715 CSCD” appears since 2019, 651 and 652 appear together since 2020 and “841 L” no longer appears since 2021. And the unit also: 2018 to 2022 come in thousands of pesos and 2023 in millions."
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#materials-for-this-session",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#materials-for-this-session",
+    "title": "Supply and use tables",
+    "section": "Materials for this session",
+    "text": "Materials for this session\n\n\n\nOfficial INDEC supply and use tables, 2023\nDownload sh_cou_2023_06_26.xls\nUse the Spanish workbook as published by INDEC to answer the first set of questions.\n\n\n\nBioeconomy tool\nOpen tool\nThe same table already classified, from 2018 to 2023, to respond in seconds and reclassify products and activities."
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#first-round.-read-the-official-excel-workbook",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#first-round.-read-the-official-excel-workbook",
+    "title": "Supply and use tables",
+    "section": "First round. Read the official Excel workbook",
+    "text": "First round. Read the official Excel workbook\nOpen sh_cou_2023_06_26.xls to answer the questions. The answers are in millions of pesos, as in the file.\n\n\nQuestionAnswer1. In the supply matrix, what is the total output of wine and other fermented beverage production?530,8762. In the supply matrix, what is the distribution margin for meat and meat products?2,896,6583. What is the margin for 620 Retail trade services? What stands out?-23,692,5774. In the use matrix, what is the total intermediate consumption of oilseeds and oleaginous fruits?4,498,9525. In the use matrix, how much do cereal exports total?2,439,785\n\n\n\n\nThe peculiarity of question 3. The margin of trade is negative because it moves: its value leaves the row of commercial services and is divided among the goods that carry it. That is why the margin column sums to zero."
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#second-round-with-the-tool",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#second-round-with-the-tool",
+    "title": "Supply and use tables",
+    "section": "Second round: with the tool",
+    "text": "Second round: with the tool\nThe questions now are about the bioeconomy, and each indicates on which screen the answer is.\n\n\nQuestionAnswer1. Overview. What share of exports consists of bioeconomy products?44.3%2. Overview. What is the bioeconomy’s contribution to value added under the activity and intermediate consumption methods?12.8% and 14.5%3. Reclassify → All indicators. What are the implicit tax rates for products in the bioeconomy and outside the bioeconomy?13.1% and 8.1%4. Tables → Value added by intermediate consumption. What share of manufacturing intermediate consumption consists of bioeconomy inputs?27.9%5. Reclassify → All indicators. What is each category’s trade balance as a share of GDP?4.3%; -1.5%; -4.4%\n\n\n\nTherefore All these responses depend on which products and activities we call bioeconomic. What if we classify different? → Question 3"
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#exercise-what-if-we-classify-differently",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#exercise-what-if-we-classify-differently",
+    "title": "Supply and use tables",
+    "section": "Exercise: What if we classify differently?",
+    "text": "Exercise: What if we classify differently?\nWith the bioeconomy tool:\n\n\n1 Choose a dubious product from the list in Annex or from the screen Classification.\n\n\n2 Write down what you expect to change, before you touch anything.\n\n\n3 Change your category on the screen Reclassify and apply the scenario.\n\n\n4 Compare the original classification and your scenario. Explain your decision.\n\n\n\n\n\n\n\n\nCandidate\nCurrent category\nExports\nImports\nNet taxes\n\n\n\n\nPharmaceutical products\nPartial bioeconomy\n338\n990\n197\n\n\nBasic organic chemicals\nPartial bioeconomy\n100\n789\n125\n\n\nFertilizers and pesticides\nPartial bioeconomy\n135\n613\n137\n\n\nServices incidental to agriculture, hunti...\nBioeconomy\n5\n0\n3\n\n\n\n\n\nSome candidates to begin with. Billions of pesos, 2023."
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#example-removing-fertilizers-and-pesticides-from-the-partial-bioeconomy",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#example-removing-fertilizers-and-pesticides-from-the-partial-bioeconomy",
+    "title": "Supply and use tables",
+    "section": "Example: removing fertilizers and pesticides from the partial bioeconomy",
+    "text": "Example: removing fertilizers and pesticides from the partial bioeconomy\n\n\n\n\n\n\n\nIndicator\nOriginal\nScenario\nChange (pp)\n\n\n\n\nOutput\n5.8%\n5.3%\n-0.5\n\n\nIntermediate consumption\n7.9%\n6.3%\n-1.5\n\n\nImports\n15.5%\n13.3%\n-2.2\n\n\nExports\n5.9%\n5.4%\n-0.6\n\n\nTaxes less subsidies\n8.4%\n8.0%\n-0.5\n\n\nFinal consumption\n9.9%\n9.8%\n-0.1\n\n\nImplicit tax rate\n13.4%\n13.8%\n0.4\n\n\n\n\n\nPartial bioeconomy, 2023, with 346 out of the bioeconomy. Open in tool.\n\n\nWhat does not change. The bioeconomy in the strict sense: continues with 44.3% of exports.\n\n\nWhat changes the most. Imports from the partial bioeconomy, because the product is imported a lot.\n\n\nTo discuss. Should a synthetic pesticide count? And a biological one? The SUT groups them together in a single row.\n\n\n\nTherefore As long as the row does not part, a bioinput policy would be invisible in the account, no matter how we classify it. → Course 3 of presentation 3"
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#scenario.-classify-each-activity-by-its-main-product",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#scenario.-classify-each-activity-by-its-main-product",
+    "title": "Supply and use tables",
+    "section": "Scenario. Classify each activity by its main product",
+    "text": "Scenario. Classify each activity by its main product\n\n\n\n\n\n\n\nActivity\nMain product\n%\nBefore → after\n\n\n\n\n900 Sewage and refuse disposal, s...\nSewerage, waste disposal, san...\n100%\nPartial → Outside\n\n\n552 Restaurants, bars and canteens\nFood serving services\n96%\nPartial → Outside\n\n\n292 Manufacture of special-purpos...\nAgricultural or forestry mach...\n81%\nOutside → Partial\n\n\n41 Water collection, treatment a...\nWater distribution services t...\n77%\nPartial → Outside\n\n\n016 Construction for crop and ani...\nConstruction services for agr...\n61%\nBio → Outside\n\n\n37/38 Recycling; repair and mainten...\nMaintenance and repair of fab...\n44%\nPartial → Outside\n\n\n222 Printing and service activiti...\nRegisters, account books, not...\n34%\nOutside → Partial\n\n\n2411 Manufacture of compressed and...\nBasic organic chemicals\n33%\nOutside → Partial\n\n\n\n\n\nEach activity takes the category of its main product, the one with the highest production by 2023. %: its weight in the production of the activity.\n\n\n\n6.5% → 4.8% value added of partial bioeconomy, method of activities\n\n\n12.8% → 12.7% value added of bioeconomy, method of activities\n\n\n\nWhat does not change: shares in aggregates, the implicit rate, value added via intermediate consumption and multipliers. All depend on the classification of products."
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#to-discuss-the-scenario",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#to-discuss-the-scenario",
+    "title": "Supply and use tables",
+    "section": "To discuss the scenario",
+    "text": "To discuss the scenario\n\n\n\n\nIs the main product enough? In 222 Printing, the main item is only 34% of what the activity produces. In 900 Wastes, it is 100%.\nRestaurants. Your product, the food service, is outside the bioeconomy, but 71% of your inputs are bioeconomy. Where should you see that dependence: in its category or in its multiplier?\nComparability. ECLAC publications use the original classification. What is more: internal coherence or being able to compare with other countries?\nThe method. Value added via intermediate consumption does not move with this scenario. Is it an advantage?\n\n\n\n\nTry it. This link opens the tool with the 8 activities already moved:\nOpen the scenario in the tool\n\n\nVariant. On the screen Reclassify, undo one by one changes that do not convince you and see which indicator moves.\n\n\n\nTherefore Classification is a debatable technical decision. Therefore it has to be public, valid per year and be able to be tested. → Course 6 of presentation 3"
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#three-ideas-to-take",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#three-ideas-to-take",
+    "title": "Supply and use tables",
+    "section": "Three Ideas to Take",
+    "text": "Three Ideas to Take\n\n\nHow do you read it?\nEach product fits: what is offered is what is used.\nTherefore, sorting a row carries with it all its uses.\n\n\nWhere are the data?\nData is in the official table, if searchable.\nKnowing the INDEC file allows you to verify any account numbers.\n\n\nHow much depends?\nClassification is a decision, and can be tested.\nSome results move a lot and others almost nothing.\n\n\n\nWhat follows With the account constructed and tested, we read its results for public policy. → Presentation 3"
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#references",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#references",
+    "title": "Supply and use tables",
+    "section": "References",
+    "text": "References\n\n\nComisión Europea, Fondo Monetario Internacional, Organización para la Cooperación y el Desarrollo Económico, Naciones Unidas, & Banco Mundial. (2008). Sistema de cuentas nacionales 2008. Naciones Unidas. https://unstats.un.org/unsd/nationalaccount/docs/sna2008spanish.pdf"
+  },
+  {
+    "objectID": "slides/02-cuadros-oferta-utilizacion/index.html#section",
+    "href": "slides/02-cuadros-oferta-utilizacion/index.html#section",
+    "title": "Supply and use tables",
+    "section": "",
+    "text": "Thank you\nrenatovargas.com"
+  },
+  {
+    "objectID": "materiales/presentaciones/03-hallazgos-politica-publica.html#objectives",
+    "href": "materiales/presentaciones/03-hallazgos-politica-publica.html#objectives",
+    "title": "From findings to public policy",
+    "section": "Objectives",
+    "text": "Objectives\n\nReview the main results of the Argentina account\nMoving from data to public policy questions\nCompare six courses of action and their tensions\nRecognize what these data do not allow to affirm",
+    "crumbs": [
+      "Materials",
+      "Presentations",
+      "From findings to public policy"
+    ]
+  },
+  {
+    "objectID": "materiales/presentaciones/01-bioeconomia-cuentas-nacionales.html#objectives",
+    "href": "materiales/presentaciones/01-bioeconomia-cuentas-nacionales.html#objectives",
+    "title": "National accounting and the bioeconomy",
+    "section": "Objectives",
+    "text": "Objectives\n\nUnderstanding what bioeconomy is and what resources it encompasses\nSee how a supply and use table is reordered to make it visible\nCompare two ways to measure your value added\nIdentifying activities that are most dependent on bioeconomic inputs\nLocate Argentina in the Latin American Context",
+    "crumbs": [
+      "Materials",
+      "Presentations",
+      "National accounting and the bioeconomy"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "",
+    "text": "The bioeconomy encompasses the production, use, conservation, and regeneration of biological resources, and the related knowledge, science, technology, and innovation that provide products and services across the economy (Comisión Económica para América Latina y el Caribe, 2022). This definition came out of the Global Bioeconomy Summits (International Advisory Council on Global Bioeconomy, 2020) and was adopted by Costa Rica in its national strategy (Gobierno de Costa Rica, 2020). Its goal is a more sustainable and inclusive economy.\nThe definition encompasses agriculture, livestock, fisheries, and forestry, as well as the industries that process biological resources, such as food, beverages, textiles, wood products, and biochemicals. It also includes the services and knowledge on which they depend. Conservation and regeneration are part of the definition. This broad scope helps guide strategy, but it poses a measurement problem. A strategy needs a measure to set objectives, allocate resources, and evaluate results, while the bioeconomy spans several of the categories that national statistical systems usually measure.\nNational accounts classify industries by their production processes and products by their physical characteristics or functions. Bioeconomy activities therefore appear across agriculture, food manufacturing, chemicals, textiles, trade, and many services. A thematic account, the 2025 SNA term for this type of satellite account, reorganizes information from the central framework around a topic while preserving accounting balances (Comisión Europea et al., 2025). This makes the estimates comparable with GDP and other macroeconomic statistics.\nThis document applies this idea to Argentina. First, it summarizes the method, with the minimum technical detail to interpret the results. Then, it presents what the account shows for the period 2018–2023 and, finally, it discusses the public policy decisions that these results help to formulate. The complete method and comparison with other countries in the region are in Vargas et al. (2022) and Vargas et al. (2023).",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#supply-and-use-tables",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#supply-and-use-tables",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "2.1 Supply and use tables",
+    "text": "2.1 Supply and use tables\nSupply and use tables (SUTs) show how goods and services flow through the economy (Comisión Europea et al., 2008). For each product, the supply table records domestic output by industry, imports, and the trade and transport margins and taxes less subsidies that are added at purchasers’ prices. The use table records intermediate consumption, household and government final consumption, gross capital formation, and exports. Total supply equals total use for each product.\nReading down an industry column shows what it produces and what it purchases as inputs. Output less intermediate consumption is gross value added. This includes compensation of employees, gross operating surplus and mixed income, and other taxes less subsidies on production. Adding taxes less subsidies on products to total gross value added gives GDP. The account uses both dimensions of the SUT, products and industries.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#a-border-in-three-categories",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#a-border-in-three-categories",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "2.2 A border in three categories",
+    "text": "2.2 A border in three categories\nThe first step is to define the scope of the bioeconomy. The 2025 SNA organizes thematic accounts around a key activity, a group of industries and products that can span several sections of the international classifications. Its boundaries should be explicit before compiling the account (Comisión Europea et al., 2025, para. 38.21 and 38.29). Following Vargas et al. (2022) and Vargas et al. (2023), the account assigns products and activities to three categories.\nThe bioeconomy category covers products derived from biological resources and activities whose primary output is those products. The earlier method called them characteristic products and activities (Vargas et al., 2022). The partial bioeconomy groups products and activities whose biological and nonbiological shares cannot be separated with the published SUTs. Chemicals are an example because a single group can include synthetic, plant-derived, and animal-derived compounds. The 2025 SNA recommends breaking down rows and columns that straddle the boundary to identify their bioeconomy share (Comisión Europea et al., 2025, para. 38.32). The available INDEC detail supports a separate partial category, corresponding to the extended characteristic category in the earlier method. Products and activities outside the bioeconomy correspond to the earlier non-characteristic category. The annex lists the assignments.\nThe account classifies products and activities separately because one product can be produced by several industries and one industry can produce several products. An industry outside the bioeconomy may produce biological products as secondary output and buy biological inputs. The 2025 SNA explicitly allows a thematic account to include such secondary output (Comisión Europea et al., 2025, para. 38.24).",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#from-table-to-database",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#from-table-to-database",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "2.3 From Table to Database",
+    "text": "2.3 From Table to Database\nINDEC publishes the SUTs as matrices with products in rows and activities or final uses in columns. Each nonzero cell becomes one record with the table name, product, activity or use, bioeconomy categories, and value. A pivot table can reconstruct the original totals from those records. Reclassification can then be applied to the records directly.\nThe account combines INDEC’s SUTs for 2018–2023 (Instituto Nacional de Estadística y Censos, s.f.) in one dataset with values in millions of pesos at current prices. It applies the bioeconomy classification developed by Vargas et al. (2023). The processing scripts match rows and columns by code, accounting for changes in INDEC’s nomenclature between years. Each code has a single classification for the years it is in use. The scripts check supply and use balances and the published row totals. With the original classification, the 2018 data match Vargas et al. (2023) cell by cell, yielding 46.7% of exports and an implicit tax rate of 17.8%.\nWith regard to that publication, the classification incorporates a correction. 050 Fishing was listed in section B and as non-bioeconomic. That letter corresponds to fishing in the ISIC Rev. 3, which is the one used by INDEC, but to mining and quarrying in Rev. 4, which is what uses the account. Fishing now goes to section A and bioeconomy, as does the fish it produces. The correction raises the bioeconomic value added of 2018 from 10.9% to 11.3% by the activity method, and from 12.3% through 12.4% through the intermediate consumption method.\nThe basis, classification and all indicators of this document can be explored in the bioeconomy tool, which also allows to reclassify products and activities and compare the result with the original classification.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#two-ways-to-measure-value-added",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#two-ways-to-measure-value-added",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "2.4 Two Ways to Measure Value Added",
+    "text": "2.4 Two Ways to Measure Value Added\nThe products have an offer and use, but the value added exists only by activity. Measuring how much the bioeconomy contributes to GDP requires, therefore, deciding what part of the value added of each activity corresponds to it. The traditional calculation solves the question in advance: it classifies the activities and adds the value addeds of those that are bioeconomic. It is a simple and transparent measure, but it treats the bioeconomic condition as a fixed attribute of every activity, when in practice each one combines inputs of biological and non-biological origin. A restaurant, for example, is not a bioeconomic activity, but much of what it buys is food.\nTherefore Vargas et al. (2023) propose a second measure, which assigns to each section of activity a part of its value added in proportion to the weight of the bioeconomic inputs in their intermediate consumption. This measure recognizes that the bioeconomy is present, in different degrees, in almost the whole economy. Neither is the correct one: the first answer answers the question of how much bioeconomic activities generate, and the second, how much of the total value added is supported by biological inputs. The distance between the two is in itself informative.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#input-use-multipliers",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#input-use-multipliers",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "2.5 Input use multipliers",
+    "text": "2.5 Input use multipliers\nThe value added describes what each activity generates, but not the relationships between them. To capture these chains, the account estimates how many inputs of bioeconomy and partial bioeconomy require each activity, directly and indirectly, for each weight that it delivers to the final demand. The direct requirement is what the activity buys from its suppliers; the indirect, what those suppliers buy in turn, and so on throughout the chain. The calculation is made with the reverse matrix of Leontief derived from the same SUT, under the assumption of industry technology, according to which each activity uses the same mixture of inputs for all products it manufactures.\nAs the distribution of these multipliers is very asymmetrical, the activities are grouped according to their distance to the median measured in median absolute deviations (MAD), a criterion that, unlike the mean and standard deviation, is not allowed to drag by a few extreme values. Dependence is very high when the multiplier exceeds the median by more than three MAD, high when it exceeds it by more then two and over the median when higher by more of one.\nThese multipliers have limits that should be explained. INDEC SUTs are at purchasers’ prices and do not separate domestic inputs from imported ones, so levels are overestimated: part of what appears as internal chaining is actually import demand. That is why multipliers serve to sort activities according to their relative dependence on biological inputs, but not to predict the impact of a change in demand, which would require a domestic input–output matrix at basic prices.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#the-overview",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#the-overview",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "3.1 The overview",
+    "text": "3.1 The overview\nIn 2023, bioeconomic products accounted for 16.8% of production, 18.8% of intermediate consumption, 24.3% of final consumption and 44.3% of exports (Figure 1). Their share is much lower in imports (8.9%), and in gross capital formation (6.2%). The profile is that of an economy that produces and exports goods of biological origin much higher than that that which imports or uses them to invest.\nThe comparison with the thirteen countries studied in Vargas et al. (2023) confirms this feature. Where Argentina departs most from the regional average is in exports, with 44.3% versus 28.6%. In product taxes it was well above the region average (24.5%) until 2021, when it reached 32.9%, and in 2023 it remained at 23.8%.\n\n\n\n\n\n\n\n\nFigure 1: Argentina’s shares of the main aggregates by product category, 2023\n\n\n\n\n\nThese shares were not stable over the period (Figure 2). The share of exports rose from 46.7% in 2018 to 58.6% in 2021 and fell to 44.3% in 2023, the year of drought. The production track followed a similar, albeit smoother, path. As the figures are at current prices, these movements combine changes in the quantities produced with changes in relative prices, and the account does not allow them to be separated.\n\n\n\n\n\n\n\n\nFigure 2: Argentina’s shares of the main aggregates by product category, 2018–2023\n\n\n\n\n\nThe Table 1 and Table 2 present the complete tables with the bioeconomic classification. Their value is at the crossings that allow double classification: they show, for example, how many bioeconomic products produce activities outside the bioeconomy and how much bioeconomic inputs they buy.\n\n\n\nTable 1: Argentina: bioeconomic supply, 2023 (billions of pesos at current prices)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBioeconomy\nPartial bioeconomy\nOutside the bioeconomy\nImports\nCIF/FOB adjustment\nTaxes less subsidies\nDistribution margins\nTotal\n\n\nPrimary\nsector\nManufactures\nManufactures\nServices\nPrimary\nsector\nManufactures\nServices\n\n\n\n\nBioeconomy\n22,538\n31,317\n313\n15\n\n22\n87\n2,434\n\n7,103\n17,876\n81,705\n\n\n Agricultural products\n21,583\n804\n33\n\n\n\n16\n1,873\n\n915\n4,381\n29,605\n\n\n Manufactures\n\n30,513\n263\n15\n\n22\n71\n562\n\n6,184\n13,495\n51,125\n\n\n Other services\n955\n\n18\n\n\n\n\n\n\n3\n\n976\n\n\nPartial bioeconomy\n\n215\n12,409\n800\n\n5,439\n\n4,247\n\n2,523\n8,215\n33,846\n\n\n Manufactures\n\n215\n12,389\n\n\n5,439\n\n4,183\n\n2,519\n8,214\n32,960\n\n\n Utilities\n\n\n\n103\n\n\n\n\n\n\n\n103\n\n\n Other services\n\n\n19\n697\n\n\n\n64\n\n3\n\n783\n\n\nOutside the bioeconomy\n210\n1,490\n1,627\n11,451\n12,728\n46,099\n177,066\n20,631\n-1,126\n20,233\n-26,091\n264,320\n\n\n Mining products\n\n21\n\n\n9,199\n69\n\n1,044\n\n-299\n1,507\n11,540\n\n\n Manufactures\n\n208\n701\n2\n\n42,035\n483\n13,257\n\n5,636\n16,070\n78,392\n\n\n Utilities\n\n\n\n350\n2\n\n5,811\n237\n\n478\n\n6,877\n\n\n Construction\n210\n17\n55\n\n1,420\n445\n16,859\n21\n\n1,301\n\n20,327\n\n\n Trade\n\n525\n193\n106\n1\n1,501\n38,765\n\n\n-6\n-38,499\n2,586\n\n\n Other services\n\n720\n677\n10,994\n2,106\n2,050\n115,149\n6,073\n-1,126\n13,124\n-5,169\n144,598\n\n\nCIF/FOB adjustment\n\n\n\n\n\n\n\n-1,126\n1,126\n\n\n\n\n\nDirect purchases\n\n\n\n\n\n\n\n333\n\n\n\n333\n\n\nTotal supply\n22,748\n33,021\n14,349\n12,266\n12,728\n51,560\n177,154\n26,520\n\n29,859\n\n380,204\n\n\n\n\n\n\n\n\n\n\n\n\nTable 2: Argentina: bioeconomic use 2023 (billions of pesos at current prices)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBioeconomy\nPartial bioeconomy\nOutside the bioeconomy\nExports\nFinal consumption\nGross capital formation\nTotal\n\n\nPrimary\nsector\nManufactures\nManufactures\nServices\nPrimary\nsector\nManufactures\nServices\n\n\n\n\nBioeconomy\n5,235\n17,707\n761\n4,521\n\n276\n1,587\n10,734\n38,599\n2,284\n81,705\n\n\n Agricultural products\n3,163\n13,160\n257\n1,431\n\n33\n208\n3,865\n5,440\n2,047\n29,605\n\n\n Manufactures\n1,106\n4,544\n502\n3,090\n\n243\n1,378\n6,865\n33,158\n237\n51,125\n\n\n Other services\n966\n3\n2\n\n\n\n\n5\n\n\n976\n\n\nPartial bioeconomy\n2,390\n664\n2,978\n257\n174\n2,915\n3,197\n1,433\n15,731\n4,104\n33,846\n\n\n Manufactures\n2,390\n655\n2,971\n256\n132\n2,905\n3,073\n1,218\n15,327\n4,032\n32,960\n\n\n Utilities\n\n9\n8\n1\n3\n10\n72\n\n\n\n103\n\n\n Other services\n\n\n\n\n40\n\n52\n215\n404\n72\n783\n\n\nOutside the bioeconomy\n3,796\n4,988\n5,055\n2,443\n5,752\n31,720\n63,317\n12,064\n104,665\n30,517\n264,320\n\n\n Mining products\n\n185\n235\n14\n187\n5,337\n2,783\n2,408\n374\n19\n11,540\n\n\n Manufactures\n1,033\n1,825\n2,462\n855\n1,712\n20,240\n15,963\n5,374\n17,315\n11,614\n78,392\n\n\n Utilities\n19\n357\n144\n152\n205\n565\n3,411\n1\n2,022\n\n6,877\n\n\n Construction\n9\n\n\n45\n26\n3\n1,361\n12\n\n18,871\n20,327\n\n\n Trade\n906\n103\n98\n1\n1\n675\n804\n\n\n\n2,586\n\n\n Other services\n1,829\n2,519\n2,116\n1,377\n3,623\n4,901\n38,996\n4,269\n84,955\n14\n144,598\n\n\nDirect purchases\n\n\n\n\n\n\n\n333\n\n\n333\n\n\nTotal use\n11,422\n23,359\n8,795\n7,222\n5,926\n34,912\n68,102\n24,565\n158,995\n36,905\n380,204\n\n\nGross value added\n11,326\n9,662\n5,554\n5,044\n6,801\n16,648\n109,052\n\n\n\n164,087",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#value-added",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#value-added",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "3.2 Value added",
+    "text": "3.2 Value added\nBy the method of activities, bioeconomic activities generated 12.8% of the gross value added of 164,087 billion pesos in 2023, and those of partial bioeconomy, another 6.5%. By the intermediate consumption method, the contribution of the bioeconomy is 14.5%;\nThe second measure usually exceeds the first measure, because it collects the biological content of activities that are not classified as bioeconomic. This is the case in 4 of the 6 years of the period; the ratio is invested in 2020 and 2021 (Figure 3). One possible explanation is that in those years agricultural prices increased the value added of primary production more than changed the composition of inputs from the rest of the economy, although a SUT at current prices does not allow to verify it. The year 2023 illustrates the reverse mechanism: the method of activities dropped to 12.8% since 14.1% the previous year, while that of intermediate consumption remained in 14.5%. Drought hit primary production, but much less altered the mixture of inputs of other activities.\n\n\n\n\n\n\n\n\nFigure 3: Argentina’s bioeconomy value added by method, 2018–2023",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#external-trade-surplus-and-concentration",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#external-trade-surplus-and-concentration",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "3.3 External trade: surplus and concentration",
+    "text": "3.3 External trade: surplus and concentration\nForeign trade is the area where Argentina’s bioeconomy has the most weight. In 2023, bioeconomic products generated a trade balance of 8,300 billion pesos, equivalent to 4.3% GDP. On the other hand, products of partial bioeconomy registered a deficit of 2,814 billions and products outside the bioeconomy, one of 8,567. In other words, the bioeconomic surplus finances much of the net imports of the rest of the economy.\nFive product groups account for 75.1% of bioeconomy exports (Table 3). Cereals, oilcake, vegetable oils, meat, and oilseeds dominate throughout the period (Figure 5). The size of the surplus varies considerably. It reached 9.5% of GDP in 2021 and fell to 4.3% in 2023 (Figure 4). Harvests, international prices, and the exchange rate all contribute to those changes.\n\n\n\n\n\n\n\n\nFigure 4: Argentina’s trade balance by product category as a share of GDP, 2018–2023\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 5: Composition of Argentina’s bioeconomy exports, 2018–2023\n\n\n\n\n\n\n\n\nTable 3: Argentina: main bioeconomic exports, 2023 (billions of pesos at current prices)\n\n\n\n\n\n\n\nProduct\nExports\nShare of bioeconomy exports\nOutput\nImplicit tax rate\n\n\n\n\nCereals\n2,440\n22.7%\n5,185\n7.4%\n\n\nCotton linters; oilcake and other solid residues from vegetable oil extraction; oilseed and oleaginous fruit flours and meals other than mustard; vegetable waxes other than triglycerides; degras and other residues\n2,402\n22.4%\n2,623\n11.6%\n\n\nAnimal and vegetable oils and fats\n1,656\n15.4%\n4,286\n13.1%\n\n\nMeat and meat products\n971\n9.0%\n5,938\n15.5%\n\n\nOilseeds and oleaginous fruits\n591\n5.5%\n4,245\n-4.5%\n\n\nOther dairy products\n370\n3.5%\n1,626\n24.1%\n\n\nLive, fresh or chilled fish, unfrozen crustaceans, oysters and other live, fresh or chilled aquatic invertebrates, and other aquatic products\n359\n3.3%\n666\n3.7%\n\n\nWines\n208\n1.9%\n520\n17.2%",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#taxes-on-products",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#taxes-on-products",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "3.4 Taxes on products",
+    "text": "3.4 Taxes on products\nIn the SNA, taxes on products are those paid per unit of good or service produced or marketed: non-deductible VAT, domestic excise duties and import and export duties, among others. Subsidies for products are subtracted. Divide that net revenue between the value of production of a group of products gives its implicit tax rate, a summary measure of the burden they bear.\nThe implicit rate on bioeconomic products was 13.1% in 2023, compared to 8.1% in products outside the bioeconomy, and was higher in all years of the period (Figure 6). Vargas et al. (2023) They had already pointed out that Argentina had the highest rate of the thirteen countries studied. It should be specified what this figure means. It is not the result of a tax policy towards the bioeconomy, which does not exist as such, but the net sum of instruments created for different purposes and at different times.\nDisaggregating it helps interpret it. Tobacco, alcoholic beverages, beer and non-alcoholic beverages contribute 25.9% of what is collected on bioeconomic products, and their taxes are mainly in line with public health objectives. Without them, the rate drops to 10.4%, which remains higher than that of the rest of the economy. Part of the remaining difference is concentrated in products with strong export orientation, such as oils and oilcake, suggesting that there are export duties. The SUT, however, records net taxes without distinguishing instruments, and that hypothesis can only be verified with tax data.\n\n\n\n\n\n\n\n\nFigure 6: Argentina’s implicit tax rate on products, 2018–2023",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#value-chain-linkages",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#value-chain-linkages",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "3.5 Value-chain linkages",
+    "text": "3.5 Value-chain linkages\nThe multipliers show that dependence on bioeconomic inputs is not limited to the primary sector. 32 highly dependent activities include the meat industry, animal feed, dairy, leather, oils and restaurants, i.e. much of agro-industry and some services. Overall, activities that exceed the median by more than one MAD generate 22.2% of the value added (Table 4).\nThe demand multiplier, which measures the total production required throughout the economy for each peso of final demand of an activity, is on average higher in bioeconomic activities (2.48) than in activities outside the bioeconomy (2.03). The result coincides in direction with that obtained for Costa Rica (Vargas et al., 2022), although, as explained, the levels are overestimated because the tables do not separate the imported inputs.\n\n\n\nTable 4: Argentina: activities with greater direct and indirect use of inputs of bioeconomy and partial bioeconomy, 2023 (weights per peso of final demand)\n\n\n\n\n\n\n\nActivity\nSection\nMultiplier\nValue added (billions of pesos)\n\n\n\n\nProcessing and preserving of meat and manufacture of meat products\nC\n1.33\n1,165\n\n\nManufacture of prepared animal feeds\nC\n1.23\n497\n\n\nManufacture of dairy products\nC\n1.21\n576\n\n\nTanning and finishing of leather; manufacture of luggage, handbags, saddlery and leather articles n.e.c.\nC\n1.10\n43\n\n\nManufacture of vegetable oils and fats\nC\n1.09\n2,096\n\n\nRestaurants, bars and canteens\nH - S\n0.91\n3,382\n\n\nManufacture of grain mill products, starches and starch products\nC\n0.91\n489\n\n\nSpinning, weaving and finishing of textiles; manufacture of other textiles\nC\n0.89\n528\n\n\nManufacture of sugar\nC\n0.87\n284\n\n\nProcessing and preserving of fruit, vegetables and pulses\nC\n0.84\n197\n\n\nCoffee roasting and grinding; preparation and milling of aromatic herbs and spices; preparation of tea leaves and yerba mate; manufacture of other food products n.e.c.\nC\n0.82\n634\n\n\nManufacture of cocoa, chocolate and sugar confectionery\nC\n0.80\n184",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#key-inputs",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#key-inputs",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "3.6 Key inputs",
+    "text": "3.6 Key inputs\nUnlike the bioeconomy, the partial bioeconomy has a negative trade balance: its imports exceed its exports, and some of its products depend largely on the outside. The most relevant case for primary production is that of fertilizers and pesticides, whose imports amount to 28.4% of the supply at basic prices. The figure should be read carefully, because that row of the SUT groups products of different origin. Still, it points out an important exposure for the agricultural sector, which is at the same time the core of the bioeconomy and a large buyer of biological inputs: 45.8% of its intermediate consumption are bioeconomic products.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#tax-coherence",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#tax-coherence",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "4.1 Tax coherence",
+    "text": "4.1 Tax coherence\nThe bioeconomy contributes 23.8% of net taxes on products, after having reached 32.9% in 2021, with an implicit rate of 13.1% compared to 8.1% in the rest of the economy. Vargas et al. (2023) They conclude that it is necessary to delve into this issue to design incentives that balance the development of the bioeconomy with the objectives of public finances.\nThe starting point is to recognize that the current burden does not respond to a design. On bioeconomic products, instruments come together for different purposes: general collection, stabilization of domestic food prices through export duties and public health in the case of tobacco and beverages. Each can be justified separately, and yet its sum can discourage activities that other policies seek to promote. That is precisely the lack of coherence that principle 7 of the G20 asks to avoid. The policy question, then, is not whether the rate is high or low in abstract, but whether the combined burden that each chain supports is consistent with the objectives that the country sets itself for it.\nTesting the effects of a tax change requires separating export duties, VAT, domestic excise taxes, and subsidies. The SNA includes export duties in taxes on products, so they enter the implicit rate. In 2026, Argentina set a phased timetable for soybean export duties at 24% in 2026, 21% toward the end of 2027, and 15% from late 2028 (Hoy Día, 2026). If export duties explain part of the high rate on oilseed products, the implicit rate on oils and oilcake should fall in those years, lowering the rate for the bioeconomy as a whole. Tracking it over time would help test the hypothesis and assess how much of the revenue change is offset by higher output.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#diversification-and-circularity",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#diversification-and-circularity",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "4.2 Diversification and circularity",
+    "text": "4.2 Diversification and circularity\nA surplus concentrated in five products provides Argentina with foreign exchange and exposes it to changes in commodity prices and weather. The 2023 drought illustrated that risk when the bioeconomy surplus fell to 4.3% of GDP. A bioeconomy strategy could reduce this exposure by supporting value chains with a smaller export base, helping producers meet buyers’ standards and traceability requirements, and finding uses for agro-industrial waste.\nAccording to the OECD, the most widely used for promoting bio-based products are labels, standards and certifications, and green public purchases (Diakosavvas & Frezal, 2019). ECLAC’s regional vision emphasizes, for its part, that strategies must be based on the structural conditions of each country and not on the replica of external models (Rodríguez et al., 2019), in line with G20 principle 10. In the case of Argentina, these conditions include a large and competitive agro-industrial base, which is the natural starting point for diversifying towards higher-processing products.\nThe circular economy enters this agenda through principle 5 of the G20: to recover agricultural, agro-industrial and forestry waste rather than discard it. Here the account finds a limit, because the SUT records monetary transactions and not the physical flows of biomass that are not sold. A residual biomass account, compatible with the SNA and with the System of Environmental-Economic Accounting (SEEA), would be its natural complement. It should also be remembered that processing more biomass in the country requires energy, logistics and scale, so that the convenience of each chain requires its own evaluation.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#inputs-and-bioinputs",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#inputs-and-bioinputs",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "4.3 Inputs and bioinputs",
+    "text": "4.3 Inputs and bioinputs\nThe dependence on imported fertilizers and pesticides, which represent 28.4% of supply at basic prices, raises a different policy issue: to replace some of these inputs with bioinputs, i.e. by products of biological origin such as inoculators, biofertilizers or biological pest control agents; such a substitution would reduce external exposure and potentially the environmental impact of agricultural production.\nArgentina has an institutional track record in this area. In 2020, the Ministry of Agriculture approved an action plan for the sector of bioinputs for agricultural use. In 2021 it created the Program of Argentine Agropecuario Bioinsumes (PROBIAAR) (Ministerio de Agricultura, Ganadería y Pesca, 2021). In 2023, SENASA approved a specific procedure for registering them in the National Registers of Plant Therapeutics (Servicio Nacional de Sanidad y Calidad Agroalimentaria, 2023), and in 2026 the country adopted the common definition of bioinputs agreed in Mercosur. It is an agenda that relates to principles 5 and 6 of the G20, on the circular use of biological resources and the scientific evaluation of new technologies.\nThe account could be used to follow that process: if the adoption progresses, it should be reflected in the composition of the fertilizer and pesticide row and in the weight of its imports. But an important measuring limit appears here. The SUT groups synthesis pesticides and biological pesticides into a single row, classified as partial bioeconomy, so that a substitution of one by another does not change the classification or, necessarily, the value of the row. As long as that row is not disaggregated, the success or failure of a bioinput policy will be invisible in the national accounts. To this is added a condition that no table can verify: substitution is only desirable if it retains the yields, and that evidence has to come from field trials.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#value-chain-linkages-1",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#value-chain-linkages-1",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "4.4 Value-chain linkages",
+    "text": "4.4 Value-chain linkages\nThe activities with very high dependence on bioeconomic inputs are those in which a change in the supply of these inputs, or in their final demand, is transmitted more strongly along the chain, which is why they are natural candidates for supplier development programmes, for public food purchases or for instruments with a regional focus, which seek to translate greater activity in one link into more local production in the others.\nA high multiplier, however, is not in itself a priority criterion. It indicates how much an activity carries, but not whether it does so efficiently or sustainably. Prior to prioritizing sectors with this criterion, it would be necessary to know the employment and emissions associated with each activity, in line with principles 1 and 3 of the G20 on sustainable development and climate change, and to have multipliers that separate national inputs from those imported.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#investment-and-innovation",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#investment-and-innovation",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "4.5 Investment and innovation",
+    "text": "4.5 Investment and innovation\nOnly 6.2% of the gross capital formation corresponds to bioeconomic products. The figure should not be read as an indicator of how much the bioeconomy invests. In the SUTs, the investment is classified by the type of capital acquired, such as machinery, construction or equipment, and not by the activity that acquires it. A tractor purchased by an agricultural producer or a bioreactor purchased by a biotechnology company counts as goods outside the bioeconomy. To know the investment of the bio economic activities would need an investment matrix by activity.\nThe problem is greater in the case of innovation. According to Vargas et al. (2023), much of the innovation in bioeconomy is materialized in intellectual property products, such as research and development, software or plant varieties, a type of asset that companies in the region register with difficulty. Principle 6 of the G20 also calls for the benefits and risks of new technologies to be evaluated scientifically. Both presuppose a measurement that does not exist today, and better measure that investment is a requirement to finance it well.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#a-permanent-information-system",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#a-permanent-information-system",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "4.6 A permanent information system",
+    "text": "4.6 A permanent information system\nThe above areas share one condition: they all need to follow the bioeconomy over time with a stable and accepted measure. The OECD notes that the lack of a consensus definition makes it difficult to set objectives and evaluate policies, and recommends agreeing on a definition that would also allow comparison of countries (Diakosavvas & Frezal, 2019). Principle 8 of the G20 points in the same direction when it calls for transparent and comparable methodologies. Argentina is in a good position to do so: INDEC publishes the SUTs needed to update this account each year, and 2025 SNA offers an internationally recognized framework in thematic accounts (Comisión Europea et al., 2025);\nTurning the account into a permanent information system means moving forward on three fronts. The first is the classification, which should be agreed with the sectors involved and published with its validity per year, as does the correlation table accompanying this document, so that any change is documented. The second is the expansion of the data: progressively incorporating employment, estimates at constant prices, a matrix of domestic input–output and physical and environmental accounts, including that of residual biomass, in line with the complementary indicators recommended by the 2025 SNA. The third is the opening: a classification is always a questionable technical decision, and its legitimacy depends on whether anyone can examine it, question it and see what happens with the results if it is modified. The tool accompanying this paper is a small example of that transparency.",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#questions-for-discussion",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#questions-for-discussion",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "4.7 Questions for discussion",
+    "text": "4.7 Questions for discussion\n\nWith the tool, remove fertilizers and pesticides from the partial bioeconomy. What indicator changes the most? Would your reading of bioinput policy change?\nIf soy export duties fall to 15%, what do you expect to happen to the implicit rate of bioeconomy? And with your share of taxes?\nWhat principle of the G20 is worst covered by the information available in Argentina? What data would be needed?\nThe OECD warns that the bioeconomy is not inherently sustainable. What indicator would you add to this account to find out if it is?",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#products",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#products",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "Products",
+    "text": "Products\nThey are 222 products: 41 bioeconomic, 30 partial bioeconomy and 151 outside the bioeconomy.\n\nBioeconomyPartial bioeconomyOutside the bioeconomy\n\n\n\n\n\n\n\nCode\nName\nProduct group\n\n\n\n\n011\nCereals\nAgricultural products\n\n\n012\nVegetables, pulses, and edible roots and tubers\nAgricultural products\n\n\n013\nFruits and nuts\nAgricultural products\n\n\n014\nOilseeds and oleaginous fruits\nAgricultural products\n\n\n015\nLive plants, cut flowers and flower buds, and seeds of flowers, fruits and vegetables\nAgricultural products\n\n\n016\nBeverage and spice crops\nAgricultural products\n\n\n017\nUnmanufactured tobacco\nAgricultural products\n\n\n018\nSugar crops\nAgricultural products\n\n\n019\nRaw vegetable materials n.e.c.\nAgricultural products\n\n\n021\nLive animals\nAgricultural products\n\n\n029\nOther animal products\nAgricultural products\n\n\n031/032/039\nRough wood, natural gums and other forestry products\nAgricultural products\n\n\n041/042/049\nLive, fresh or chilled fish, unfrozen crustaceans, oysters and other live, fresh or chilled aquatic invertebrates, and other aquatic products\nAgricultural products\n\n\n211\nMeat and meat products\nManufactures\n\n\n212\nPrepared or preserved fish\nManufactures\n\n\n213\nPrepared or preserved vegetables and pulses\nManufactures\n\n\n214\nFruit and vegetable juices\nManufactures\n\n\n215\nPrepared or preserved fruit and nuts\nManufactures\n\n\n216\nAnimal and vegetable oils and fats\nManufactures\n\n\n217/218\nCotton linters; oilcake and other solid residues from vegetable oil extraction; oilseed and oleaginous fruit flours and meals other than mustard; vegetable waxes other than triglycerides; degras and other residues\nManufactures\n\n\n221\nProcessed liquid milk and cream\nManufactures\n\n\n229\nOther dairy products\nManufactures\n\n\n231\nGrain mill products\nManufactures\n\n\n232\nStarches and starch products; sugars and sugar syrups n.e.c.\nManufactures\n\n\n233\nPrepared animal feeds\nManufactures\n\n\n234\nBakery products\nManufactures\n\n\n235\nSugar\nManufactures\n\n\n236\nCocoa, chocolate and sugar confectionery\nManufactures\n\n\n237\nMacaroni, noodles, couscous and similar farinaceous products\nManufactures\n\n\n239\nFood products n.e.c.\nManufactures\n\n\n241\nEthyl alcohol; spirits, liqueurs and other spirituous beverages\nManufactures\n\n\n242\nWines\nManufactures\n\n\n243\nMalt liquors and malt\nManufactures\n\n\n244\nNon-alcoholic beverages; bottled mineral waters\nManufactures\n\n\n250\nTobacco products\nManufactures\n\n\n263\nYarn and thread of natural textile fibres\nManufactures\n\n\n291/2\nTanned or dressed leather and composition leather; luggage, handbags and similar articles, saddlery and harness, and other leather articles\nManufactures\n\n\n311/2/3/4/5\nSawn or sliced wood over 6 mm; untreated and treated railway sleepers; continuously shaped wood, wood wool, flour, chips and particles; treated rough wood; boards, panels, veneers and densified wood\nManufactures\n\n\n317\nWooden boxes, crates, drums and similar packings; cable drums, pallets and other load boards; coopers' products and parts\nManufactures\n\n\n319\nOther wood products; articles of cork, plaiting materials and straw\nManufactures\n\n\n861\nServices incidental to agriculture, hunting, forestry and fishing\nOther services\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nName\nProduct group\n\n\n\n\n261\nNatural textile fibres prepared for spinning\nManufactures\n\n\n262\nMan-made staple fibres prepared for spinning\nManufactures\n\n\n264\nYarn and thread of man-made filaments or staple fibres\nManufactures\n\n\n265/6/7/8\nWoven fabrics of cotton, other natural fibres or man-made filaments and staple fibres; special fabrics\nManufactures\n\n\n271\nMade-up textile articles\nManufactures\n\n\n272\nCarpets and other textile floor coverings\nManufactures\n\n\n273\nTwine, cordage, ropes and cables, and articles thereof, including netting\nManufactures\n\n\n279\nTextile articles n.e.c.\nManufactures\n\n\n281\nKnitted or crocheted fabrics\nManufactures\n\n\n282\nWearing apparel, except fur apparel\nManufactures\n\n\n283\nTanned or dressed furskins and artificial fur; articles thereof, except headgear\nManufactures\n\n\n293/4/5/6\nFootwear with rubber, plastic, leather or textile soles or uppers, except sports footwear, footwear with a protective metal toe cap and other special footwear; sports footwear except ice skates; other footwear except asbestos footwear, orthopedic footwear and ice skates; footwear parts, insoles, heel cushions, gaiters and similar articles and parts\nManufactures\n\n\n316\nBuilders' joinery and carpentry of wood, including cellular wood panels, assembled parquet panels, shingles and shakes\nManufactures\n\n\n321\nPulp, paper and paperboard\nManufactures\n\n\n322\nPrinted books, brochures and leaflets other than advertising material; printed maps; printed or manuscript music\nManufactures\n\n\n323/324\nNewspapers, journals and periodicals, published at least four times a week or less frequently\nManufactures\n\n\n326\nRegisters, account books, notebooks, writing pads, diaries, blotting pads, binders, file folders, forms and similar paper or paperboard stationery\nManufactures\n\n\n336/337\nRadioactive chemical elements and isotopes and their compounds, mixtures and residues; fuel elements for or from nuclear reactors\nManufactures\n\n\n341\nBasic organic chemicals\nManufactures\n\n\n345\nMiscellaneous basic chemicals\nManufactures\n\n\n346\nFertilizers and pesticides\nManufactures\n\n\n352\nPharmaceutical products\nManufactures\n\n\n353\nSoap, cleaning preparations, perfumes and toilet preparations\nManufactures\n\n\n354\nChemical products n.e.c.\nManufactures\n\n\n355\nMan-made textile fibres\nManufactures\n\n\n441\nAgricultural or forestry machinery and parts thereof\nManufactures\n\n\n445\nMachinery for food, beverage and tobacco processing and parts thereof\nManufactures\n\n\n692 R\nWater distribution services through mains for other users\nUtilities\n\n\n810 PRI\nPrivate research and development services\nOther services\n\n\n810 PUB\nPublic research and development services\nOther services\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nName\nProduct group\n\n\n\n\n110\nCoal and lignite; peat\nMining products\n\n\n120 G\nNatural gas, liquefied or in the gaseous state\nMining products\n\n\n120 P\nCrude petroleum oils and oils obtained from bituminous minerals\nMining products\n\n\n141\nIron ores and concentrates, other than roasted iron pyrites\nMining products\n\n\n142\nNon-ferrous metal ores and concentrates (other than uranium or thorium ores and concentrates)\nMining products\n\n\n151/2/3/4\nBuilding and monumental stone; gypsum, anhydrite, limestone flux and other calcareous stone for lime or cement; sands, pebbles, gravel, broken or crushed stone, natural bitumen and asphalt; clays\nMining products\n\n\n161/162/163\nChemical and fertilizer minerals; common salt, pure sodium chloride and seawater; precious and semi-precious stones, pumice, emery, natural abrasives and other minerals\nMining products\n\n\n171\nElectrical energy\nUtilities\n\n\n325\nPostage stamps, cheque forms, banknotes, share certificates, postcards, greeting cards, advertising material, engravings and other printed matter\nManufactures\n\n\n327\nPrinting type, printing plates and cylinders, lithographic stones and other printing components\nManufactures\n\n\n331\nCoke and semi-coke of coal, lignite or peat; retort carbon\nManufactures\n\n\n332\nTars distilled from coal, lignite or peat and other mineral tars\nManufactures\n\n\n333\nPetroleum oils and oils from bituminous minerals other than crude; preparations n.e.c. containing at least 70% by weight of such oils as basic constituents\nManufactures\n\n\n334\nPetroleum gases and other gaseous hydrocarbons, except natural gas\nManufactures\n\n\n335\nPetroleum jelly; paraffin, microcrystalline petroleum, slack, ozokerite, lignite, peat and other mineral waxes and similar products; petroleum coke, bitumen and other oil residues\nManufactures\n\n\n342\nBasic inorganic chemicals n.e.c.\nManufactures\n\n\n343/344\nDyeing and tanning extracts, tannins and derivatives, coloring matter n.e.c.; activated natural mineral products, animal black, tall oil, conifer-derived terpenic oils, crude dipentene and para-cymene, pine oil, rosin and resin acids and their derivatives\nManufactures\n\n\n347\nPlastics in primary forms\nManufactures\n\n\n348\nSynthetic rubber, factice derived from oils and mixtures with natural rubber or similar natural gums, in primary forms or in plates, sheets or strips\nManufactures\n\n\n351\nPaints, varnishes and related products; artists' colors; ink\nManufactures\n\n\n361/2\nRubber tyres and inner tubes; other rubber products\nManufactures\n\n\n363/4/9\nSemi-manufactures of plastics; plastic packing goods; other plastic products\nManufactures\n\n\n371\nGlass and glass products\nManufactures\n\n\n372\nNon-structural ceramic articles\nManufactures\n\n\n373\nRefractory products and structural non-refractory clay products\nManufactures\n\n\n374\nCement, lime and plaster\nManufactures\n\n\n375\nArticles of concrete, cement and plaster\nManufactures\n\n\n376\nMonumental or building stone and articles thereof\nManufactures\n\n\n379\nOther non-metallic mineral products n.e.c.\nManufactures\n\n\n381\nFurniture\nManufactures\n\n\n382\nJewellery and related articles\nManufactures\n\n\n383\nMusical instruments\nManufactures\n\n\n384\nSports goods\nManufactures\n\n\n385/6\nGames and toys; roundabouts, swings, shooting galleries and other fairground amusements\nManufactures\n\n\n387\nPrefabricated buildings\nManufactures\n\n\n389\nOther manufactured articles n.e.c.\nManufactures\n\n\n391/2/3\nFood and tobacco industry wastes; non-metallic waste or scrap; metal waste or scrap\nManufactures\n\n\n411\nBasic iron and steel\nManufactures\n\n\n412\nRolled, drawn or folded products of iron or steel\nManufactures\n\n\n413\nBasic precious metals and metals clad with precious metals\nManufactures\n\n\n414\nUnwrought copper, nickel, aluminium, alumina, lead, zinc and tin\nManufactures\n\n\n415/416\nSemi-finished products of copper, nickel, aluminium, lead, zinc, tin or their alloys; other non-ferrous metals and articles thereof, including scrap; cermets and their articles; metal-bearing ash and residues other than from iron or steel production\nManufactures\n\n\n421\nStructural metal products and parts thereof\nManufactures\n\n\n422/423\nTanks, reservoirs and containers of iron, steel or aluminium; steam generators other than central-heating hot-water boilers, and parts\nManufactures\n\n\n429\nOther fabricated metal products\nManufactures\n\n\n431\nEngines and turbines and parts thereof\nManufactures\n\n\n432\nPumps, compressors, hydraulic and pneumatic power engines and valves, and parts thereof\nManufactures\n\n\n433\nBearings, gears, gearing and driving elements, and parts thereof\nManufactures\n\n\n434\nFurnaces, furnace burners and parts thereof\nManufactures\n\n\n435\nLifting and handling equipment and parts thereof\nManufactures\n\n\n439\nOther general-purpose machinery and parts thereof\nManufactures\n\n\n442\nMachine tools and their parts and accessories\nManufactures\n\n\n443\nMachinery for metallurgy and parts thereof\nManufactures\n\n\n444\nMachinery for mining, quarrying and construction and parts thereof\nManufactures\n\n\n446\nMachinery for textile, apparel and leather production and parts thereof\nManufactures\n\n\n447\nWeapons and ammunition and parts thereof\nManufactures\n\n\n448\nDomestic appliances and parts thereof\nManufactures\n\n\n449\nOther special-purpose machinery and parts thereof\nManufactures\n\n\n451/452\nOffice and accounting machinery; computing machinery; parts and accessories\nManufactures\n\n\n461\nElectric motors, generators and transformers, and parts thereof\nManufactures\n\n\n462\nElectrical control and distribution equipment and parts thereof\nManufactures\n\n\n463\nInsulated wire and cable; optical fibre cables\nManufactures\n\n\n464\nElectric accumulators, primary cells and primary batteries, and parts thereof\nManufactures\n\n\n465\nElectric filament and discharge lamps, arc lamps, lighting equipment and parts thereof\nManufactures\n\n\n469\nOther electrical equipment and parts thereof\nManufactures\n\n\n471\nElectronic valves and tubes, electronic components and parts thereof\nManufactures\n\n\n472\nRadio and television transmitters and apparatus for line telephony and telegraphy, and their parts and accessories\nManufactures\n\n\n473\nRadio and television receivers; sound or video recording and reproducing apparatus; microphones, loudspeakers and amplifiers; radiotelephony and radiotelegraphy receivers\nManufactures\n\n\n474\nParts for products of local classes 4721 to 4733 and 4822\nManufactures\n\n\n475/476\nMagnetic tapes and disks for audio and audiovisual equipment; magnetic stripe and chip cards\nManufactures\n\n\n481/2/3/4\nMedical, surgical and orthopedic appliances; measuring, checking, analytical, navigational and process control instruments other than optical instruments; optical instruments, photographic equipment and watches and clocks, including applicable parts and accessories\nManufactures\n\n\n491\nMotor vehicles, trailers and semi-trailers, and their parts and accessories\nManufactures\n\n\n492\nBodies and cabs for motor vehicles; trailers and semi-trailers; parts and accessories\nManufactures\n\n\n493/494\nShips; pleasure and sporting boats\nManufactures\n\n\n495\nRailway and tramway locomotives and rolling stock, and parts thereof\nManufactures\n\n\n496\nAircraft and spacecraft, and parts thereof\nManufactures\n\n\n499\nOther transport equipment and parts thereof\nManufactures\n\n\n540\nConstruction services\nConstruction\n\n\n540 CA\nConstruction services for agriculture and livestock production\nConstruction\n\n\n610\nWholesale trade services\nTrade\n\n\n620\nRetail trade services\nTrade\n\n\n631\nAccommodation services\nOther services\n\n\n632\nFood serving services\nOther services\n\n\n642 C\nRail freight transport services\nOther services\n\n\n642 P\nRail passenger transport services\nOther services\n\n\n643 C\nRoad freight transport services\nOther services\n\n\n643 P\nRoad passenger transport and household removal services\nOther services\n\n\n644\nTransport services via pipeline\nOther services\n\n\n651/652\nCoastal, transoceanic and inland water transport services\nOther services\n\n\n661\nAir passenger transport services\nOther services\n\n\n662\nAir freight transport services\nOther services\n\n\n670/1\nSupporting and auxiliary transport services; cargo handling services\nOther services\n\n\n672\nStorage and warehousing services\nOther services\n\n\n675/6/7\nSupporting services for road, water, air and space transport\nOther services\n\n\n678/679\nTravel agency, tour operator and tourist guide services; other supporting and auxiliary transport services\nOther services\n\n\n681\nPostal and courier services\nOther services\n\n\n6911 H\nElectricity transmission and distribution services for households\nUtilities\n\n\n6911R/6912R\nElectricity transmission and distribution and gas distribution through mains for other users\nUtilities\n\n\n6912 H\nGas distribution services through mains for households\nUtilities\n\n\n692 H\nWater distribution services through mains for households\nUtilities\n\n\n711 BCR\nCentral Bank of the Argentine Republic (BCRA) services\nOther services\n\n\n711 COM/715\nCommissions and auxiliary financial intermediation services other than insurance and pension services\nOther services\n\n\n712\nFinancial intermediation services indirectly measured (FISIM)\nOther services\n\n\n713 ART\nOccupational risk insurance services (ART)\nOther services\n\n\n713 MP\nPrepaid health plan services\nOther services\n\n\n713 OS\nHealth insurance fund (obras sociales) services, excluding reinsurance and compulsory social security\nOther services\n\n\n713 SG\nNon-life insurance services\nOther services\n\n\n713 SV\nLife insurance services\nOther services\n\n\n714\nReinsurance services\nOther services\n\n\n715 CSCD\nOther auxiliary financial intermediation services (foreign-exchange service commissions)\nOther services\n\n\n716\nServices auxiliary to insurance and pensions\nOther services\n\n\n721 ASP\nRental services of producing sectors\nOther services\n\n\n721 PV\nOwner-occupied dwelling services\nOther services\n\n\n722\nReal estate services on a fee or contract basis\nOther services\n\n\n731/732\nLeasing or rental services of machinery and equipment without operator and of other goods, with or without a purchase option\nOther services\n\n\n733\nLicensing services for the right to use intangible assets\nOther services\n\n\n820\nLegal and accounting services\nOther services\n\n\n830/1/2/3/4/5\nOther professional, scientific and technical services; management consulting, architectural, urban planning, landscape architectural, engineering, specialized design and other scientific and technical services\nOther services\n\n\n836\nAdvertising services\nOther services\n\n\n837/8/9\nMarket research and public opinion polling, photographic and photo processing services, and other professional, technical and business services n.e.c.\nOther services\n\n\n841/842/843\nTelecommunications and program distribution services; Internet telecommunications and online information provision services\nOther services\n\n\n844\nNews agency services\nOther services\n\n\n845\nLibrary and archive services\nOther services\n\n\n851\nEmployment placement and personnel supply services\nOther services\n\n\n852\nInvestigation and security services\nOther services\n\n\n853\nCleaning services\nOther services\n\n\n854/859\nPackaging and other support services\nOther services\n\n\n8596\nData processing services\nOther services\n\n\n862\nServices incidental to mining\nOther services\n\n\n871/2/3\nMaintenance and repair of fabricated metal products, machinery and equipment; repair of other goods; installation services other than construction\nOther services\n\n\n881/2\nManufacturing services on physical inputs owned by others, including work on metals, metal products, machinery and equipment\nOther services\n\n\n891\nPublishing, printing and reproduction services\nOther services\n\n\n892/3/4\nPlastics moulding, pressing, stamping and extrusion; metal casting, forging and stamping; recycling services on a fee or contract basis\nOther services\n\n\n910/990\nGovernment services\nOther services\n\n\n920 PRI\nPrivate education services\nOther services\n\n\n920 PUB\nPublic education services\nOther services\n\n\n931 PRI\nPrivate health services\nOther services\n\n\n931 PUB\nPublic health services\nOther services\n\n\n932\nVeterinary services\nOther services\n\n\n933\nSocial services\nOther services\n\n\n940\nSewerage, waste disposal, sanitation and other environmental protection services\nOther services\n\n\n951\nServices furnished by business, employers' and professional organizations\nOther services\n\n\n952\nServices furnished by trade unions\nOther services\n\n\n959\nServices furnished by other membership organizations\nOther services\n\n\n961/2/3\nAudiovisual and related services; promotion and presentation of performing arts and other live entertainment; services related to performers and other artists\nOther services\n\n\n964\nMuseum and preservation services\nOther services\n\n\n965/969\nCompetitive and recreational sports services; other amusement and recreational services\nOther services\n\n\n971\nWashing, cleaning and dyeing services\nOther services\n\n\n972\nBeauty treatment and physical well-being services\nOther services\n\n\n973/9\nFuneral, cremation and burial services; other miscellaneous services\nOther services\n\n\n980\nDomestic services\nOther services",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#activities",
+    "href": "materiales/documentos/bioeconomia-argentina-politica-publica/index.html#activities",
+    "title": "Bioeconomy in Argentina’s National Accounts",
+    "section": "Activities",
+    "text": "Activities\nThey are 107 activities: 25 bioeconomic, 12 partial bioeconomy and 70 outside the bioeconomy.\n\nBioeconomyPartial bioeconomyOutside the bioeconomy\n\n\n\n\n\n\n\nCode\nName\nCompact ISIC group\n\n\n\n\n011/014\nGrowing of crops and support activities for crop and animal production, excluding veterinary activities\nAgriculture\n\n\n012\nAnimal production\nAgriculture\n\n\n015\nHunting, trapping and related service activities, including game propagation\nAgriculture\n\n\n016\nConstruction for crop and animal production\nAgriculture\n\n\n020\nForestry, logging and related support activities\nAgriculture\n\n\n050\nFishing\nAgriculture\n\n\n1511\nProcessing and preserving of meat and manufacture of meat products\nManufactures\n\n\n1512\nProcessing and preserving of fish and manufacture of fish products\nManufactures\n\n\n1513\nProcessing and preserving of fruit, vegetables and pulses\nManufactures\n\n\n1514\nManufacture of vegetable oils and fats\nManufactures\n\n\n1520\nManufacture of dairy products\nManufactures\n\n\n1531/2\nManufacture of grain mill products, starches and starch products\nManufactures\n\n\n15330\nManufacture of prepared animal feeds\nManufactures\n\n\n1541\nManufacture of bakery products\nManufactures\n\n\n15420\nManufacture of sugar\nManufactures\n\n\n15430\nManufacture of cocoa, chocolate and sugar confectionery\nManufactures\n\n\n1544\nManufacture of fresh and dried pasta\nManufactures\n\n\n1549\nCoffee roasting and grinding; preparation and milling of aromatic herbs and spices; preparation of tea leaves and yerba mate; manufacture of other food products n.e.c.\nManufactures\n\n\n15510\nDistilling, rectifying and blending of spirits; production of ethyl alcohol\nManufactures\n\n\n1552\nManufacture of wines, cider and other fermented fruit beverages\nManufactures\n\n\n15530\nManufacture of malt liquors and malt\nManufactures\n\n\n1554\nManufacture of soda water, bottled waters, other carbonated drinks, ice, packaged juice concentrates and other non-alcoholic beverages\nManufactures\n\n\n160\nPreparation of tobacco leaves and manufacture of cigarettes and tobacco products n.e.c.\nManufactures\n\n\n191\nTanning and finishing of leather; manufacture of luggage, handbags, saddlery and leather articles n.e.c.\nManufactures\n\n\n201/2\nSawmilling and planing of wood; manufacture of products of wood, cork, straw and plaiting materials\nManufactures\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nName\nCompact ISIC group\n\n\n\n\n171/2\nSpinning, weaving and finishing of textiles; manufacture of other textiles\nManufactures\n\n\n18\nManufacture of wearing apparel other than fur apparel, hosiery, sweaters and similar knitted articles; industrial services for apparel manufacturing\nManufactures\n\n\n192\nManufacture of leather and other footwear, except orthopedic and asbestos footwear; manufacture of footwear parts\nManufactures\n\n\n210\nManufacture of paper and paper products\nManufactures\n\n\n2412/2421\nManufacture of fertilizers and nitrogen compounds, pesticides and other agrochemical products\nManufactures\n\n\n242\nManufacture of other chemical products, except pesticides and other agrochemical products\nManufactures\n\n\n37/38\nRecycling; repair and maintenance\nManufactures\n\n\n41\nWater collection, treatment and supply\nUtilities and water\n\n\n552\nRestaurants, bars and canteens\nOther services\n\n\n73 PR\nPrivate research and experimental development\nOther services\n\n\n73 PU\nPublic research and experimental development\nOther services\n\n\n900\nSewage and refuse disposal, sanitation and similar activities\nUtilities and water\n\n\n\n\n\n\n\n\n\n\n\n\nCode\nName\nCompact ISIC group\n\n\n\n\n101\nMining and agglomeration of hard coal\nMining\n\n\n111\nExtraction of crude petroleum and natural gas\nMining\n\n\n112\nSupport activities for petroleum and natural gas extraction, excluding exploration\nMining\n\n\n132\nMining of non-ferrous metal ores, except uranium and thorium ores\nMining\n\n\n141/142\nQuarrying of stone, sand and clay; other mining and quarrying n.e.c.\nMining\n\n\n221\nPublishing activities\nManufactures\n\n\n222\nPrinting and service activities related to printing\nManufactures\n\n\n23\nManufacture of refined petroleum products and nuclear fuel\nManufactures\n\n\n2411\nManufacture of compressed and liquefied gases and basic organic chemicals n.e.c.\nManufactures\n\n\n24130\nManufacture of plastics and synthetic rubber in primary forms\nManufactures\n\n\n251\nManufacture of rubber products\nManufactures\n\n\n252\nManufacture of plastic packing goods, plastics in basic forms and plastic articles n.e.c., except furniture\nManufactures\n\n\n261\nManufacture of glass containers, flat glass and other glass products n.e.c.\nManufactures\n\n\n269\nManufacture of non-metallic mineral products n.e.c.\nManufactures\n\n\n27100\nManufacture of basic iron and steel\nManufactures\n\n\n272\nProduction of primary and semi-finished aluminium, and other non-ferrous metals and their semi-finished products n.e.c.\nManufactures\n\n\n273\nCasting of iron, steel and non-ferrous metals\nManufactures\n\n\n281\nManufacture and erection of structural metal products; manufacture of tanks, reservoirs and metal containers and of steam generators\nManufactures\n\n\n289\nManufacture of other fabricated metal products and metalworking service activities\nManufactures\n\n\n291\nManufacture of engines and turbines other than for aircraft, motor vehicles and motorcycles; pumps, compressors, taps and valves; bearings, gears and driving elements; ovens, furnaces and burners; lifting and handling equipment; other general-purpose machinery\nManufactures\n\n\n292\nManufacture of special-purpose machinery\nManufactures\n\n\n29300\nManufacture of domestic appliances n.e.c.\nManufactures\n\n\n30000\nManufacture of office, accounting and computing machinery\nManufactures\n\n\n311/12\nManufacture of electric motors, generators, transformers and electricity distribution and control apparatus\nManufactures\n\n\n31300\nManufacture of insulated wire and cable\nManufactures\n\n\n314/15/19\nManufacture of accumulators, primary cells and batteries, electric lamps, lighting equipment and other electrical equipment n.e.c.\nManufactures\n\n\n32100/32200\nManufacture of electronic tubes, valves and other components, radio and television transmitters, and wire telephony and telegraphy apparatus\nManufactures\n\n\n32300\nManufacture of radio and television receivers, sound and video recording and reproducing apparatus, and associated goods\nManufactures\n\n\n331/332\nManufacture of medical, surgical and orthopedic equipment; measuring, checking, testing, navigation and industrial process control instruments; optical instruments and photographic equipment\nManufactures\n\n\n341/2\nManufacture of motor vehicles, motor vehicle bodies, trailers and semi-trailers\nManufactures\n\n\n34300\nManufacture of parts and accessories for motor vehicles and their engines\nManufactures\n\n\n351/2/3/9\nBuilding and repair of ships and other boats; manufacture of railway and tramway locomotives and rolling stock, aircraft and spacecraft, and other transport equipment n.e.c.\nManufactures\n\n\n361/9\nManufacture of furniture and other manufacturing n.e.c.\nManufactures\n\n\n401\nElectric power generation, transmission and distribution\nUtilities and water\n\n\n402\nManufacture of gas; distribution of gaseous fuels through mains\nUtilities and water\n\n\n45\nConstruction\nConstruction\n\n\n502\nWholesale and retail trade, maintenance and repair of motor vehicles\nTrade\n\n\n51\nWholesale trade\nTrade\n\n\n521/5\nRetail trade, excluding repair\nTrade\n\n\n526\nRepair of personal and household goods\nTrade\n\n\n551\nHotels, camping grounds and other short-term accommodation\nOther services\n\n\n601\nTransport via railways\nOther services\n\n\n602\nRoad transport\nOther services\n\n\n603\nTransport via pipeline\nOther services\n\n\n61\nWater transport\nOther services\n\n\n62\nAir transport\nOther services\n\n\n63\nSupporting and auxiliary transport activities and travel agency activities\nOther services\n\n\n641\nPostal activities\nOther services\n\n\n642\nRadio and television broadcasting\nOther services\n\n\n643\nTelecommunications\nOther services\n\n\n644\nInternet services\nOther services\n\n\n651 2\nMonetary intermediation\nOther services\n\n\n659\nOther financial intermediation\nOther services\n\n\n66\nInsurance and pension funding, excluding compulsory social security\nOther services\n\n\n67\nActivities auxiliary to financial intermediation\nOther services\n\n\n701 A\nOwner-occupied dwelling services\nOther services\n\n\n701 B\nRental activities of producing sectors\nOther services\n\n\n702\nReal estate activities on a fee or contract basis\nOther services\n\n\n71\nRental of machinery and equipment without operator and of personal and household goods\nOther services\n\n\n72\nComputer and related activities\nOther services\n\n\n74\nOther business activities\nOther services\n\n\n75\nPublic administration and defence; compulsory social security\nOther services\n\n\n80 PR\nPrivate adult education and other education services\nOther services\n\n\n80 PU\nPublic education at all levels\nOther services\n\n\n85 PR\nPrivate human health and social work activities\nOther services\n\n\n85 PU\nPublic human health and social work activities\nOther services\n\n\n919\nActivities of membership organizations n.e.c.\nOther services\n\n\n92\nRecreational, cultural and sporting activities\nOther services\n\n\n930\nOther service activities\nOther services\n\n\n950\nActivities of households as employers of domestic personnel\nOther services",
+    "crumbs": [
+      "Materials",
+      "Documents",
+      "The bioeconomy and public policy in Argentina"
+    ]
+  },
+  {
+    "objectID": "materiales/clasificacion.html",
+    "href": "materiales/clasificacion.html",
+    "title": "Classification of products and activities",
+    "section": "",
+    "text": "Each product (SUT row) and each activity (column) has a single category, valid for all the years in which INDEC publishes its code. Choose a year to see what codes exist, their share of output and which category they belong to.\nTo change categories and see what happens to aggregates, use the bioeconomy tool: the same mosaic, with a click to reclassify.\n\n\nP = transpose(prod)\nA = transpose(act)\nW = transpose(pesos)\nC = transpose(cats)\nANIOS = typeof anios === \"number\" ? [anios] : anios\nfmtPct = (x) =&gt; x == null ? \"–\" : (x * 100).toLocaleString(\"en-US\", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + \"%\"\n\nfunction segmented(opciones, valor, etiqueta) {\n  const el = html`&lt;div class=\"seg\" role=\"radiogroup\" aria-label=${etiqueta}&gt;&lt;/div&gt;`;\n  el.value = valor;\n  const botones = opciones.map(o =&gt; {\n    const b = html`&lt;button type=\"button\" role=\"radio\"&gt;${o}&lt;/button&gt;`;\n    const marcar = () =&gt; botones.forEach(([x, v]) =&gt; { x.classList.toggle(\"on\", v === el.value); x.setAttribute(\"aria-checked\", v === el.value); });\n    b.addEventListener(\"click\", () =&gt; { el.value = o; marcar(); el.dispatchEvent(new Event(\"input\", {bubbles: true})); });\n    el.append(b);\n    return [b, o];\n  });\n  botones.forEach(([x, v]) =&gt; { x.classList.toggle(\"on\", v === valor); x.setAttribute(\"aria-checked\", v === valor); });\n  return el;\n}\n\nfunction chips(cs) {\n  const el = html`&lt;div class=\"chips\" aria-label=\"Categories\"&gt;&lt;/div&gt;`;\n  el.value = cs.map(c =&gt; c.cat);\n  const bs = cs.map(c =&gt; {\n    const b = html`&lt;button type=\"button\" aria-pressed=\"true\"&gt;&lt;i&gt;&lt;/i&gt;${c.nombre}&lt;/button&gt;`;\n    b.className = \"chip on c\" + c.cat;\n    b.addEventListener(\"click\", () =&gt; {\n      const on = !b.classList.contains(\"on\");\n      b.classList.toggle(\"on\", on); b.setAttribute(\"aria-pressed\", on);\n      el.value = cs.filter((_, k) =&gt; bs[k].classList.contains(\"on\")).map(x =&gt; x.cat);\n      el.dispatchEvent(new Event(\"input\", {bubbles: true}));\n    });\n    el.append(b);\n    return b;\n  });\n  return el;\n}\n\nfunction buscador() {\n  const el = html`&lt;label class=\"buscar\"&gt;&lt;span class=\"sr-only\"&gt;Search&lt;/span&gt;&lt;input type=\"search\" placeholder=\"Search by name or code, e.g. meat, 1514\" autocomplete=\"off\"&gt;&lt;/label&gt;`;\n  const inp = el.querySelector(\"input\");\n  el.value = \"\";\n  inp.addEventListener(\"input\", (e) =&gt; { e.stopPropagation(); el.value = inp.value; el.dispatchEvent(new Event(\"input\", {bubbles: true})); });\n  return el;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nviewof anio = segmented(ANIOS, ANIOS[ANIOS.length - 1], \"Year\")\n\n\n\n\n\n\n\nviewof filtro = chips(C)\n\n\n\n\n\n\n\nviewof q = buscador()\n\n\n\n\n\n\n\n\nnorm = (s) =&gt; (s ?? \"\").toString().normalize(\"NFD\").replace(/[̀-ͯ]/g, \"\").toLowerCase()\nvigente = (d) =&gt; d.desde &lt;= anio && (d.hasta == null || d.hasta &gt;= anio)\npeso = (tipo, cod) =&gt; W.find(w =&gt; w.tipo === tipo && w.cod === cod && w.anio === anio)?.s ?? 0\nconPeso = (L, tipo) =&gt; L.filter(vigente).map(d =&gt; ({...d, s: peso(tipo, d.cod), nuevo: d.desde === anio && anio &gt; ANIOS[0]}))\nPv = conPeso(P, \"p\")\nAv = conPeso(A, \"a\")\ncoincide = (d) =&gt; filtro.includes(d.cat) && (q === \"\" || norm(d.cod + \" \" + d.completo + \" \" + d.grupo + \" \" + d.original).includes(norm(q)))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nresumen = {\n  const fila = (L) =&gt; C.map(c =&gt; {\n    const xs = L.filter(d =&gt; d.cat === c.cat);\n    return {...c, n: xs.length, s: xs.reduce((a, d) =&gt; a + d.s, 0)};\n  });\n  const rp = fila(Pv), ra = fila(Av);\n  const barra = (r, titulo) =&gt; html`&lt;div class=\"barra-res\"&gt;\n    &lt;div class=\"barra-t\"&gt;${titulo}&lt;/div&gt;\n    &lt;div class=\"barra\" role=\"img\" aria-label=${titulo + \": \" + r.map(x =&gt; x.nombre + \" \" + fmtPct(x.s)).join(\", \")}&gt;\n      ${r.map(x =&gt; html`&lt;div class=\"seg-b c${x.cat}\" style=${\"flex-grow:\" + x.s} title=${x.nombre + \": \" + fmtPct(x.s)}&gt;&lt;/div&gt;`)}\n    &lt;/div&gt;&lt;/div&gt;`;\n  return html`&lt;div class=\"tarjetas\"&gt;\n    ${C.map((c, i) =&gt; html`&lt;div class=\"tarjeta c${c.cat}\"&gt;\n      &lt;div class=\"t-nombre\"&gt;&lt;i&gt;&lt;/i&gt;${c.nombre}&lt;/div&gt;\n      &lt;div class=\"t-cifras\"&gt;\n        &lt;div&gt;&lt;span class=\"t-n\"&gt;${rp[i].n}&lt;/span&gt;&lt;span class=\"t-l\"&gt;products&lt;/span&gt;&lt;span class=\"t-p\"&gt;${fmtPct(rp[i].s)} of output&lt;/span&gt;&lt;/div&gt;\n        &lt;div&gt;&lt;span class=\"t-n\"&gt;${ra[i].n}&lt;/span&gt;&lt;span class=\"t-l\"&gt;activities&lt;/span&gt;&lt;span class=\"t-p\"&gt;${fmtPct(ra[i].s)} of output&lt;/span&gt;&lt;/div&gt;\n      &lt;/div&gt;\n      &lt;div class=\"t-scn\"&gt;2025 SNA: ${c.scn.toLowerCase()}&lt;/div&gt;\n    &lt;/div&gt;`)}\n  &lt;/div&gt;\n  &lt;div class=\"barras\"&gt;${barra(rp, \"Output by product category, \" + anio)}${barra(ra, \"Output by activity category, \" + anio)}&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\nfunction mosaico(L, etiquetaGrupo) {\n  const vis = L.filter(coincide);\n  if (!vis.length) return html`&lt;p class=\"vacio\"&gt;No codes match your search and selected categories.&lt;/p&gt;`;\n  const max = Math.max(...L.map(d =&gt; d.s), 1e-9);\n  const grupos = d3.groups(vis.sort((a, b) =&gt; a.og - b.og || a.cod.localeCompare(b.cod, \"en\", {numeric: true})), d =&gt; d.grupo);\n  return html`&lt;div class=\"mosaico\"&gt;${grupos.map(([g, xs]) =&gt; {\n    const tot = L.filter(d =&gt; d.grupo === g);\n    return html`&lt;section class=\"grupo\"&gt;\n      &lt;header&gt;&lt;h4&gt;${g}&lt;/h4&gt;&lt;span class=\"g-n\"&gt;${xs.length} of ${tot.length} ${etiquetaGrupo}&lt;/span&gt;\n        &lt;span class=\"g-mini\"&gt;${C.map(c =&gt; html`&lt;i class=\"c${c.cat}\" style=${\"flex-grow:\" + tot.filter(d =&gt; d.cat === c.cat).length}&gt;&lt;/i&gt;`)}&lt;/span&gt;\n      &lt;/header&gt;\n      &lt;div class=\"tiles\"&gt;${xs.map(d =&gt; html`&lt;div class=\"tile c${d.cat}\" tabindex=\"0\"&gt;\n        &lt;span class=\"t-cod\"&gt;${d.cod}${d.nuevo ? html`&lt;b class=\"nuevo\"&gt;new&lt;/b&gt;` : \"\"}&lt;/span&gt;\n        &lt;span class=\"t-nom\"&gt;${d.nombre}&lt;/span&gt;\n        &lt;span class=\"t-peso\" style=${\"width:\" + Math.max(2, 100 * d.s / max) + \"%\"}&gt;&lt;/span&gt;\n        &lt;span class=\"tip\"&gt;&lt;b&gt;${d.cod}&lt;/b&gt; · ${C[d.cat - 1].nombre}&lt;br&gt;${d.completo}&lt;br&gt;\n          &lt;em&gt;${fmtPct(d.s)} of ${anio} output · valid from ${d.desde}${d.hasta ? \" to \" + d.hasta : \"\"}${d.serie !== d.cod ? \" · series \" + d.serie : \"\"}&lt;/em&gt;&lt;/span&gt;\n      &lt;/div&gt;`)}&lt;/div&gt;\n    &lt;/section&gt;`;\n  })}&lt;/div&gt;`;\n}\n\nfunction tabla(L, etiqueta) {\n  const vis = L.filter(coincide).sort((a, b) =&gt; b.s - a.s);\n  const max = Math.max(...L.map(d =&gt; d.s), 1e-9);\n  return html`&lt;div class=\"tabla-scroll\"&gt;&lt;table class=\"cou clasif-tabla\"&gt;\n    &lt;thead&gt;&lt;tr&gt;&lt;th class=\"izq\"&gt;Code&lt;/th&gt;&lt;th class=\"izq\"&gt;${etiqueta}&lt;/th&gt;&lt;th class=\"izq\"&gt;Group&lt;/th&gt;&lt;th class=\"izq\"&gt;Category&lt;/th&gt;&lt;th&gt;Share of output, ${anio}&lt;/th&gt;&lt;th&gt;Validity&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;\n    &lt;tbody&gt;${vis.map(d =&gt; html`&lt;tr&gt;\n      &lt;td class=\"izq cod\"&gt;${d.cod}&lt;/td&gt;&lt;td class=\"izq nom\"&gt;${d.completo}&lt;/td&gt;&lt;td class=\"izq\"&gt;${d.grupo}&lt;/td&gt;\n      &lt;td class=\"izq\"&gt;&lt;span class=\"pill p${d.cat}\"&gt;${C[d.cat - 1].nombre}&lt;/span&gt;&lt;/td&gt;\n      &lt;td class=\"peso\"&gt;&lt;span class=\"mini-barra\"&gt;&lt;i class=\"c${d.cat}\" style=${\"width:\" + (100 * d.s / max) + \"%\"}&gt;&lt;/i&gt;&lt;/span&gt;${fmtPct(d.s)}&lt;/td&gt;\n      &lt;td&gt;${d.desde}${d.hasta ? \"–\" + d.hasta : \"–\"}&lt;/td&gt;&lt;/tr&gt;`)}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;`;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nProductsActivitiesChanges between yearsHow lookups work\n\n\n\nviewof vistaP = segmented([\"Mosaic\", \"Table\"], \"Mosaic\", \"Product view\")\n\n\n\n\n\n\n\nvistaP === \"Mosaic\" ? mosaico(Pv, \"products\") : tabla(Pv, \"Product\")\n\n\n\n\n\n\nEach box is a row of the SUT. The bottom bar indicates its weight in year production. Hover over a tile or focus it with the keyboard to see the full English label for the INDEC category.\n\n\n\nviewof vistaA = segmented([\"Mosaic\", \"Table\"], \"Mosaic\", \"Activity view\")\n\n\n\n\n\n\n\nvistaA === \"Mosaic\" ? mosaico(Av, \"activities\") : tabla(Av, \"Activity\")\n\n\n\n\n\n\nEach box is a column of the SUT (ISIC Rev. 3, 107 activities in each year). One activity in one category can produce products from another: that is why the account classifies both dimensions separately.\n\n\nINDEC codes change little, but change. Each code in effect in one year has its color; a blank cell means the code was absent that year. The series code connects codes that were merged, allowing comparisons across years.\n\n\n\n\n\nCode\nDescription\nSeries code\n2018\n2019\n2020\n2021\n2022\n2023\n\n\n\n\n651\nProductCoastal and transoceanic water transport services\n651/652\n\n\n\n\n\n\n\n\n651/652\nProductCoastal, transoceanic and inland water transport services\n651/652\n\n\n\n\n\n\n\n\n652\nProductInland water transport services\n651/652\n\n\n\n\n\n\n\n\n715 CSCD\nProductOther auxiliary financial intermediation services (foreign-exchange service commissions)\n715 CSCD\n\n\n\n\n\n\n\n\n841 L\nProductPublic telephone booth services\n841 L\n\n\n\n\n\n\n\n\nCSCD\nColumnForeign-exchange service commissions\nCSCD\n\n\n\n\n\n\n\n\n\n\n\nIn addition:\n\nUnit. From 2018 to 2022, INDEC publishes in thousands of pesos and in 2023, in millions. The base uses millions of pesos for every year.\nAlias. In the sheet of use, INDEC writes 15120, 15130, 15140, 15200 for activities 1512, 1513, 1514, 1520. The lookup records both codes.\n\n\n\n\n\n1 One line per code. arg_lookups.xlsx has one sheet for products and another for activities. Each INDEC code appears only once, with its category.\n\n\n2 Validity instead of versions. Columns Desde and Hasta say in which years the code is in the box. A new code is added with its Desde; one who disappears receives its Hasta.\n\n\n3 Routine checks. For each year, the box codes must match the current ones in the lookup, and each row must add the total published by INDEC. If something does not fit, it stops and says which code is missing or leftover.\n\n\n4 To reclassify is to edit a cell. The categories live on the sheet categorias. Changing the condition of a product in a row changes it in every year.\n\n\nDownloads: arg_lookups.xlsx · arg_config.xlsx · 01-procesar-cou-argentina.R\nThe three categories follow the 2025 SNA terminology for thematic accounts (Chapter 38). A thematic account is organized around a key activity with a precise border:\n\nBioeconomy: within the boundary.\nPartial bioeconomy: partially inside. They are rows and columns with biological and non-biological content that the INDEC SUT does not allow to separate.\nOutside the bioeconomy: outside the boundary.",
+    "crumbs": [
+      "Materials",
+      "Classification of products and activities"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site\nThe workshop applies the method from two publications in ECLAC’s Natural Resources and Development series to Argentina’s supply and use tables.\n\n\nAuthors\nRenato Vargas, economist and data analyst, prepared the workshop. He developed the first presentation with Andrés Mondaini and Adrián Rodríguez of ECLAC.\n\n\nHow to cite\nFor the method:\n\nVargas, R., Mondaini, A., & Rodríguez, A. G. (2023). Cuentas satélite de bioeconomía para 13 países de América Latina y el Caribe: Metodología y resultados [Bioeconomy satellite accounts for 13 Latin American and Caribbean countries: Methodology and results]. Natural Resources and Development Series No. 219 (LC/TS.2023/138). Economic Commission for Latin America and the Caribbean.\n\n\nVargas, R., Alvarado, I., Rodríguez, M., Rodríguez, A., & Wander, P. (2022). Cuenta satélite de bioeconomía para Costa Rica: Propuesta metodológica y aplicación práctica [Bioeconomy satellite account for Costa Rica: Methodological proposal and practical application]. Natural Resources and Development Series No. 214 (LC/TS.2022/223). Economic Commission for Latin America and the Caribbean.\n\nFor the results for Argentina:\n\nVargas, R. (2026). Bioeconomy in Argentina’s national accounts: Public policy insights from the 2018–2023 supply and use tables. Bioeconomy Workshop.\n\n\n\nSources and responsibility\nINDEC publishes the supply and use tables. The author’s estimates for 2019–2023 are unofficial and have received no review from INDEC or ECLAC. The 2018 results reproduce ECLAC’s estimates when calculated with the original classification. The workshop assigns local activity 050, Fishing, to section A and the bioeconomy, raising estimated bioeconomy value added slightly in every year.\nThe policy options are presented for discussion. The author is responsible for the views and any errors or omissions in the materials."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Bioeconomy Workshop",
+    "section": "",
+    "text": "Learn how to build a thematic bioeconomy account, work through Argentina’s 2023 supply and use tables, and discuss policy options.\nThe workshop builds on ECLAC’s bioeconomy accounts for Costa Rica and 13 Latin American and Caribbean countries. The examples use the supply and use tables published by Argentina’s National Institute of Statistics and Censuses (INDEC)."
+  },
+  {
+    "objectID": "index.html#the-bioeconomy-in-numbers-using-data-from-argentina",
+    "href": "index.html#the-bioeconomy-in-numbers-using-data-from-argentina",
+    "title": "Bioeconomy Workshop",
+    "section": "",
+    "text": "Learn how to build a thematic bioeconomy account, work through Argentina’s 2023 supply and use tables, and discuss policy options."
+  },
+  {
+    "objectID": "materiales/descargas.html",
+    "href": "materiales/descargas.html",
+    "title": "Downloads and scripts",
+    "section": "",
+    "text": "File\nContents\nUse\n\n\n\n\nsh_cou_2023_06_26.xls\nINDEC’s official 2023 supply and use tables in millions of pesos, in Spanish\nFirst round of questions, using the workbook directly\n\n\nBioeconomy tool\nShiny app with the 2018–2023 tables, classifications, and multipliers\nSecond round of questions and the reclassification exercise\n\n\nARG_cuadros_bioeconomia_2023.xlsx\nSupply and use tables, bioeconomy tables, value added, and multipliers\nInspect the results and make your own charts\n\n\nARG_SCN_BD_2023.xlsx\nThe same data in a flat table with bioeconomy classifications and bilingual product and activity labels\nAnalyze the data directly",
+    "crumbs": [
+      "Materials",
+      "Downloads and scripts"
+    ]
+  },
+  {
+    "objectID": "materiales/descargas.html#for-the-workshop",
+    "href": "materiales/descargas.html#for-the-workshop",
+    "title": "Downloads and scripts",
+    "section": "",
+    "text": "File\nContents\nUse\n\n\n\n\nsh_cou_2023_06_26.xls\nINDEC’s official 2023 supply and use tables in millions of pesos, in Spanish\nFirst round of questions, using the workbook directly\n\n\nBioeconomy tool\nShiny app with the 2018–2023 tables, classifications, and multipliers\nSecond round of questions and the reclassification exercise\n\n\nARG_cuadros_bioeconomia_2023.xlsx\nSupply and use tables, bioeconomy tables, value added, and multipliers\nInspect the results and make your own charts\n\n\nARG_SCN_BD_2023.xlsx\nThe same data in a flat table with bioeconomy classifications and bilingual product and activity labels\nAnalyze the data directly",
+    "crumbs": [
+      "Materials",
+      "Downloads and scripts"
+    ]
+  },
+  {
+    "objectID": "materiales/descargas.html#previous-years-and-classifications",
+    "href": "materiales/descargas.html#previous-years-and-classifications",
+    "title": "Downloads and scripts",
+    "section": "Previous years and classifications",
+    "text": "Previous years and classifications\n\nINDEC’s supply and use tables for 2018, 2019, 2020, 2021, and 2022. These workbooks report values in thousands of pesos.\narg_lookups.xlsx contains product, activity, and transaction lookups, English labels, bioeconomy categories, and validity periods.\narg_config.xlsx specifies the file, sheets, and unit for each year.\nThe UN Statistics Division’s English reference files are ISIC Rev. 5 and CPC 3.0. The classification notes explain how the workshop uses them.",
+    "crumbs": [
+      "Materials",
+      "Downloads and scripts"
+    ]
+  },
+  {
+    "objectID": "materiales/descargas.html#processing-scripts",
+    "href": "materiales/descargas.html#processing-scripts",
+    "title": "Downloads and scripts",
+    "section": "Processing scripts",
+    "text": "Processing scripts\nThe R scripts reproduce the results from the original INDEC tables. The workshop exercises can be completed using the workbooks and the app.\n\n01-procesar-cou-argentina.R combines the annual tables into a flat dataset and applies the classification.\n02-cuadros-y-resultados.R calculates the tables, value added, multipliers, rates, and time series, and generates the Excel workbooks.\nfunciones-presentacion.R formats the workshop tables and figures using labels from english-labels.R and the lookup workbook.",
+    "crumbs": [
+      "Materials",
+      "Downloads and scripts"
+    ]
+  },
+  {
+    "objectID": "materiales/index.html",
+    "href": "materiales/index.html",
+    "title": "Materials",
+    "section": "",
+    "text": "Presentations\nThe method, practical exercise and public policy discussion.\nSee presentations\n\n\n\n\n\n\nDocument\nA policy brief on the accounting method and what Argentina’s results mean for public policy.\nSee document\n\n\n\n\n\n\nDownloads\nThe official supply and use tables, Excel dataset, and R scripts.\nSee downloads\n\n\n\n\n\n\nTool\nExplore the tables and multipliers from 2018 to 2023, reclassify products and activities and compare your scenario with the original classification.\nOpen tool See classification",
+    "crumbs": [
+      "Materials"
+    ]
+  },
+  {
+    "objectID": "materiales/presentaciones/02-cuadros-oferta-utilizacion.html#objectives",
+    "href": "materiales/presentaciones/02-cuadros-oferta-utilizacion.html#objectives",
+    "title": "Supply and use tables",
+    "section": "Objectives",
+    "text": "Objectives\n\nRecognize the components of supply and use\nUnderstanding valuation at basic and purchasers’ prices\nFind data in the official INDEC table\nAnswer questions about bioeconomy with the tool\nTest the classification and see what results change",
+    "crumbs": [
+      "Materials",
+      "Presentations",
+      "Supply and use tables"
+    ]
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#bioeconomic-products-in-the-economy",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#bioeconomic-products-in-the-economy",
+    "title": "National accounting and the bioeconomy",
+    "section": "Bioeconomic products in the economy",
+    "text": "Bioeconomic products in the economy\n\n\n16.8% of production at basic prices Regional average: 17.2%\n\n\n18.8% of inputs from all industries Regional average: 18.6%\n\n\n8.9% of imports Regional average: 12.5%\n\n\n44.3% of exports Regional average: 28.6%\n\n\n23.8% of net product taxes Regional average: 24.5%\n\n\n24.3% of final consumption Regional average: 24.9%\n\n\n6.2% gross capital formation Regional average: 3.7%\n\n\nArgentina, 2023 Large figures: own production with the INDEC SUT. Average of 13 countries: Vargas et al. (2023)."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#definitions-of-bioeconomy",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#definitions-of-bioeconomy",
+    "title": "National accounting and the bioeconomy",
+    "section": "Definitions of bioeconomy",
+    "text": "Definitions of bioeconomy\n\n\n\n\n\n“The production, use, conservation and regeneration of biological resources, including knowledge, science, technology and innovation related to such resources, to provide information, products, processes and services to all economic sectors, with the aim of moving towards a sustainable economy.”\n\n\nGovernment of Costa Rica, 2020; German Bioeconomy Council, 2018"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#definitions-of-bioeconomy-1",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#definitions-of-bioeconomy-1",
+    "title": "National accounting and the bioeconomy",
+    "section": "Definitions of bioeconomy",
+    "text": "Definitions of bioeconomy\n\n\n\n\n\n\n\n“The bioeconomy is the production of goods and services that is based on the sustainable use of biological resources and their derivatives obtained from productive processes, to promote the creation of employment and contribute to the reduction of poverty.”\n\n\nWhite Paper on the Sustainable Bioeconomy of Ecuador"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#what-should-be-understood-by-biological-resources",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#what-should-be-understood-by-biological-resources",
+    "title": "National accounting and the bioeconomy",
+    "section": "What should be understood by biological resources?",
+    "text": "What should be understood by biological resources?\n\n\n\n\nBiomass grown to produce food, fodder, fibers and energy.\n\n\nBiomass of marine resources and aquaculture.\n\n\n\n\n\nBiomass forest.\n\n\nResidual biomass in the agricultural, fisheries and aquaculture, forestry and agro-industrial sectors.\n\n\nBiomass that can be recovered from urban waste.\n\n\n\n\n\nLiquid waste of livestock and human activity.\n\n\nTerrestrial and marine biodiversity, including continental water biodiversity."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#national-accounts-and-thematic-accounts-1",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#national-accounts-and-thematic-accounts-1",
+    "title": "National accounting and the bioeconomy",
+    "section": "National accounts and thematic accounts",
+    "text": "National accounts and thematic accounts\n\n\n\nSystem of National Accounts\n\n\nEconomic performance: production, consumption and income distribution.\nThe annual benefit of economic activities.\nStrict accounting rules, definitions and classifications.\n\n\n\nThematic accounts\n\n\nThey extend the scope of the System of National Accounts.\nThey isolate a particular subject to reveal its value.\nThey use complementary but compatible information (physical, for example).\nIn some cases, they modify definitions."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#argentinas-supply-table-2023",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#argentinas-supply-table-2023",
+    "title": "National accounting and the bioeconomy",
+    "section": "Argentina’s supply table, 2023",
+    "text": "Argentina’s supply table, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nOutput by product\nOutput\nImports\nCIF/FOB adjustment\nTaxes less subsidies\nDistribution margins\nTotal\n\n\nA-B\nPrimary sector\nC\nManufacturing\nD-S\nServices\n\n\n\n\nAgricultural products\n21,583\n837\n16\n1,873\n\n915\n4,381\n29,605\n\n\nMining products\n9,199\n90\n\n1,044\n\n-299\n1,507\n11,540\n\n\nManufactures\n\n91,784\n570\n18,002\n\n14,339\n37,780\n162,476\n\n\nUtilities\n2\n\n6,263\n237\n\n478\n\n6,980\n\n\nConstruction\n1,629\n517\n16,859\n21\n\n1,301\n\n20,327\n\n\nTrade\n1\n2,219\n38,871\n\n\n-6\n-38,499\n2,586\n\n\nOther services\n3,061\n3,483\n126,841\n6,137\n-1,126\n13,130\n-5,169\n146,356\n\n\nCIF/FOB adjustment\n\n\n\n-1,126\n1,126\n\n\n\n\n\nDirect purchases\n\n\n\n333\n\n\n\n333\n\n\nTotal supply\n35,475\n98,930\n189,420\n26,520\n\n29,859\n\n380,204\n\n\n\n\n\nBillions of pesos at current prices. Author’s calculations using Instituto Nacional de Estadística y Censos (s.f.)."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#argentinas-use-table-2023",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#argentinas-use-table-2023",
+    "title": "National accounting and the bioeconomy",
+    "section": "Argentina’s use table, 2023",
+    "text": "Argentina’s use table, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIntermediate consumption by product\nIntermediate consumption\nExports\nFinal consumption\nGross capital formation\nTotal\n\n\nA-B\nPrimary sector\nC\nManufacturing\nD-S\nServices\n\n\n\n\nAgricultural products\n3,163\n13,450\n1,640\n3,865\n5,440\n2,047\n29,605\n\n\nMining products\n187\n5,756\n2,797\n2,408\n374\n19\n11,540\n\n\nManufactures\n6,373\n36,348\n24,615\n13,457\n65,801\n15,882\n162,476\n\n\nUtilities\n226\n1,094\n3,637\n1\n2,022\n\n6,980\n\n\nConstruction\n35\n3\n1,406\n12\n\n18,871\n20,327\n\n\nTrade\n907\n875\n804\n\n\n\n2,586\n\n\nOther services\n6,457\n9,540\n40,424\n4,489\n85,359\n87\n146,356\n\n\nDirect purchases\n\n\n\n333\n\n\n333\n\n\nTotal use\n17,348\n67,067\n75,323\n24,565\n158,995\n36,905\n380,204\n\n\n\n\n\nBillions of pesos at current prices. Author’s calculations using Instituto Nacional de Estadística y Censos (s.f.)."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#value-added-and-gdp-by-production-method",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#value-added-and-gdp-by-production-method",
+    "title": "National accounting and the bioeconomy",
+    "section": "Value added and GDP by production method",
+    "text": "Value added and GDP by production method\n\n\n\n\n\n\n\n\n\n\n\n\n\nA-B\nPrimary sector\nC\nManufacturing\nD-S\nServices\nTotal\n\n\n\n\n(+) Gross output\n35,475\n98,930\n189,420\n323,826\n\n\n(−) Intermediate consumption\n17,348\n67,067\n75,323\n159,738\n\n\n(=) Gross value added\n18,127\n31,864\n114,097\n164,087\n\n\n(+) Taxes less subsidies on products\n\n\n\n29,859\n\n\n(=) Gross domestic product at current prices\n\n\n\n193,946\n\n\n\n\n\nBillions of pesos at current prices, Argentina, 2023. Margins and CIF/FOB adjustment do not affect the total."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#the-key-activity-approach",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#the-key-activity-approach",
+    "title": "National accounting and the bioeconomy",
+    "section": "The key activity approach",
+    "text": "The key activity approach\nThe earlier method compared the definition of the bioeconomy with ISIC Rev. 4 for activities and CPC 2.1 for products. The national classifications were then organized by their full or partial correspondence with these international categories.\n\n\n\n\n\n\n\n\n\nCode\nActivity category\nCode\nProduct category\n\n\n\n\nBA01\nCharacteristic activities\nBP01\nCharacteristic products\n\n\nBA02\nExtended characteristic activities\nBP02\nExtended characteristic products\n\n\nBA03\nNon-characteristic activities\nBP03\nNon-characteristic products\n\n\n\nNational classifications may combine or split categories differently from the international classifications."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#three-categories-in-the-terminology-of-2025-sna",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#three-categories-in-the-terminology-of-2025-sna",
+    "title": "National accounting and the bioeconomy",
+    "section": "Three categories, in the terminology of 2025 SNA",
+    "text": "Three categories, in the terminology of 2025 SNA\nThe 2025 SNA calls thematic accounts to the old satellite accounts and organizes them around a key activity with a precise border (Comisión Europea et al., 2025, paras. 38.2, 38.21 and 38.29).\n\n\n\n\n\n2022 method (ECLAC)\nCategory in this account\n2025 SNA concept\n\n\n\n\nBA01 / BP01. Characteristic\nBioeconomy\nWithin the bounds of the key activity\n\n\nBA02 / BP02. Extended characteristic\nPartial bioeconomy\nPartly within the bounds of the key activity\n\n\nBA03 / BP03. Non-characteristic\nOutside the bioeconomy\nOutside the bounds of the key activity\n\n\n\n\n\n\nThe 2025 SNA calls for disaggregating the rows and columns that cross the boundary (Comisión Europea et al., 2025, para. 38.32). INDEC’s SUT does not have that detail, which is why partial bioeconomy remains its own category."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#tidy-data",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#tidy-data",
+    "title": "National accounting and the bioeconomy",
+    "section": "Tidy data",
+    "text": "Tidy data\n\n\n\n\n\nIn tidy data, each column is a variable and each row is an observation. A consistent structure allows you to focus on the questions you want to answer.\n\n\nWickham, Çetinkaya-Rundel and Grolemund, R for Data Science (2nd ed.)\n\n\n\n\nExcerpt from a published use matrix. Rows identify products and columns identify economic activities."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#starting-with-a-supply-matrix",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#starting-with-a-supply-matrix",
+    "title": "National accounting and the bioeconomy",
+    "section": "Starting with a supply matrix",
+    "text": "Starting with a supply matrix\n\n\n\nProduct\nOutput, activity 1\nOutput, activity 2\nImports\n\n\n\n\nProduct 1\n56\n85\n37\n\n\nProduct 2\n27\n\n\n\n\nProduct 3\n\n69\n43"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#step-1.-flatten-the-matrix",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#step-1.-flatten-the-matrix",
+    "title": "National accounting and the bioeconomy",
+    "section": "Step 1. Flatten the matrix",
+    "text": "Step 1. Flatten the matrix\n\n\nOriginal matrix\n\n\n\nProduct\nOutput, activity 1\nOutput, activity 2\nImports\n\n\n\n\nProduct 1\n56\n85\n37\n\n\nProduct 2\n27\n\n\n\n\nProduct 3\n\n69\n43\n\n\n\n\nOne row per nonzero cell\n\n\n\nComponent\nProduct\nActivity\nValue\n\n\n\n\nOutput\nProduct 1\nActivity 1\n56\n\n\nOutput\nProduct 1\nActivity 2\n85\n\n\nImports\nProduct 1\n\n37\n\n\nOutput\nProduct 2\nActivity 1\n27\n\n\nOutput\nProduct 3\nActivity 2\n69\n\n\nImports\nProduct 3\n\n43"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#step-2.-add-categories-from-the-lookups",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#step-2.-add-categories-from-the-lookups",
+    "title": "National accounting and the bioeconomy",
+    "section": "Step 2. Add categories from the lookups",
+    "text": "Step 2. Add categories from the lookups\n\n\n1 Flat table with INDEC codes\n\n\n\nYear\nTable\nRow\nColumn\nValue\n\n\n\n\n2023\nSupply\n011\n011/014\n5,181,579\n\n\n2023\nUse\n211\n552\n635,094\n\n\n2023\nUse\n346\n011/014\n2,309,102\n\n\n2023\nSupply\n651/652\n61\n72,304\n\n\n\n+2 Lookups with one row per code\n\n\n\nProduct\nFrom\nCategory\n\n\n\n\n011\n2018\nBioeconomy\n\n\n211\n2018\nBioeconomy\n\n\n346\n2018\nPartial bioeconomy\n\n\n651/652\n2020\nOutside the bioeconomy\n\n\n\n\n\n\nActivity\nFrom\nCategory\n\n\n\n\n011/014\n2018\nBioeconomy\n\n\n552\n2018\nPartial bioeconomy\n\n\n61\n2018\nOutside the bioeconomy\n\n\n\n=3 Classified data joined by code and year\n\n\n\nTable\nProduct\nProduct category\nActivity\nActivity category\nValue\n\n\n\n\nOutput\nCereals\nBioeconomy\nGrowing of crops and support activities...\nBioeconomy\n5,181,579\n\n\nIntermediate consumption\nMeat and meat products\nBioeconomy\nRestaurants, bars and canteens\nPartial bioeconomy\n635,094\n\n\nIntermediate consumption\nFertilizers and pesticides\nPartial bioeconomy\nGrowing of crops and support activities...\nBioeconomy\n2,309,102\n\n\nOutput\nCoastal, transoceanic and inland water ...\nOutside the bioeconomy\nWater transport\nOutside the bioeconomy\n72,304\n\n\n\n\n\n\nValues of 2023 in millions of pesos. The validity allows the same lookup to serve for all years: “651/652” only exists since 2020. See full classification."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#step-3.-rebuild-the-matrix-with-bioeconomy-categories",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#step-3.-rebuild-the-matrix-with-bioeconomy-categories",
+    "title": "National accounting and the bioeconomy",
+    "section": "Step 3. Rebuild the matrix with bioeconomy categories",
+    "text": "Step 3. Rebuild the matrix with bioeconomy categories\n\n\n\n\n\n\n\n\n\n\nProduct category\nProduct\nOutput, bioeconomy activity 1\nOutput, outside activity 2\nImports\n\n\n\n\nBioeconomy\nSubtotal\n56\n85\n37\n\n\nBioeconomy\nProduct 1\n56\n85\n37\n\n\nPartial bioeconomy\nSubtotal\n27\n0\n0\n\n\nPartial bioeconomy\nProduct 2\n27\n\n\n\n\nOutside the bioeconomy\nSubtotal\n0\n69\n43\n\n\nOutside the bioeconomy\nProduct 3\n\n69\n43"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#what-we-did-with-the-sut-of-argentina",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#what-we-did-with-the-sut-of-argentina",
+    "title": "National accounting and the bioeconomy",
+    "section": "What we did with the SUT of Argentina",
+    "text": "What we did with the SUT of Argentina\n\n\n9,726 rows with a value at the base of 2023: one for each cell other than zero\n\n\n3 tables in a single table: offer, use and value added\n\n\n2018–2023 6 years in a single dataset, with the same routine and classification\n\n\n\n\n\n\n\n\nTable\nProduct\nProduct category\nActivity\nActivity category\nValue\n\n\n\n\nSupply\nLive animals\nBioeconomy\nAnimal production\nBioeconomy\n6,827,789\n\n\nSupply\nMeat and meat products\nBioeconomy\nProcessing and preserving of meat and m...\nBioeconomy\n5,701,148\n\n\nSupply\nCereals\nBioeconomy\nGrowing of crops and support activities...\nBioeconomy\n5,181,579\n\n\nSupply\nAnimal and vegetable oils and fats\nBioeconomy\nManufacture of vegetable oils and fats\nBioeconomy\n4,197,647\n\n\nSupply\nOilseeds and oleaginous fruits\nBioeconomy\nGrowing of crops and support activities...\nBioeconomy\n4,133,888\n\n\n\n\n\n\nThe routine checks that the offer is equal to the use for each product, that each row adds the total of INDEC and, with the original classification, reproduces cell by cell the 2018 base published by the ECLAC. The only subsequent correction is the activity 050 Fishing, which passes to section A and to bioeconomy. Values in millions of pesos. The script and base are in the download section, and the bioeconomy tool allows to explore and reclassify products and activities."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#building-custom-tables-and-charts",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#building-custom-tables-and-charts",
+    "title": "National accounting and the bioeconomy",
+    "section": "Building custom tables and charts",
+    "text": "Building custom tables and charts\nOnce the base is sorted, the input content of any activity comes out with a few filters.\n\nComposition of intermediate consumption of four activities, Argentina, 2023."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#argentinas-bioeconomy-supply-table-2023",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#argentinas-bioeconomy-supply-table-2023",
+    "title": "National accounting and the bioeconomy",
+    "section": "Argentina’s bioeconomy supply table, 2023",
+    "text": "Argentina’s bioeconomy supply table, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBioeconomy\nPartial bioeconomy\nOutside the bioeconomy\nImports\nCIF/FOB adjustment\nTaxes less subsidies\nDistribution margins\nTotal\n\n\nPrimary\nsector\nManufactures\nManufactures\nServices\nPrimary\nsector\nManufactures\nServices\n\n\n\n\nBioeconomy\n22,538\n31,317\n313\n15\n\n22\n87\n2,434\n\n7,103\n17,876\n81,705\n\n\n Agricultural products\n21,583\n804\n33\n\n\n\n16\n1,873\n\n915\n4,381\n29,605\n\n\n Manufactures\n\n30,513\n263\n15\n\n22\n71\n562\n\n6,184\n13,495\n51,125\n\n\n Other services\n955\n\n18\n\n\n\n\n\n\n3\n\n976\n\n\nPartial bioeconomy\n\n215\n12,409\n800\n\n5,439\n\n4,247\n\n2,523\n8,215\n33,846\n\n\n Manufactures\n\n215\n12,389\n\n\n5,439\n\n4,183\n\n2,519\n8,214\n32,960\n\n\n Utilities\n\n\n\n103\n\n\n\n\n\n\n\n103\n\n\n Other services\n\n\n19\n697\n\n\n\n64\n\n3\n\n783\n\n\nOutside the bioeconomy\n210\n1,490\n1,627\n11,451\n12,728\n46,099\n177,066\n20,631\n-1,126\n20,233\n-26,091\n264,320\n\n\n Mining products\n\n21\n\n\n9,199\n69\n\n1,044\n\n-299\n1,507\n11,540\n\n\n Manufactures\n\n208\n701\n2\n\n42,035\n483\n13,257\n\n5,636\n16,070\n78,392\n\n\n Utilities\n\n\n\n350\n2\n\n5,811\n237\n\n478\n\n6,877\n\n\n Construction\n210\n17\n55\n\n1,420\n445\n16,859\n21\n\n1,301\n\n20,327\n\n\n Trade\n\n525\n193\n106\n1\n1,501\n38,765\n\n\n-6\n-38,499\n2,586\n\n\n Other services\n\n720\n677\n10,994\n2,106\n2,050\n115,149\n6,073\n-1,126\n13,124\n-5,169\n144,598\n\n\nCIF/FOB adjustment\n\n\n\n\n\n\n\n-1,126\n1,126\n\n\n\n\n\nDirect purchases\n\n\n\n\n\n\n\n333\n\n\n\n333\n\n\nTotal supply\n22,748\n33,021\n14,349\n12,266\n12,728\n51,560\n177,154\n26,520\n\n29,859\n\n380,204\n\n\n\n\n\nBillions of pesos at current prices. Author’s calculations using Instituto Nacional de Estadística y Censos (s.f.)."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#argentinas-bioeconomy-use-table-2023",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#argentinas-bioeconomy-use-table-2023",
+    "title": "National accounting and the bioeconomy",
+    "section": "Argentina’s bioeconomy use table, 2023",
+    "text": "Argentina’s bioeconomy use table, 2023\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBioeconomy\nPartial bioeconomy\nOutside the bioeconomy\nExports\nFinal consumption\nGross capital formation\nTotal\n\n\nPrimary\nsector\nManufactures\nManufactures\nServices\nPrimary\nsector\nManufactures\nServices\n\n\n\n\nBioeconomy\n5,235\n17,707\n761\n4,521\n\n276\n1,587\n10,734\n38,599\n2,284\n81,705\n\n\n Agricultural products\n3,163\n13,160\n257\n1,431\n\n33\n208\n3,865\n5,440\n2,047\n29,605\n\n\n Manufactures\n1,106\n4,544\n502\n3,090\n\n243\n1,378\n6,865\n33,158\n237\n51,125\n\n\n Other services\n966\n3\n2\n\n\n\n\n5\n\n\n976\n\n\nPartial bioeconomy\n2,390\n664\n2,978\n257\n174\n2,915\n3,197\n1,433\n15,731\n4,104\n33,846\n\n\n Manufactures\n2,390\n655\n2,971\n256\n132\n2,905\n3,073\n1,218\n15,327\n4,032\n32,960\n\n\n Utilities\n\n9\n8\n1\n3\n10\n72\n\n\n\n103\n\n\n Other services\n\n\n\n\n40\n\n52\n215\n404\n72\n783\n\n\nOutside the bioeconomy\n3,796\n4,988\n5,055\n2,443\n5,752\n31,720\n63,317\n12,064\n104,665\n30,517\n264,320\n\n\n Mining products\n\n185\n235\n14\n187\n5,337\n2,783\n2,408\n374\n19\n11,540\n\n\n Manufactures\n1,033\n1,825\n2,462\n855\n1,712\n20,240\n15,963\n5,374\n17,315\n11,614\n78,392\n\n\n Utilities\n19\n357\n144\n152\n205\n565\n3,411\n1\n2,022\n\n6,877\n\n\n Construction\n9\n\n\n45\n26\n3\n1,361\n12\n\n18,871\n20,327\n\n\n Trade\n906\n103\n98\n1\n1\n675\n804\n\n\n\n2,586\n\n\n Other services\n1,829\n2,519\n2,116\n1,377\n3,623\n4,901\n38,996\n4,269\n84,955\n14\n144,598\n\n\nDirect purchases\n\n\n\n\n\n\n\n333\n\n\n333\n\n\nTotal use\n11,422\n23,359\n8,795\n7,222\n5,926\n34,912\n68,102\n24,565\n158,995\n36,905\n380,204\n\n\nGross value added\n11,326\n9,662\n5,554\n5,044\n6,801\n16,648\n109,052\n\n\n\n164,087\n\n\n\n\n\nBillions of pesos at current prices. Author’s calculations using Instituto Nacional de Estadística y Censos (s.f.)."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#value-added-by-economic-activity-method",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#value-added-by-economic-activity-method",
+    "title": "National accounting and the bioeconomy",
+    "section": "Value added by economic activity method",
+    "text": "Value added by economic activity method\n\n\n\n\n\nActivities\nBioeconomy\nPartial bioeconomy\nOutside the bioeconomy\nTotal\n\n\n\n\n(+) Gross output\n55,769\n26,616\n241,441\n323,826\n\n\n(−) Intermediate consumption\n34,781\n16,017\n108,940\n159,738\n\n\n(=) Gross value added\n20,988\n10,598\n132,501\n164,087\n\n\nShare\n12.8%\n6.5%\n80.8%\n100.0%\n\n\n\n\n\n\nThis is the traditional calculation: it is decided in advance which activities are bioeconomic and its value added is added. Bioeconomic activities contribute 12.8% and those of partial bioeconomy 6.5%."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#the-limits-of-classifying-by-activity",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#the-limits-of-classifying-by-activity",
+    "title": "National accounting and the bioeconomy",
+    "section": "The limits of classifying by activity",
+    "text": "The limits of classifying by activity\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBioeconomy\nPartial bioeconomy\nOutside the bioeconomy\nExports\nFinal consumption\nGross capital formation\nTotal\n\n\nPrimary\nsector\nManufactures\nManufactures\nServices\nPrimary\nsector\nManufactures\nServices\n\n\n\n\nBioeconomy\n5,235\n17,707\n761\n4,521\n\n276\n1,587\n10,734\n38,599\n2,284\n81,705\n\n\n Agricultural products\n3,163\n13,160\n257\n1,431\n\n33\n208\n3,865\n5,440\n2,047\n29,605\n\n\n Manufactures\n1,106\n4,544\n502\n3,090\n\n243\n1,378\n6,865\n33,158\n237\n51,125\n\n\n Other services\n966\n3\n2\n\n\n\n\n5\n\n\n976\n\n\nPartial bioeconomy\n2,390\n664\n2,978\n257\n174\n2,915\n3,197\n1,433\n15,731\n4,104\n33,846\n\n\n Manufactures\n2,390\n655\n2,971\n256\n132\n2,905\n3,073\n1,218\n15,327\n4,032\n32,960\n\n\n Utilities\n\n9\n8\n1\n3\n10\n72\n\n\n\n103\n\n\n Other services\n\n\n\n\n40\n\n52\n215\n404\n72\n783\n\n\nOutside the bioeconomy\n3,796\n4,988\n5,055\n2,443\n5,752\n31,720\n63,317\n12,064\n104,665\n30,517\n264,320\n\n\n Mining products\n\n185\n235\n14\n187\n5,337\n2,783\n2,408\n374\n19\n11,540\n\n\n Manufactures\n1,033\n1,825\n2,462\n855\n1,712\n20,240\n15,963\n5,374\n17,315\n11,614\n78,392\n\n\n Utilities\n19\n357\n144\n152\n205\n565\n3,411\n1\n2,022\n\n6,877\n\n\n Construction\n9\n\n\n45\n26\n3\n1,361\n12\n\n18,871\n20,327\n\n\n Trade\n906\n103\n98\n1\n1\n675\n804\n\n\n\n2,586\n\n\n Other services\n1,829\n2,519\n2,116\n1,377\n3,623\n4,901\n38,996\n4,269\n84,955\n14\n144,598\n\n\nDirect purchases\n\n\n\n\n\n\n\n333\n\n\n333\n\n\nTotal use\n11,422\n23,359\n8,795\n7,222\n5,926\n34,912\n68,102\n24,565\n158,995\n36,905\n380,204\n\n\nGross value added\n11,326\n9,662\n5,554\n5,044\n6,801\n16,648\n109,052\n\n\n\n164,087\n\n\n\n\n\n\nUnderestimation: Bioeconomy inputs used by activities outside the bioeconomy Overestimation: Inputs from outside the bioeconomy used by bioeconomy activities"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#value-added-by-the-intermediate-consumption-method",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#value-added-by-the-intermediate-consumption-method",
+    "title": "National accounting and the bioeconomy",
+    "section": "Value added by the intermediate consumption method",
+    "text": "Value added by the intermediate consumption method\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nA\nAgriculture\nB\nMining\nC\nManufactures\nD - E\nUtilities and water\nF\nConstruction\nG\nTrade\nH - S\nOther services\nTotal\n\n\n\n\nIntermediate consumption\n11,422\n5,926\n67,067\n5,339\n8,657\n13,212\n48,115\n159,738\n\n\nOf which, bioeconomy inputs\n5,235\n\n18,744\n1\n139\n688\n5,280\n30,088\n\n\nBioeconomy share of intermediate consumption\n45.8%\n0.0%\n27.9%\n0.0%\n1.6%\n5.2%\n11.0%\n18.8%\n\n\nGross value added\n11,326\n6,801\n31,864\n2,765\n7,640\n32,704\n70,987\n164,087\n\n\nBioeconomy value added by intermediate consumption\n5,191\n\n8,906\n\n123\n1,703\n7,790\n23,713\n\n\nShare of section value added\n45.8%\n0.0%\n27.9%\n0.0%\n1.6%\n5.2%\n11.0%\n14.5%\n\n\n\n\n\n\nEach section provides value added in proportion to its bioeconomic inputs: 14.5% of the total. This yields a continuous measure of each section’s reliance on bioeconomy inputs (Vargas et al., 2023)."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#multipliers-for-the-use-of-bioeconomic-inputs",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#multipliers-for-the-use-of-bioeconomic-inputs",
+    "title": "National accounting and the bioeconomy",
+    "section": "Multipliers for the use of bioeconomic inputs",
+    "text": "Multipliers for the use of bioeconomic inputs\n\nThe supply and use tables support an input–output model. It estimates the pesos of bioeconomy and partial-bioeconomy inputs used directly and indirectly per peso of final demand.\nThe multiplier captures inputs used by the activity itself and by its suppliers.\nIt goes beyond the primary sector.\nThe activities are then grouped according to the median absolute deviation (MAD).\n\n\n\nScope. It is a learning exercise: it uses industry technology, values at purchasers’ prices and total use, without separating domestic inputs from imported. Compare activities better than it measures levels."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#median-absolute-deviation-mad",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#median-absolute-deviation-mad",
+    "title": "National accounting and the bioeconomy",
+    "section": "Median absolute deviation (MAD)",
+    "text": "Median absolute deviation (MAD)\nMAD measures spread around the median and is less sensitive to extreme values than standard deviation.\n\n\n+1 MAD Over the median. Above the central value, but still close to it.\n\n\n+2 MAD High. Clearly higher than the typical value.\n\n\n+3 MAD Very high. Positive atypical values, with a much higher use of bioeconomic inputs.\n\n\n\nIn Argentina, 2023 the median is 0.16 and the MAD is 0.08, in pesos of inputs per peso of final demand."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#very-high-dependence-on-bioeconomic-inputs-1",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#very-high-dependence-on-bioeconomic-inputs-1",
+    "title": "National accounting and the bioeconomy",
+    "section": "Very high dependence on bioeconomic inputs (1)",
+    "text": "Very high dependence on bioeconomic inputs (1)\n\n\n\n\n\n1. Very high\n0.74\n\n\nC\nProcessing and preserving of meat and manufacture of meat products\n1.33\n\n\nC\nManufacture of prepared animal feeds\n1.23\n\n\nC\nManufacture of dairy products\n1.21\n\n\nC\nTanning and finishing of leather; manufacture of luggage, handbags, s...\n1.10\n\n\nC\nManufacture of vegetable oils and fats\n1.09\n\n\nH - S\nRestaurants, bars and canteens\n0.91\n\n\nC\nManufacture of grain mill products, starches and starch products\n0.91\n\n\nC\nSpinning, weaving and finishing of textiles; manufacture of other tex...\n0.89\n\n\nC\nManufacture of sugar\n0.87\n\n\nC\nProcessing and preserving of fruit, vegetables and pulses\n0.84\n\n\nC\nCoffee roasting and grinding; preparation and milling of aromatic her...\n0.82\n\n\nC\nManufacture of cocoa, chocolate and sugar confectionery\n0.80\n\n\nC\nManufacture of plastics and synthetic rubber in primary forms\n0.79\n\n\nC\nProcessing and preserving of fish and manufacture of fish products\n0.76\n\n\nC\nManufacture of fresh and dried pasta\n0.74\n\n\nC\nManufacture of bakery products\n0.73"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#very-high-dependence-on-bioeconomic-inputs-2",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#very-high-dependence-on-bioeconomic-inputs-2",
+    "title": "National accounting and the bioeconomy",
+    "section": "Very high dependence on bioeconomic inputs (2)",
+    "text": "Very high dependence on bioeconomic inputs (2)\n\n\n\n\n\n1. Very high\n0.74\n\n\nC\nManufacture of wearing apparel other than fur apparel, hosiery, sweat...\n0.70\n\n\nC\nManufacture of leather and other footwear, except orthopedic and asbe...\n0.69\n\n\nA\nAnimal production\n0.67\n\n\nC\nManufacture of malt liquors and malt\n0.65\n\n\nC\nPreparation of tobacco leaves and manufacture of cigarettes and tobac...\n0.61\n\n\nA\nConstruction for crop and animal production\n0.55\n\n\nC\nManufacture of soda water, bottled waters, other carbonated drinks, i...\n0.54\n\n\nA\nGrowing of crops and support activities for crop and animal productio...\n0.52\n\n\nC\nManufacture of rubber products\n0.52\n\n\nC\nManufacture of wines, cider and other fermented fruit beverages\n0.51\n\n\nC\nManufacture of paper and paper products\n0.50\n\n\nC\nSawmilling and planing of wood; manufacture of products of wood, cork...\n0.50\n\n\nC\nManufacture of other chemical products, except pesticides and other a...\n0.48\n\n\nC\nManufacture of plastic packing goods, plastics in basic forms and pla...\n0.45\n\n\nC\nPrinting and service activities related to printing\n0.44\n\n\nA\nForestry, logging and related support activities\n0.43"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#high-and-above-median-dependence",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#high-and-above-median-dependence",
+    "title": "National accounting and the bioeconomy",
+    "section": "High and above-median dependence",
+    "text": "High and above-median dependence\n\n\n\n\n\n2. High\n0.36\n\n\nC\nManufacture of fertilizers and nitrogen compounds, pesticides and oth...\n0.39\n\n\nC\nDistilling, rectifying and blending of spirits; production of ethyl a...\n0.38\n\n\nC\nPublishing activities\n0.36\n\n\nC\nManufacture of furniture and other manufacturing n.e.c.\n0.35\n\n\nC\nManufacture of compressed and liquefied gases and basic organic chemi...\n0.34\n\n\n3. Above the median\n0.27\n\n\nC\nManufacture of office, accounting and computing machinery\n0.28\n\n\nC\nManufacture of electronic tubes, valves and other components, radio a...\n0.27\n\n\nH - S\nPublic human health and social work activities\n0.27"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#value-added-by-input-use-group",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#value-added-by-input-use-group",
+    "title": "National accounting and the bioeconomy",
+    "section": "Value added by input use group",
+    "text": "Value added by input use group\n\n\n\n\n\nInput use group\nActivities\nGross value added\nShare\n\n\n\n\n1. Very high\n32\n31,454\n19.2%\n\n\n2. High\n5\n2,364\n1.4%\n\n\n3. Above the median\n3\n2,652\n1.6%\n\n\n4. At or below the median\n67\n127,617\n77.8%\n\n\nTotal\n107\n164,087\n100.0%\n\n\n\n\n\n\nActivities using bioeconomic inputs higher than the median plus a MAD generate 22.2% of the value added of Argentina."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#shares-by-product-category",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#shares-by-product-category",
+    "title": "National accounting and the bioeconomy",
+    "section": "Shares by product category",
+    "text": "Shares by product category\n\nCurrent prices. Shares also reflect relative prices and exchange rate."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#implicit-tax-rate",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#implicit-tax-rate",
+    "title": "National accounting and the bioeconomy",
+    "section": "Implicit tax rate",
+    "text": "Implicit tax rate\n\nTaxes minus subsidies on products divided by gross output of the same products."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#bioeconomic-value-added-according-to-method",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#bioeconomic-value-added-according-to-method",
+    "title": "National accounting and the bioeconomy",
+    "section": "Bioeconomic value added according to method",
+    "text": "Bioeconomic value added according to method\n\nPercentage of gross value added. Method of activities: only bioeconomic activities. Intermediate consumption method: each section in proportion to its bioeconomic inputs."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#trade-balance-by-product-category",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#trade-balance-by-product-category",
+    "title": "National accounting and the bioeconomy",
+    "section": "Trade balance by product category",
+    "text": "Trade balance by product category\n\nExports minus imports from each product group as a percentage of GDP at current prices."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#composition-of-bioeconomic-exports",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#composition-of-bioeconomic-exports",
+    "title": "National accounting and the bioeconomy",
+    "section": "Composition of bioeconomic exports",
+    "text": "Composition of bioeconomic exports\n\nShare in exports of bioeconomic products, current prices. The five products are the most exported in 2023."
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#available-publications",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#available-publications",
+    "title": "National accounting and the bioeconomy",
+    "section": "Available publications",
+    "text": "Available publications\nClick on the images:"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#output-2018",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#output-2018",
+    "title": "National accounting and the bioeconomy",
+    "section": "Output, 2018",
+    "text": "Output, 2018"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#intermediate-consumption-year-2018-percentages",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#intermediate-consumption-year-2018-percentages",
+    "title": "National accounting and the bioeconomy",
+    "section": "Intermediate consumption (year 2018, percentages)",
+    "text": "Intermediate consumption (year 2018, percentages)"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#imports-year-2018-percentages",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#imports-year-2018-percentages",
+    "title": "National accounting and the bioeconomy",
+    "section": "Imports (year 2018, percentages)",
+    "text": "Imports (year 2018, percentages)"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#exports-year-2018-percentages",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#exports-year-2018-percentages",
+    "title": "National accounting and the bioeconomy",
+    "section": "Exports (year 2018, percentages)",
+    "text": "Exports (year 2018, percentages)"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#net-subsidy-taxes-year-2018-percentages",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#net-subsidy-taxes-year-2018-percentages",
+    "title": "National accounting and the bioeconomy",
+    "section": "Net subsidy taxes (year 2018, percentages)",
+    "text": "Net subsidy taxes (year 2018, percentages)"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#implicit-tax-rate-year-2018-percentages",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#implicit-tax-rate-year-2018-percentages",
+    "title": "National accounting and the bioeconomy",
+    "section": "Implicit tax rate (year 2018, percentages)",
+    "text": "Implicit tax rate (year 2018, percentages)"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#final-consumption-year-2018-percentages",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#final-consumption-year-2018-percentages",
+    "title": "National accounting and the bioeconomy",
+    "section": "Final consumption (year 2018, percentages)",
+    "text": "Final consumption (year 2018, percentages)"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#gross-capital-formation-year-2018-percentages",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#gross-capital-formation-year-2018-percentages",
+    "title": "National accounting and the bioeconomy",
+    "section": "Gross capital formation (year 2018, percentages)",
+    "text": "Gross capital formation (year 2018, percentages)"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#references",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#references",
+    "title": "National accounting and the bioeconomy",
+    "section": "References",
+    "text": "References\n\n\nComisión Europea, Fondo Monetario Internacional, Organización para la Cooperación y el Desarrollo Económico, Naciones Unidas, & Banco Mundial. (2025). System of national accounts 2025. Naciones Unidas. https://unstats.un.org/unsd/nationalaccount/SNAUpdate/2025/2025SNA_CH38_V11.pdf\n\n\nInstituto Nacional de Estadística y Censos. (s.f.). Matrices de oferta y de utilización a precios de comprador (CIIU rev. 3/CPC 1.1), 2018 a 2023. Archivos de Excel; INDEC.\n\n\nVargas, R., Mondaini, A., & Rodríguez, A. G. (2023). Cuentas satélite de bioeconomía para 13 países de América Latina y el Caribe: Metodología y resultados (Serie Recursos Naturales y Desarrollo 219 (LC/TS.2023/138)). Comisión Económica para América Latina y el Caribe (CEPAL). https://www.cepal.org/es/publicaciones/68683-cuentas-satelite-bioeconomia-13-paises-america-latina-caribe-metodologia"
+  },
+  {
+    "objectID": "slides/01-bioeconomia-cuentas-nacionales/index.html#section",
+    "href": "slides/01-bioeconomia-cuentas-nacionales/index.html#section",
+    "title": "National accounting and the bioeconomy",
+    "section": "",
+    "text": "Thank you\nrenatovargas.com"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#three-questions-guide-this-session",
+    "href": "slides/03-hallazgos-politica-publica/index.html#three-questions-guide-this-session",
+    "title": "From findings to public policy",
+    "section": "Three questions guide this session",
+    "text": "Three questions guide this session\n\n\nQuestion 1\nWhere is Argentina’s bioeconomy most significant?\nIn production, in currency or in collection.\nFindings 1 and 2 → courses 1 and 2,\n\n\nQuestion 2\nWhat does it depend on?\nFrom what inputs and from what productive chains, inside and outside agriculture.\nFindings 3 and 4 → courses 3 and 4,\n\n\nQuestion 3\nWhat aren’t we seeing?\nWhat the account does not yet measure well and how it affects what we conclude.\nFindings 5 and 6 → courses 5 and 6,\n\n\n\nThe path of each finding\n\n\nQuestionWhat do we want to know?\n\n→\n\nFindingshowing the account\n\n→\n\nThereforewhat it implies\n\n→\n\nOption of actionWhat can be done\n\n→\n\nIndicatorHow to know if it works"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#starting-point-bioeconomy-in-four-figures",
+    "href": "slides/03-hallazgos-politica-publica/index.html#starting-point-bioeconomy-in-four-figures",
+    "title": "From findings to public policy",
+    "section": "Starting point: bioeconomy in four figures",
+    "text": "Starting point: bioeconomy in four figures\n\n\n16.8% of production, and 12.8% of value added by the business method\n\n\n44.3% of exports of goods and services\n\n\n13.1% of implicit rate on bioeconomic products, compared to 8.1% on other products\n\n\n6.2% gross capital formation is recorded in bioeconomic products\n\n\n\n\nCentral message. Bioeconomy holds much of Argentina’s foreign exchange and revenue with a concentrated base of products. It weighs more than its production indicates, and the policy discussion is about how it is taxed, how it diversifies, and what inputs it depends on.\n\nArgentina, 2023, current prices. Own elaboration with data of Instituto Nacional de Estadística y Censos (s.f.) and method of Vargas et al. (2023)."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#the-bioeconomys-share-varies-across-aggregates",
+    "href": "slides/03-hallazgos-politica-publica/index.html#the-bioeconomys-share-varies-across-aggregates",
+    "title": "From findings to public policy",
+    "section": "The bioeconomy’s share varies across aggregates",
+    "text": "The bioeconomy’s share varies across aggregates\n\n\nTherefore Its share of exports (44.3%) and of net taxes (23.8%), far exceeds its share of output (16.8%). The first two findings look at what it pays and what it contributes in foreign exchange. → Findings 1 and 2"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#tax-more-than-the-rest-of-the-economy",
+    "href": "slides/03-hallazgos-politica-publica/index.html#tax-more-than-the-rest-of-the-economy",
+    "title": "From findings to public policy",
+    "section": "1. Tax more than the rest of the economy",
+    "text": "1. Tax more than the rest of the economy\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe gap persists in 6 years. The bioeconomic rate is 1.6 times the rest.\n\n\nPart is tobacco and beverages: contribute 25.9% of what is collected in bioeconomic products. Without them, the rate drops to 10.4%, and remains above the rest.\n\n\nThere is no tax policy towards bioeconomy: the rate adds instruments created for different purposes, and the SUT does not separate them (Vargas et al., 2023).\n\n\n\nTherefore The load does not respond to a design. Before deciding whether it is high or low, it is necessary to know which instrument explains it. → Option 1 · Tax coherence"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#the-rate-changes-a-lot-between-products",
+    "href": "slides/03-hallazgos-politica-publica/index.html#the-rate-changes-a-lot-between-products",
+    "title": "From findings to public policy",
+    "section": "The rate changes a lot between products",
+    "text": "The rate changes a lot between products\n\nProducts with more than 1% of bioeconomic exports, plus tobacco and beverages. Net taxes / gross output.\n\nTherefore High oil and oil cake rates suggest that export duties are weighed. The low rate programmed for soya will allow it to be verified. → Option 1 · Tax coherence"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#generates-a-highly-concentrated-external-surplus",
+    "href": "slides/03-hallazgos-politica-publica/index.html#generates-a-highly-concentrated-external-surplus",
+    "title": "From findings to public policy",
+    "section": "2. Generates a highly concentrated external surplus",
+    "text": "2. Generates a highly concentrated external surplus\n\n\nTrade balance on product condition\n\n\n\n\n\n\n\n\n\n\n75.1% of bioeconomic exports come from five products.\n\n\nMajor bioeconomic exports\n\n\n\n\n\n\n\n\n\nBillions of pesos, 2023."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#the-surplus-and-its-concentration-over-time",
+    "href": "slides/03-hallazgos-politica-publica/index.html#the-surplus-and-its-concentration-over-time",
+    "title": "From findings to public policy",
+    "section": "The surplus and its concentration over time",
+    "text": "The surplus and its concentration over time\n\n\n\n\n\n\n\n\n\n\n\nTrade balance as a percentage of GDP.\n\n\n\n\n\n\n\n\n\n\nShare in bioeconomic exports.\n\n\nTherefore The surplus fell from 9.5% of GDP in 2021 to 4.3% in 2023, and five products account for between 71% and 82% of bioeconomy exports: the surplus earns foreign exchange and is exposed to commodity prices and weather. → Option 2 · Diversification"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#depends-on-key-imported-inputs",
+    "href": "slides/03-hallazgos-politica-publica/index.html#depends-on-key-imported-inputs",
+    "title": "From findings to public policy",
+    "section": "3. Depends on key imported inputs",
+    "text": "3. Depends on key imported inputs\n\n\n\n\n28.4% of the supply at basic prices of fertilizers and pesticides, a product of partial bioeconomy, is imported (613 of 2,162 billion pesos).\n\n\n-2,814 billions: trade balance of products of partial bioeconomy, where there is a deficit\n\n\n\nHigher imports of partial bioeconomy\n\n\n\n\n\nProduct\nImports\nOutput\nImported share\n\n\n\n\nPharmaceutical products\n990\n2,945\n25.2%\n\n\nBasic organic chemicals\n789\n1,227\n39.1%\n\n\nFertilizers and pesticides\n613\n1,549\n28.4%\n\n\nChemical products n.e.c.\n350\n609\n36.5%\n\n\nPulp, paper and paperboard\n319\n2,711\n10.5%\n\n\n\n\n\nBillions of pesos, 2023. Less direct biological link: review product by product.\n\n\nTherefore Agriculture, the nucleus of the bioeconomy, depends on inputs that are imported to a large extent. Bioinputs are a way to reduce this exposure. → Option 3 · Bioinputs"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#value-chain-linkages-extend-beyond-agriculture",
+    "href": "slides/03-hallazgos-politica-publica/index.html#value-chain-linkages-extend-beyond-agriculture",
+    "title": "From findings to public policy",
+    "section": "4. Value-chain linkages extend beyond agriculture",
+    "text": "4. Value-chain linkages extend beyond agriculture\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n22.2% of the value added is in activities using bioeconomic inputs exceeding the median plus a MAD\n\n\n2.48 vs. 2.03 average demand multiplier: bioeconomic and non-bioeconomic activities\n\n\nTotal use multipliers, per peso of final demand. They serve to compare activities; their level is overestimated because they do not separate imports.\n\n\nTherefore 32 activities depend heavily on biological inputs, including much of agro-industry and restaurants. A peso of final demand for these activities requires more bioeconomy inputs. → Option 4 · Value-chain linkages"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#investment-and-innovation-are-hardly-visible",
+    "href": "slides/03-hallazgos-politica-publica/index.html#investment-and-innovation-are-hardly-visible",
+    "title": "From findings to public policy",
+    "section": "5. Investment and innovation are hardly visible",
+    "text": "5. Investment and innovation are hardly visible\n\n\n\n\n\n\n\n\n\n\n\n\n\n6.2% gross capital formation, versus 16.8% production\n\n\nIt is measured by type of good. A tractor purchased by an agricultural producer counts outside the bioeconomy. And much of the innovation is intellectual property, which is registered with difficulty (Vargas et al., 2023).\n\n\n\nTherefore What is not measured is difficult to finance. It is necessary to measure the investment of bioeconomic activities, not only of their products. → Option 5 · Investment"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#measurement-itself-is-a-decision",
+    "href": "slides/03-hallazgos-politica-publica/index.html#measurement-itself-is-a-decision",
+    "title": "From findings to public policy",
+    "section": "6. Measurement itself is a decision",
+    "text": "6. Measurement itself is a decision\n\n\n\n\n\n\n\n\n\n\n\n\n\nIn 4 of 6 years, the method of intermediate consumption gives more than that of activities, as in 10 of 13 countries (Vargas et al., 2023). It is invested in 2020 and 2021;\n\n\nIn 2023, with drought, the method of activities fell (14.1% to 12.8%, but that of intermediate consumption hardly changed. The tables are at current prices. The shares do not isolate volumes.\n\n\n\nTherefore The figures depend on the method and classification. To use them in decisions, the account has to be regular, open and comparable. → Option 6 · Information system"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#the-map-from-each-finding-to-a-policy-option",
+    "href": "slides/03-hallazgos-politica-publica/index.html#the-map-from-each-finding-to-a-policy-option",
+    "title": "From findings to public policy",
+    "section": "The map: from each finding to a policy option",
+    "text": "The map: from each finding to a policy option\n\n\nQuestion\n\n\nFinding\n\n\nOption of action\n\n\nFollow-up indicator\n\n\n1 · Where is it most significant?\n\n\n1 · Tax plus. Implicit rate of 13.1% versus 8.1% in the rest.\n\n\n1 · Fiscal coherence. Knowing which instrument explains the burden and what objective it fulfills.\n\n\nImplicit rate per product and per instrument.\n\n\n2 · Concentrated surplus. Five products, 75.1% of bioeconomic exports.\n\n\n2 · Diversification and circularity. More chains, more value per unit of biomass.\n\n\nExport concentration and residual biomass.\n\n\n2 · What does it depend on?\n\n\n3 · Imported inputs 28.4% from the offer of fertilizers and pesticides.\n\n\n3 · Inputs and bioinputs. Replace without losing yields.\n\n\nImported percentage, with a row of its own for bioinputs.\n\n\n4 · Chains. 32 activities with very high dependence, inside and outside the agriculture.\n\n\n4 · Chains. Suppliers, public purchases and regional focus.\n\n\nNational multiplier, employment and emissions by activity.\n\n\n3 · What do we not see?\n\n\n5 · Invisible investment. 6.2% of capital formation, measured by type of good.\n\n\n5 · Investment and innovation. Measure and finance bioeconomic capital.\n\n\nInvestment and R & D of bioeconomic activities.\n\n\n6 · Measurement decides. The result changes according to method and classification.\n\n\n6 · Information system. A regular, open and comparable account.\n\n\nAn annual account, published and used in decisions."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#a-common-framework-the-principles-of-the-g20-on-bioeconomy",
+    "href": "slides/03-hallazgos-politica-publica/index.html#a-common-framework-the-principles-of-the-g20-on-bioeconomy",
+    "title": "From findings to public policy",
+    "section": "A common framework: the principles of the G20 on bioeconomy",
+    "text": "A common framework: the principles of the G20 on bioeconomy\nTen voluntary principles agreed upon in 2024 (Iniciativa do G20 sobre Bioeconomia, 2024). The three outstanding are directly related to this account. The bioeconomy should:\n\n\n1 Contribute to sustainable development and eradicate hunger and poverty\n\n\n2 Be inclusive and equitable, with indigenous peoples and local communities\n\n\n3 Encourage mitigation and adaptation to climate change\n\n\n4 Preserve biodiversity and share its benefits fairly\n\n\n5 Use biological resources efficiently and circular\n\n\n6 Based on science, technology and innovation, with assessed risks\n\n\n7 Building on robust and coherent policy frameworks\n\n\n8 Measure with transparent, comparable and measurable methodologies\n\n\n9 International cooperation and financing\n\n\n10 Respond to the priorities and circumstances of each country\n\n\n\n\nA warning. “Bioeconomy is not inherently sustainable”: it can compete with food and pressure soils if it is not accompanied by incentives for sustainable practices (Diakosavvas & Frezal, 2019). Making it bigger is not, by itself, a policy objective."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#option-1-fiscal-coherence",
+    "href": "slides/03-hallazgos-politica-publica/index.html#option-1-fiscal-coherence",
+    "title": "From findings to public policy",
+    "section": "Option 1: fiscal coherence",
+    "text": "Option 1: fiscal coherence\n\nIt comes from finding 1 Is the combined load on each chain consistent with the objectives the country sets itself for it?\n\n\n\n\nThe data. Implicit rate of 13.1% versus 8.1%. Bioeconomic products contribute 23.8% of net taxes on products, compared to 32.9% in 2021.\n\n\nA natural test. Export duties are taxes on products in the SNA. The schedule for soya is reduced from 24% in 2026 to 21% at the end of 2027 and 15% from late 2028 (Hoy Día, 2026). If they weigh on the rate, it should be seen in the SUTs of those years.\n\n\n\nOptions\n\nDisaggregate the fee per instrument: export duties, VAT, internal taxes and subsidies.\nSimulate the fiscal cost of each adjustment before proposing it.\nDistinguishing objectives: public health (tobacco and drinks), collection, productive incentive.\n\nVoltage\nA general reduction affects collection. The useful question is where each peso of forgone revenue has the greatest effect. Principle 7 of the G20 calls for coherence between these objectives.\nIndicator\nImplicit rate per product and per instrument, year by year."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#option-2-diversification-and-circularity",
+    "href": "slides/03-hallazgos-politica-publica/index.html#option-2-diversification-and-circularity",
+    "title": "From findings to public policy",
+    "section": "Option 2: Diversification and circularity",
+    "text": "Option 2: Diversification and circularity\n\nIt comes from finding 2 How to reduce exposure to prices and climate, and better exploit the same biomass, including its residues?\n\n\n\n\nThe data. Five products concentrate 75.1% of bioeconomic exports, which contribute 44.3% of the country’s exports. With the drought, the bioeconomic surplus fell to 4.3% GDP in 2023.\n\n\nWhat remains to be measured. The SUT does not record waste that is not sold. A residual biomass account, compatible with the SNA and SEEA, would be its natural complement.\n\n\n\nOptions\n\nPrioritize chains with small external sales and high value added.\nLabels, standards, certification and green public purchases for organic products (Diakosavvas & Frezal, 2019).\nUse agro-industrial waste in biorefineries (G20 principle 5).\n\nVoltage\nMore local processing requires energy, logistics and scale. Each chain needs its own analysis, according to the conditions of each country (Rodríguez et al., 2019).\nIndicator\nExport concentration, value added per peso of output and a residual biomass account."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#option-3-inputs-and-bioinputs",
+    "href": "slides/03-hallazgos-politica-publica/index.html#option-3-inputs-and-bioinputs",
+    "title": "From findings to public policy",
+    "section": "Option 3: Inputs and bioinputs",
+    "text": "Option 3: Inputs and bioinputs\n\nIt comes from finding 3 Can some of the imported inputs be replaced by bioinputs without losing yields?\n\n\n\n\nData. Imported 28.4% from the supply of fertilizers and pesticides, at basic prices. Agriculture allocates 45.8% from its intermediate consumption to bioeconomic products.\n\n\nWhat already exists. Action plan for bioinputs (2020), PROBIAAR (2021) (Ministerio de Agricultura, Ganadería y Pesca, 2021), registration in SENASA (2023) (Servicio Nacional de Sanidad y Calidad Agroalimentaria, 2023) and a common definition in Mercosur (2026).\n\n\n\nOptions\n\nResearch and adoption of bioinputs with agronomic evaluation.\nAgile registration, with the standards that already exist.\nMonitor the currency exposure of agricultural inputs.\n\nVoltage\nThe SUT groups biological and synthesis pesticides in one row: today the success of this policy would be invisible in the account (I find 6). And substitution only applies if it maintains yields.\nIndicator\nPercentage imported by input, with a separate row for bioinputs."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#option-4-chains",
+    "href": "slides/03-hallazgos-politica-publica/index.html#option-4-chains",
+    "title": "From findings to public policy",
+    "section": "Option 4: Chains",
+    "text": "Option 4: Chains\n\nIt comes from finding 4 Where does an additional peso of demand have the greatest effect, and who receives it?\n\n\n\n\nThe data. 32 Activities have very high dependence on bioeconomic inputs, including meat, dairy, animal feed, hides and restaurants.\n\n\nCareful reading. Multipliers order activities, but do not predict impacts: they do not separate imported inputs.\n\n\n\nOptions\n\nSupplier development programmes in the largest drag chains.\nPublic food purchases from local suppliers.\nInstruments with a regional focus for the economies of the interior.\n\nVoltage\nA high multiplier does not imply efficiency or environmental sustainability. Principles 1 and 3 of the G20 also call for looking at employment and climate.\nIndicator\nMultiplier for national use, employment and emissions by activity, where such data are available."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#option-5-investment-and-innovation",
+    "href": "slides/03-hallazgos-politica-publica/index.html#option-5-investment-and-innovation",
+    "title": "From findings to public policy",
+    "section": "Option 5: Investment and innovation",
+    "text": "Option 5: Investment and innovation\n\nIt comes from finding 5 How to finance an investment well that is not measured today?\n\n\n\n\nData Only 6.2% of gross capital formation corresponds to bioeconomic products, compared to 16.8% of production.\n\n\nCareful reading. The figure is measured by type of capital good. It does not show all the investment made by bioeconomy companies, and intellectual property is misregistered (Vargas et al., 2023).\n\n\n\nOptions\n\nMeasure the investment of bioeconomic activities with specific surveys.\nRisk financing for biotechnology and scaling up.\nLink science and businesses around concrete productive challenges.\n\nVoltage\nThe maturation deadlines are long and the results are uncertain. G20 principle 6 calls for a science-based assessment of benefits and risks.\nIndicator\nInvestment and R & D of bioeconomic activities."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#option-6-information-system",
+    "href": "slides/03-hallazgos-politica-publica/index.html#option-6-information-system",
+    "title": "From findings to public policy",
+    "section": "Option 6: Information system",
+    "text": "Option 6: Information system\n\nIt comes from finding 6 Who maintains the account, how often and with what additional data?\n\n\n\n\nThe data. Argentina already publishes the SUTs that allow this account. With a reproducible routine, 6 years were processed on a single basis, and the tool allows anyone to test the classification.\n\n\nWhy it matters. Without an agreed definition it is difficult to set objectives and evaluate policies (Diakosavvas & Frezal, 2019). Courses 2, 3, 4 and 5 depend on data that are missing today.\n\n\n\nOptions\n\nTo agree on the classification with the sectors and publish it, with its validity per year.\nAdd employment, constant prices and an input–output matrix.\nIncorporate physical, environmental and residual biomass accounts under the 2025 SNA thematic accounts (Comisión Europea et al., 2025).\n\nVoltage\nMore detail requires more resources. It is important to start with what already exists. Principle 8 of the G20 calls for transparent and comparable methodologies.\nIndicator\nAn annual account published and cited in policy decisions."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#compare-the-policy-options",
+    "href": "slides/03-hallazgos-politica-publica/index.html#compare-the-policy-options",
+    "title": "From findings to public policy",
+    "section": "Compare the policy options",
+    "text": "Compare the policy options\n\n\n\n\n\nOption\nAccount evidence\nG20 principle\nHorizon\nFiscal cost\nKey actors\n\n\n\n\n1. Tax coherence\n13.1%\n7\nShort to medium\nHigh\nTreasury and industries\n\n\n2. Diversification and circularity\n75.1%\n5 and 10\nMedium to long\nMedium\nIndustry and foreign affairs\n\n\n3. Inputs and bioinputs\n28.4%\n5 and 6\nMedium\nMedium\nAgriculture, SENASA, and researchers\n\n\n4. Value-chain linkages\n32 activities\n1 and 3\nMedium\nMedium\nIndustry and provincial governments\n\n\n5. Investment and innovation\n6.2%\n6\nLong\nMedium to high\nResearchers and public banks\n\n\n6. Information system\n6 years\n8\nShort\nLow\nINDEC and ministries\n\n\n\n\n\nQualitative assessment, proposed as a starting point for discussion. G20 principles on bioeconomy (Iniciativa do G20 sobre Bioeconomia, 2024)."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#what-these-data-do-not-allow-us-to-affirm",
+    "href": "slides/03-hallazgos-politica-publica/index.html#what-these-data-do-not-allow-us-to-affirm",
+    "title": "From findings to public policy",
+    "section": "What these data do not allow us to affirm",
+    "text": "What these data do not allow us to affirm\n\n\nCausality. They are accounting identities that show the structure of a year. Measuring the effect of a policy requires another design.\n\n\nVolumes. They are at current prices, in a period of high inflation and relative price changes.\n\n\nEmployment and environment. The SUT does not include them. A large bioeconomy is not by itself a sustainable bioeconomy (Diakosavvas & Frezal, 2019).\n\n\nClassification. The results depend on what is considered bioeconomic, especially in chemicals, pharmaceuticals and textiles."
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#three-messages-to-carry",
+    "href": "slides/03-hallazgos-politica-publica/index.html#three-messages-to-carry",
+    "title": "From findings to public policy",
+    "section": "Three messages to carry",
+    "text": "Three messages to carry\n\n\nWhere is it most significant?\nIt weighs more on foreign exchange and taxes than on production.\nThat’s why it matters how he pays and how concentrated his surplus is.\nCourses 1 and 2: fiscal coherence and diversification\n\n\nWhat does it depend on?\nDepends on imported inputs and chains that go beyond the field.\nThat’s why bioinputs and local suppliers matter.\nCourses 3 and 4: bioinputs and chains\n\n\nWhat don’t we see?\nWhat is not measured cannot be managed.\nThat’s why it’s important to measure the investment and hold the account over time.\nCourses 5 and 6: Investment and information system"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#group-exercise",
+    "href": "slides/03-hallazgos-politica-publica/index.html#group-exercise",
+    "title": "From findings to public policy",
+    "section": "Group exercise",
+    "text": "Group exercise\n\n\n\n1. Choose a course. With the tool, look for three figures to back it up and one to question it.\n\n\n2. Identify winners and losers. Which sector, region or group wins? Who pays?\n\n\n\n3. Decide what is missing. What data outside the SUT would you need before recommending it? What principle of the G20 remains unmet?\n\n\n4. Suggest an indicator. One single, measurable every year, to know if politics works.\n\n\nOpen the bioeconomy tool · Download the database • Download tables"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#questions-for-discussion",
+    "href": "slides/03-hallazgos-politica-publica/index.html#questions-for-discussion",
+    "title": "From findings to public policy",
+    "section": "Questions for discussion",
+    "text": "Questions for discussion\n\nWith the tool; remove fertilizers and pesticides from the partial bioeconomy. What indicator changes the most? Would your reading of bioinput policy change?\nIf soy export duties fall to 15%, what do you expect to happen to the implicit rate of bioeconomy? And with your share of taxes?\nWhat principle of the G20 is worst covered by the information available in Argentina? What data would be needed?\nThe OECD warns that the bioeconomy is not inherently sustainable. What indicator would you add to this account to find out if it is?"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#references",
+    "href": "slides/03-hallazgos-politica-publica/index.html#references",
+    "title": "From findings to public policy",
+    "section": "References",
+    "text": "References\n\n\nComisión Europea, Fondo Monetario Internacional, Organización para la Cooperación y el Desarrollo Económico, Naciones Unidas, & Banco Mundial. (2025). System of national accounts 2025. Naciones Unidas. https://unstats.un.org/unsd/nationalaccount/SNAUpdate/2025/2025SNA_CH38_V11.pdf\n\n\nDiakosavvas, D., & Frezal, C. (2019). Bio-economy and the sustainability of the agriculture and food system: Opportunities and policy challenges (OECD Food, Agriculture and Fisheries Papers No. 136). OCDE. https://doi.org/10.1787/d0ad045d-en\n\n\nHoy Día. (2026). Retenciones al agro: Oficializan una baja gradual y fijan un cronograma hasta 2028. Nota de prensa. https://hoydia.com.ar/economia/retenciones-agro-oficializan-baja-gradual-cronograma-2028/amp/\n\n\nIniciativa do G20 sobre Bioeconomia. (2024). Princípios de alto nível sobre bioeconomia. Presidencia brasileña del G20. https://uploads.eixos.com.br/2024/09/G20-Initiative-on-Bioeconomy-GIB-G20-High-Level-Principles-on-Bioeconomy-PT-BR.pdf\n\n\nInstituto Nacional de Estadística y Censos. (s.f.). Matrices de oferta y de utilización a precios de comprador (CIIU rev. 3/CPC 1.1), 2018 a 2023. Archivos de Excel; INDEC.\n\n\nMinisterio de Agricultura, Ganadería y Pesca. (2021). Creación del programa de bioinsumos agropecuarios argentinos (PROBIAAR). Boletín Oficial de la República Argentina, 5 de agosto de 2021. https://www.boletinoficial.gob.ar/pdf/aviso/primera/247724/20210805\n\n\nRodríguez, A. G., Rodrigues, M., & Sotomayor, O. (2019). Hacia una bioeconomía sostenible en américa latina y el caribe: Elementos para una visión regional (Serie Recursos Naturales y Desarrollo No. 191). Comisión Económica para América Latina y el Caribe (CEPAL). https://www.cepal.org/pt-br/node/49445\n\n\nServicio Nacional de Sanidad y Calidad Agroalimentaria. (2023). Resolución 1004/2023: Procedimiento para el registro de bioinsumos en los registros nacionales de terapéutica vegetal. Boletín Oficial de la República Argentina, 18 de octubre de 2023. https://www.boletinoficial.gob.ar/detalleAviso/primera/296202/20231018\n\n\nVargas, R., Mondaini, A., & Rodríguez, A. G. (2023). Cuentas satélite de bioeconomía para 13 países de América Latina y el Caribe: Metodología y resultados (Serie Recursos Naturales y Desarrollo 219 (LC/TS.2023/138)). Comisión Económica para América Latina y el Caribe (CEPAL). https://www.cepal.org/es/publicaciones/68683-cuentas-satelite-bioeconomia-13-paises-america-latina-caribe-metodologia"
+  },
+  {
+    "objectID": "slides/03-hallazgos-politica-publica/index.html#section",
+    "href": "slides/03-hallazgos-politica-publica/index.html#section",
+    "title": "From findings to public policy",
+    "section": "",
+    "text": "Thank you\nrenatovargas.com"
+  }
+]

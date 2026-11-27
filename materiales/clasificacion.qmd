@@ -1,0 +1,318 @@
+---
+title: "Classification of products and activities"
+subtitle: "Bioeconomy categories and their shares of output by year"
+toc: false
+page-layout: full
+---
+
+```{r}
+#| include: false
+source("scripts/funciones-presentacion.R")
+library(readxl)
+lk <- "data/config/arg_lookups.xlsx"
+scn <- readRDS("data/bd/arg_scn.rds")
+anios <- sort(unique(scn$Año))
+orden_cpc <- label_en(c("Productos agrícolas", "Productos mineros", "Manufacturas", "Servicios básicos", "Construcción", "Comercio", "Otros servicios"), english$terms)
+prod <- read_excel(lk, "productos") |>
+  transmute(
+    tipo = "p",
+    cod = `Código Nomenclatura Local de Productos`,
+    nombre = str_trunc(`Product label (English)`, 52),
+    completo = `Product label (English)`,
+    original = `Nomenclatura Local de Productos`,
+    grupo = `Product group (English)`,
+    og = match(grupo, orden_cpc),
+    cat = as.integer(`Código Bioeconomía Productos`),
+    desde = as.integer(Desde), hasta = as.integer(Hasta),
+    serie = `Código serie`
+  ) |>
+  # Use a compact tile heading for this combined local category.
+  mutate(nombre = if_else(cod == "217/218", "Oilcake and cotton linters", nombre))
+orden_ciiu <- label_en(c("Agricultura", "Minería", "Manufacturas", "Servicios básicos y agua", "Construcción", "Comercio", "Otros servicios"), english$terms)
+act <- read_excel(lk, "actividades") |>
+  transmute(
+    tipo = "a",
+    cod = `Código Clasificación Actividades`,
+    nombre = str_trunc(`Activity label (English)`, 52),
+    completo = `Activity label (English)`,
+    original = `Descripción Actividades`,
+    grupo = `Compact ISIC group (English)`,
+    og = match(grupo, orden_ciiu),
+    cat = as.integer(`Código Bioeconomía Actividades`),
+    desde = as.integer(Desde), hasta = as.integer(Hasta),
+    serie = cod
+  )
+
+# Weight of each code in production for each year (basic prices)
+peso_p <- scn |>
+  filter(Componente == "Producción", `Tipo fila` == "Producto") |>
+  group_by(anio = Año, cod = `Código fila`) |>
+  summarise(v = sum(Valor), .groups = "drop") |>
+  group_by(anio) |> mutate(s = v / sum(v)) |> ungroup() |> mutate(tipo = "p")
+peso_a <- scn |>
+  filter(Componente == "Producción") |>
+  group_by(anio = Año, cod = `Código columna`) |>
+  summarise(v = sum(Valor), .groups = "drop") |>
+  group_by(anio) |> mutate(s = v / sum(v)) |> ungroup() |> mutate(tipo = "a")
+pesos <- bind_rows(peso_p, peso_a) |> select(tipo, cod, anio, s)
+
+cats <- tibble(cat = seq_along(niveles_bio), nombre = en(niveles_bio), color = unname(COL_BIO),
+               scn = categorias$`2025 SNA concept (English)`)
+ojs_define(prod = prod, act = act, pesos = pesos, cats = cats, anios = anios)
+
+# Changes between years (static)
+cambios <- bind_rows(
+  prod |> filter(desde > min(anios) | !is.na(hasta)) |> mutate(que = "Product"),
+  read_excel(lk, "transacciones") |>
+    filter(as.integer(Desde) > min(anios) | !is.na(Hasta)) |>
+    transmute(cod = `Código columna`, completo = `INDEC description (English)`, desde = as.integer(Desde),
+              hasta = suppressWarnings(as.integer(Hasta)), cat = NA_integer_, que = "Column", serie = cod)
+)
+celda_anio <- function(d, h, a, k) {
+  vig <- a >= d & (is.na(h) | a <= h)
+  if (!vig) return("<td class='tl-no'></td>")
+  cl <- if (is.na(k)) "tl-si tl-col" else paste0("tl-si c", k)
+  paste0("<td class='", cl, "'><span></span></td>")
+}
+tl <- paste0(
+  "<table class='tl'><thead><tr><th class='izq'>Code</th><th class='izq'>Description</th><th class='izq'>Series code</th>",
+  paste0("<th>", anios, "</th>", collapse = ""), "</tr></thead><tbody>",
+  paste0(vapply(seq_len(nrow(cambios)), \(i) {
+    x <- cambios[i, ]
+    paste0("<tr><td class='izq cod'>", x$cod, "</td><td class='izq'><span class='tl-que'>", x$que, "</span>", str_trunc(x$completo, 90), "</td>",
+           "<td class='izq cod'>", x$serie, "</td>",
+           paste0(vapply(anios, \(a) celda_anio(x$desde, x$hasta, a, x$cat), ""), collapse = ""), "</tr>")
+  }, ""), collapse = ""),
+  "</tbody></table>"
+)
+alias <- read_excel(lk, "actividades") |> filter(!is.na(`Alias INDEC`))
+```
+
+::: {.clasif}
+
+::: {.clasif-intro}
+Each product (SUT row) and each activity (column) has **a single category**, valid for all the years in which INDEC publishes its code. Choose a year to see what codes exist, their share of output and which category they belong to.
+
+To change categories and see what happens to aggregates, use the [bioeconomy tool](../tool.qmd){target="_blank"}: the same mosaic, with a click to reclassify.
+:::
+
+```{ojs}
+//| echo: false
+P = transpose(prod)
+A = transpose(act)
+W = transpose(pesos)
+C = transpose(cats)
+ANIOS = typeof anios === "number" ? [anios] : anios
+fmtPct = (x) => x == null ? "–" : (x * 100).toLocaleString("en-US", {minimumFractionDigits: 1, maximumFractionDigits: 1}) + "%"
+
+function segmented(opciones, valor, etiqueta) {
+  const el = html`<div class="seg" role="radiogroup" aria-label=${etiqueta}></div>`;
+  el.value = valor;
+  const botones = opciones.map(o => {
+    const b = html`<button type="button" role="radio">${o}</button>`;
+    const marcar = () => botones.forEach(([x, v]) => { x.classList.toggle("on", v === el.value); x.setAttribute("aria-checked", v === el.value); });
+    b.addEventListener("click", () => { el.value = o; marcar(); el.dispatchEvent(new Event("input", {bubbles: true})); });
+    el.append(b);
+    return [b, o];
+  });
+  botones.forEach(([x, v]) => { x.classList.toggle("on", v === valor); x.setAttribute("aria-checked", v === valor); });
+  return el;
+}
+
+function chips(cs) {
+  const el = html`<div class="chips" aria-label="Categories"></div>`;
+  el.value = cs.map(c => c.cat);
+  const bs = cs.map(c => {
+    const b = html`<button type="button" aria-pressed="true"><i></i>${c.nombre}</button>`;
+    b.className = "chip on c" + c.cat;
+    b.addEventListener("click", () => {
+      const on = !b.classList.contains("on");
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+      el.value = cs.filter((_, k) => bs[k].classList.contains("on")).map(x => x.cat);
+      el.dispatchEvent(new Event("input", {bubbles: true}));
+    });
+    el.append(b);
+    return b;
+  });
+  return el;
+}
+
+function buscador() {
+  const el = html`<label class="buscar"><span class="sr-only">Search</span><input type="search" placeholder="Search by name or code, e.g. meat, 1514" autocomplete="off"></label>`;
+  const inp = el.querySelector("input");
+  el.value = "";
+  inp.addEventListener("input", (e) => { e.stopPropagation(); el.value = inp.value; el.dispatchEvent(new Event("input", {bubbles: true})); });
+  return el;
+}
+```
+
+::: {.clasif-controles}
+
+```{ojs}
+//| echo: false
+viewof anio = segmented(ANIOS, ANIOS[ANIOS.length - 1], "Year")
+```
+
+```{ojs}
+//| echo: false
+viewof filtro = chips(C)
+```
+
+```{ojs}
+//| echo: false
+viewof q = buscador()
+```
+
+:::
+
+```{ojs}
+//| echo: false
+norm = (s) => (s ?? "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+vigente = (d) => d.desde <= anio && (d.hasta == null || d.hasta >= anio)
+peso = (tipo, cod) => W.find(w => w.tipo === tipo && w.cod === cod && w.anio === anio)?.s ?? 0
+conPeso = (L, tipo) => L.filter(vigente).map(d => ({...d, s: peso(tipo, d.cod), nuevo: d.desde === anio && anio > ANIOS[0]}))
+Pv = conPeso(P, "p")
+Av = conPeso(A, "a")
+coincide = (d) => filtro.includes(d.cat) && (q === "" || norm(d.cod + " " + d.completo + " " + d.grupo + " " + d.original).includes(norm(q)))
+```
+
+```{ojs}
+//| echo: false
+resumen = {
+  const fila = (L) => C.map(c => {
+    const xs = L.filter(d => d.cat === c.cat);
+    return {...c, n: xs.length, s: xs.reduce((a, d) => a + d.s, 0)};
+  });
+  const rp = fila(Pv), ra = fila(Av);
+  const barra = (r, titulo) => html`<div class="barra-res">
+    <div class="barra-t">${titulo}</div>
+    <div class="barra" role="img" aria-label=${titulo + ": " + r.map(x => x.nombre + " " + fmtPct(x.s)).join(", ")}>
+      ${r.map(x => html`<div class="seg-b c${x.cat}" style=${"flex-grow:" + x.s} title=${x.nombre + ": " + fmtPct(x.s)}></div>`)}
+    </div></div>`;
+  return html`<div class="tarjetas">
+    ${C.map((c, i) => html`<div class="tarjeta c${c.cat}">
+      <div class="t-nombre"><i></i>${c.nombre}</div>
+      <div class="t-cifras">
+        <div><span class="t-n">${rp[i].n}</span><span class="t-l">products</span><span class="t-p">${fmtPct(rp[i].s)} of output</span></div>
+        <div><span class="t-n">${ra[i].n}</span><span class="t-l">activities</span><span class="t-p">${fmtPct(ra[i].s)} of output</span></div>
+      </div>
+      <div class="t-scn">2025 SNA: ${c.scn.toLowerCase()}</div>
+    </div>`)}
+  </div>
+  <div class="barras">${barra(rp, "Output by product category, " + anio)}${barra(ra, "Output by activity category, " + anio)}</div>`;
+}
+```
+
+```{ojs}
+//| echo: false
+function mosaico(L, etiquetaGrupo) {
+  const vis = L.filter(coincide);
+  if (!vis.length) return html`<p class="vacio">No codes match your search and selected categories.</p>`;
+  const max = Math.max(...L.map(d => d.s), 1e-9);
+  const grupos = d3.groups(vis.sort((a, b) => a.og - b.og || a.cod.localeCompare(b.cod, "en", {numeric: true})), d => d.grupo);
+  return html`<div class="mosaico">${grupos.map(([g, xs]) => {
+    const tot = L.filter(d => d.grupo === g);
+    return html`<section class="grupo">
+      <header><h4>${g}</h4><span class="g-n">${xs.length} of ${tot.length} ${etiquetaGrupo}</span>
+        <span class="g-mini">${C.map(c => html`<i class="c${c.cat}" style=${"flex-grow:" + tot.filter(d => d.cat === c.cat).length}></i>`)}</span>
+      </header>
+      <div class="tiles">${xs.map(d => html`<div class="tile c${d.cat}" tabindex="0">
+        <span class="t-cod">${d.cod}${d.nuevo ? html`<b class="nuevo">new</b>` : ""}</span>
+        <span class="t-nom">${d.nombre}</span>
+        <span class="t-peso" style=${"width:" + Math.max(2, 100 * d.s / max) + "%"}></span>
+        <span class="tip"><b>${d.cod}</b> · ${C[d.cat - 1].nombre}<br>${d.completo}<br>
+          <em>${fmtPct(d.s)} of ${anio} output · valid from ${d.desde}${d.hasta ? " to " + d.hasta : ""}${d.serie !== d.cod ? " · series " + d.serie : ""}</em></span>
+      </div>`)}</div>
+    </section>`;
+  })}</div>`;
+}
+
+function tabla(L, etiqueta) {
+  const vis = L.filter(coincide).sort((a, b) => b.s - a.s);
+  const max = Math.max(...L.map(d => d.s), 1e-9);
+  return html`<div class="tabla-scroll"><table class="cou clasif-tabla">
+    <thead><tr><th class="izq">Code</th><th class="izq">${etiqueta}</th><th class="izq">Group</th><th class="izq">Category</th><th>Share of output, ${anio}</th><th>Validity</th></tr></thead>
+    <tbody>${vis.map(d => html`<tr>
+      <td class="izq cod">${d.cod}</td><td class="izq nom">${d.completo}</td><td class="izq">${d.grupo}</td>
+      <td class="izq"><span class="pill p${d.cat}">${C[d.cat - 1].nombre}</span></td>
+      <td class="peso"><span class="mini-barra"><i class="c${d.cat}" style=${"width:" + (100 * d.s / max) + "%"}></i></span>${fmtPct(d.s)}</td>
+      <td>${d.desde}${d.hasta ? "–" + d.hasta : "–"}</td></tr>`)}</tbody></table></div>`;
+}
+```
+
+::: {.panel-tabset}
+
+## Products
+
+```{ojs}
+//| echo: false
+viewof vistaP = segmented(["Mosaic", "Table"], "Mosaic", "Product view")
+```
+
+```{ojs}
+//| echo: false
+vistaP === "Mosaic" ? mosaico(Pv, "products") : tabla(Pv, "Product")
+```
+
+[Each box is a row of the SUT. The bottom bar indicates its weight in year production. Hover over a tile or focus it with the keyboard to see the full English label for the INDEC category.]{.nota}
+
+## Activities
+
+```{ojs}
+//| echo: false
+viewof vistaA = segmented(["Mosaic", "Table"], "Mosaic", "Activity view")
+```
+
+```{ojs}
+//| echo: false
+vistaA === "Mosaic" ? mosaico(Av, "activities") : tabla(Av, "Activity")
+```
+
+[Each box is a column of the SUT (ISIC Rev. 3, 107 activities in each year). One activity in one category can produce products from another: that is why the account classifies both dimensions separately.]{.nota}
+
+## Changes between years
+
+INDEC codes change little, but change. Each code in effect in one year has its color; a blank cell means the code was absent that year. The **series code** connects codes that were merged, allowing comparisons across years.
+
+```{r}
+#| echo: false
+html_salida(tl)
+```
+
+In addition:
+
+- **Unit.** From 2018 to 2022, INDEC publishes in thousands of pesos and in 2023, in millions. The base uses millions of pesos for every year.
+- **Alias.** In the sheet of use, INDEC writes `r paste0("<code>", alias$"Alias INDEC", "</code>", collapse = ", ")` for activities `r paste0("<code>", alias$"Código Clasificación Actividades", "</code>", collapse = ", ")`. The lookup records both codes.
+
+## How lookups work
+
+::: {.pasos-lk}
+::: {.paso-lk}
+[1]{.n}
+**One line per code.** `arg_lookups.xlsx` has one sheet for products and another for activities. Each INDEC code appears only once, with its category.
+:::
+::: {.paso-lk}
+[2]{.n}
+**Validity instead of versions.** Columns `Desde` and `Hasta` say in which years the code is in the box. A new code is added with its `Desde`; one who disappears receives its `Hasta`.
+:::
+::: {.paso-lk}
+[3]{.n}
+**Routine checks.** For each year, the box codes must match the current ones in the lookup, and each row must add the total published by INDEC. If something does not fit, it stops and says which code is missing or leftover.
+:::
+::: {.paso-lk}
+[4]{.n}
+**To reclassify is to edit a cell.** The categories live on the sheet `categorias`. Changing the condition of a product in a row changes it in every year.
+:::
+:::
+
+Downloads: [arg_lookups.xlsx](../data/config/arg_lookups.xlsx) · [arg_config.xlsx](../data/config/arg_config.xlsx) · [01-procesar-cou-argentina.R](../scripts/01-procesar-cou-argentina.R)
+
+The three categories follow the 2025 SNA terminology for thematic accounts (Chapter 38). A thematic account is organized around a key activity with a precise border:
+
+- **Bioeconomy:** within the boundary.
+- **Partial bioeconomy:** partially inside. They are rows and columns with biological and non-biological content that the INDEC SUT does not allow to separate.
+- **Outside the bioeconomy:** outside the boundary.
+
+:::
+
+:::

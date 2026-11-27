@@ -1,0 +1,428 @@
+---
+title: "Bioeconomy in Argentina’s National Accounts"
+subtitle: "Public policy insights from the 2018–2023 supply and use tables"
+author:
+  - name: "Renato Vargas"
+    affiliations:
+      - name: Economist / Data Analyst
+lang: en-US
+abstract: |
+  This paper applies the bioeconomy accounting method developed for Costa Rica and 13 Latin American and Caribbean countries to Argentina’s 2018–2023 supply and use tables, following the 2025 SNA framework for thematic accounts. In 2023, bioeconomy products made up about one sixth of output, 44% of exports, and almost one quarter of net taxes on products. Their share of exports exceeded one half from 2019 through 2022, before the drought. These products generated a large trade surplus concentrated in a few products and faced a higher implicit tax rate than products outside the bioeconomy in every year. The paper reviews these results, their limitations, and their implications for six areas of public policy.
+bibliography: ../../../slides/refs.bib
+csl: ../../../assets/apa.csl
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    css: ../estilos.css
+crossref:
+  fig-title: "Figure"
+  fig-prefix: "Figure"
+  tbl-title: "Table"
+  tbl-prefix: "Table"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+source("scripts/funciones-presentacion.R")
+opts_chunk$set(dev = "ragg_png", dpi = 200, fig.width = 8, fig.height = 4.2)
+r <- readRDS("data/salidas/resultados.rds")
+s <- r$series
+A <- r$anio
+anios <- sort(unique(s$Año))
+periodo <- paste0(min(anios), "–", max(anios))
+sh <- function(k, b = "Bioeconomía", a = A) s$pct[s$Componente == k & s$Bio == b & s$Año == a]
+ta <- function(b, a = A) r$tasas$tasa[r$tasas$Bio == b & r$tasas$Año == a]
+md <- function(k, a = A) r$medidas[[k]][r$medidas$Año == a]
+sp <- function(b, a = A) r$comercio$saldo_pib[r$comercio$Bio == b & r$comercio$Año == a]
+cb <- r$comercio |> filter(Bio == "Bioeconomía")
+inv <- r$medidas$Año[r$medidas$via_ci < r$medidas$apriori_bio]
+y_lista <- function(x) if (length(x) <= 1) as.character(x) else paste(paste(head(x, -1), collapse = ", "), "and", tail(x, 1))
+p <- r$productos |>
+  rename(VBP = Producción, X = Exportaciones, M = Importaciones, CI = `Consumo intermedio`, Imp = `Impuestos menos subvenciones`)
+bio <- p |> filter(Bio == "Bioeconomía")
+top5 <- bio |> arrange(desc(X)) |> slice(1:5)
+conc <- sum(top5$X) / sum(bio$X)
+saldo <- p |> group_by(Bio) |> summarise(s = sum(X) - sum(M), .groups = "drop")
+sal <- function(b) saldo$s[saldo$Bio == b]
+exc <- c("250", "241", "243", "244")
+tasa_sin <- with(filter(bio, !Código %in% exc), sum(Imp) / sum(VBP))
+peso_exc <- with(filter(bio, Código %in% exc), sum(Imp) / sum(bio$Imp))
+abono <- p |> filter(Código == "346")
+abono_m <- abono$M / (abono$VBP + abono$M)
+m <- r$mult
+gr <- m |> group_by(Grupo) |> summarise(va = sum(va), n = n(), .groups = "drop") |> mutate(pv = va / sum(va))
+por_encima <- 1 - gr$pv[gr$Grupo == "4. Mediana o abajo"]
+md_bio <- with(filter(m, `Bioeconomía Actividades` == "Bioeconomía"), weighted.mean(m_demanda, vbp))
+md_nob <- with(filter(m, `Bioeconomía Actividades` == B_FUE), weighted.mean(m_demanda, vbp))
+va_tot <- sum(r$va_ci$va)
+pib <- va_tot + sum(r$basicos$oferta$`Impuestos menos subvenciones`)
+```
+
+# Why measure the bioeconomy
+
+The bioeconomy encompasses the production, use, conservation, and regeneration of biological resources, and the related knowledge, science, technology, and innovation that provide products and services across the economy [@cepal2022]. This definition came out of the Global Bioeconomy Summits [@iacgb2020] and was adopted by Costa Rica in its national strategy [@costarica2020]. Its goal is a more sustainable and inclusive economy.
+
+The definition encompasses agriculture, livestock, fisheries, and forestry, as well as the industries that process biological resources, such as food, beverages, textiles, wood products, and biochemicals. It also includes the services and knowledge on which they depend. Conservation and regeneration are part of the definition. This broad scope helps guide strategy, but it poses a measurement problem. A strategy needs a measure to set objectives, allocate resources, and evaluate results, while the bioeconomy spans several of the categories that national statistical systems usually measure.
+
+National accounts classify industries by their production processes and products by their physical characteristics or functions. Bioeconomy activities therefore appear across agriculture, food manufacturing, chemicals, textiles, trade, and many services. A thematic account, the 2025 SNA term for this type of satellite account, reorganizes information from the central framework around a topic while preserving accounting balances [@sna2025]. This makes the estimates comparable with GDP and other macroeconomic statistics.
+
+This document applies this idea to Argentina. First, it summarizes the method, with the minimum technical detail to interpret the results. Then, it presents what the account shows for the period `r periodo` and, finally, it discusses the public policy decisions that these results help to formulate. The complete method and comparison with other countries in the region are in @vargas2022 and @vargas2023.
+
+# How to build the account
+
+## Supply and use tables
+
+Supply and use tables (SUTs) show how goods and services flow through the economy [@sna2008]. For each product, the supply table records domestic output by industry, imports, and the trade and transport margins and taxes less subsidies that are added at purchasers’ prices. The use table records intermediate consumption, household and government final consumption, gross capital formation, and exports. Total supply equals total use for each product.
+
+Reading down an industry column shows what it produces and what it purchases as inputs. Output less intermediate consumption is gross value added. This includes compensation of employees, gross operating surplus and mixed income, and other taxes less subsidies on production. Adding taxes less subsidies on products to total gross value added gives GDP. The account uses both dimensions of the SUT, products and industries.
+
+## A border in three categories
+
+The first step is to define the scope of the bioeconomy. The 2025 SNA organizes thematic accounts around a *key activity*, a group of industries and products that can span several sections of the international classifications. Its boundaries should be explicit before compiling the account [@sna2025, paras. 38.21 and 38.29]. Following @vargas2022 and @vargas2023, the account assigns products and activities to three categories.
+
+The *bioeconomy* category covers products derived from biological resources and activities whose primary output is those products. The earlier method called them *characteristic* products and activities [@vargas2022]. The *partial bioeconomy* groups products and activities whose biological and nonbiological shares cannot be separated with the published SUTs. Chemicals are an example because a single group can include synthetic, plant-derived, and animal-derived compounds. The 2025 SNA recommends breaking down rows and columns that straddle the boundary to identify their bioeconomy share [@sna2025, para. 38.32]. The available INDEC detail supports a separate partial category, corresponding to the *extended characteristic* category in the earlier method. Products and activities *outside the bioeconomy* correspond to the earlier *non-characteristic* category. The [annex](#anexo) lists the assignments.
+
+The account classifies products and activities separately because one product can be produced by several industries and one industry can produce several products. An industry outside the bioeconomy may produce biological products as secondary output and buy biological inputs. The 2025 SNA explicitly allows a thematic account to include such secondary output [@sna2025, para. 38.24].
+
+## From Table to Database
+
+INDEC publishes the SUTs as matrices with products in rows and activities or final uses in columns. Each nonzero cell becomes one record with the table name, product, activity or use, bioeconomy categories, and value. A pivot table can reconstruct the original totals from those records. Reclassification can then be applied to the records directly.
+
+The account combines INDEC’s SUTs for `r periodo` [@indec2023] in one dataset with values in millions of pesos at current prices. It applies the bioeconomy classification developed by @vargas2023. The processing scripts match rows and columns by code, accounting for changes in INDEC’s nomenclature between years. Each code has a single classification for the years it is in use. The scripts check supply and use balances and the published row totals. With the original classification, the 2018 data match @vargas2023 cell by cell, yielding `r pct(sh("Exportaciones", a = 2018))` of exports and an implicit tax rate of `r pct(ta("Bioeconomía", 2018))`.
+
+With regard to that publication, the classification incorporates a correction. 050 Fishing was listed in section B and as non-bioeconomic. That letter corresponds to fishing in the ISIC Rev. 3, which is the one used by INDEC, but to mining and quarrying in Rev. 4, which is what uses the account. Fishing now goes to section A and bioeconomy, as does the fish it produces. The correction raises the bioeconomic value added of 2018 from 10.9% to `r pct(md("apriori_bio", 2018))` by the activity method, and from 12.3% through `r pct(md("via_ci", 2018))` through the intermediate consumption method.
+
+The basis, classification and all indicators of this document can be explored in the [bioeconomy tool](../../../tool.qmd){target="_blank"}, which also allows to reclassify products and activities and compare the result with the original classification.
+
+## Two Ways to Measure Value Added
+
+The products have an offer and use, but the value added exists only by activity. Measuring how much the bioeconomy contributes to GDP requires, therefore, deciding what part of the value added of each activity corresponds to it. The traditional calculation solves the question in advance: it classifies the activities and adds the value addeds of those that are bioeconomic. It is a simple and transparent measure, but it treats the bioeconomic condition as a fixed attribute of every activity, when in practice each one combines inputs of biological and non-biological origin. A restaurant, for example, is not a bioeconomic activity, but much of what it buys is food.
+
+Therefore @vargas2023 propose a second measure, which assigns to each section of activity a part of its value added in proportion to the weight of the bioeconomic inputs in their intermediate consumption. This measure recognizes that the bioeconomy is present, in different degrees, in almost the whole economy. Neither is the correct one: the first answer answers the question of how much bioeconomic activities generate, and the second, how much of the total value added is supported by biological inputs. The distance between the two is in itself informative.
+
+## Input use multipliers
+
+The value added describes what each activity generates, but not the relationships between them. To capture these chains, the account estimates how many inputs of bioeconomy and partial bioeconomy require each activity, directly and indirectly, for each weight that it delivers to the final demand. The direct requirement is what the activity buys from its suppliers; the indirect, what those suppliers buy in turn, and so on throughout the chain. The calculation is made with the reverse matrix of Leontief derived from the same SUT, under the assumption of industry technology, according to which each activity uses the same mixture of inputs for all products it manufactures.
+
+As the distribution of these multipliers is very asymmetrical, the activities are grouped according to their distance to the median measured in median absolute deviations (MAD), a criterion that, unlike the mean and standard deviation, is not allowed to drag by a few extreme values. Dependence is *very high* when the multiplier exceeds the median by more than three MAD, *high* when it exceeds it by more then two and *over the median* when higher by more of one.
+
+These multipliers have limits that should be explained. INDEC SUTs are at purchasers’ prices and do not separate domestic inputs from imported ones, so levels are overestimated: part of what appears as internal chaining is actually import demand. That is why multipliers serve to sort activities according to their relative dependence on biological inputs, but not to predict the impact of a change in demand, which would require a domestic input–output matrix at basic prices.
+
+# Results for Argentina
+
+## The overview
+
+In `r A`, bioeconomic products accounted for `r pct(sh("Producción"))` of production, `r pct(sh("Consumo intermedio"))` of intermediate consumption, `r pct(sh("Consumo final"))` of final consumption and `r pct(sh("Exportaciones"))` of exports (@fig-participacion). Their share is much lower in imports (`r pct(sh("Importaciones"))`), and in gross capital formation (`r pct(sh("Formación bruta de capital"))`). The profile is that of an economy that produces and exports goods of biological origin much higher than that that which imports or uses them to invest.
+
+The comparison with the thirteen countries studied in @vargas2023 confirms this feature. Where Argentina departs most from the regional average is in exports, with `r pct(sh("Exportaciones"))` versus 28.6%. In product taxes it was well above the region average (24.5%) until 2021, when it reached `r pct(sh("Impuestos menos subvenciones", a = 2021))`, and in `r A` it remained at `r pct(sh("Impuestos menos subvenciones"))`.
+
+```{r}
+#| label: fig-participacion
+#| fig-cap: !expr paste0("Argentina’s shares of the main aggregates by product category, ", A)
+g_participacion(r$series, base = 12)
+```
+
+These shares were not stable over the period (@fig-series). The share of exports rose from `r pct(sh("Exportaciones", a = 2018))` in 2018 to `r pct(sh("Exportaciones", a = 2021))` in 2021 and fell to `r pct(sh("Exportaciones"))` in `r A`, the year of drought. The production track followed a similar, albeit smoother, path. As the figures are at current prices, these movements combine changes in the quantities produced with changes in relative prices, and the account does not allow them to be separated.
+
+```{r}
+#| label: fig-series
+#| fig-cap: !expr paste0("Argentina’s shares of the main aggregates by product category, ", periodo)
+#| fig-height: 5.6
+g_series(r$series, base = 11)
+```
+
+The @tbl-oferta and @tbl-utilizacion present the complete tables with the bioeconomic classification. Their value is at the crossings that allow double classification: they show, for example, how many bioeconomic products produce activities outside the bioeconomy and how much bioeconomic inputs they buy.
+
+::: {#tbl-oferta .column-page}
+::: tabla-scroll
+```{r}
+cuadro_bio_html(r$bio$oferta)
+```
+:::
+
+Argentina: bioeconomic supply, `r A` (billions of pesos at current prices)
+:::
+
+::: {#tbl-utilizacion .column-page}
+::: tabla-scroll
+```{r}
+cuadro_bio_html(r$bio$utilizacion, va = r$bio$va)
+```
+:::
+
+Argentina: bioeconomic use `r A` (billions of pesos at current prices)
+:::
+
+## Value added
+
+By the method of activities, bioeconomic activities generated `r pct(md("apriori_bio"))` of the gross value added of `r num(va_tot)` billion pesos in `r A`, and those of partial bioeconomy, another `r pct(md("apriori_ext"))`. By the intermediate consumption method, the contribution of the bioeconomy is `r pct(md("via_ci"))`;
+
+The second measure usually exceeds the first measure, because it collects the biological content of activities that are not classified as bioeconomic. This is the case in `r length(anios) - length(inv)` of the `r length(anios)` years of the period; the ratio is invested in `r y_lista(inv)` (@fig-medidas). One possible explanation is that in those years agricultural prices increased the value added of primary production more than changed the composition of inputs from the rest of the economy, although a SUT at current prices does not allow to verify it. The year `r A` illustrates the reverse mechanism: the method of activities dropped to `r pct(md("apriori_bio"))` since `r pct(md("apriori_bio", A - 1))` the previous year, while that of intermediate consumption remained in `r pct(md("via_ci"))`. Drought hit primary production, but much less altered the mixture of inputs of other activities.
+
+```{r}
+#| label: fig-medidas
+#| fig-cap: !expr paste0("Argentina’s bioeconomy value added by method, ", periodo)
+g_medidas(r$medidas, base = 12, tam = 3.2)
+```
+
+## External trade: surplus and concentration
+
+Foreign trade is the area where Argentina’s bioeconomy has the most weight. In `r A`, bioeconomic products generated a trade balance of `r num(sal("Bioeconomía"))` billion pesos, equivalent to `r pct(sp("Bioeconomía"))` GDP. On the other hand, products of partial bioeconomy registered a deficit of `r num(abs(sal(B_PAR)))` billions and products outside the bioeconomy, one of `r num(abs(sal(B_FUE)))`. In other words, the bioeconomic surplus finances much of the net imports of the rest of the economy.
+
+Five product groups account for `r pct(conc)` of bioeconomy exports (@tbl-exportaciones). Cereals, oilcake, vegetable oils, meat, and oilseeds dominate throughout the period (@fig-export). The size of the surplus varies considerably. It reached `r pct(max(cb$saldo_pib))` of GDP in `r cb$Año[which.max(cb$saldo_pib)]` and fell to `r pct(sp("Bioeconomía"))` in `r A` (@fig-saldo). Harvests, international prices, and the exchange rate all contribute to those changes.
+
+```{r}
+#| label: fig-saldo
+#| fig-cap: !expr paste0("Argentina’s trade balance by product category as a share of GDP, ", periodo)
+g_saldo(r$comercio, base = 12, tam = 3.2)
+```
+
+```{r}
+#| label: fig-export
+#| fig-cap: !expr paste0("Composition of Argentina’s bioeconomy exports, ", periodo)
+g_export_comp(r$export_bio, base = 12, tam = 3.2)
+```
+
+::: {#tbl-exportaciones}
+```{r}
+bio |>
+  arrange(desc(X)) |>
+  slice(1:8) |>
+  transmute(
+    Producto = unname(english$products[Código]),
+    Exportaciones = num(X),
+    `Share of bioeconomy exports` = pct(X / sum(bio$X)),
+    Producción = num(VBP),
+    `Implicit tax rate` = pct(Imp / VBP)
+  ) |>
+  tabla_simple("cou")
+```
+
+Argentina: main bioeconomic exports, `r A` (billions of pesos at current prices)
+:::
+
+## Taxes on products
+
+In the SNA, taxes on products are those paid per unit of good or service produced or marketed: non-deductible VAT, domestic excise duties and import and export duties, among others. Subsidies for products are subtracted. Divide that net revenue between the value of production of a group of products gives its *implicit tax rate*, a summary measure of the burden they bear.
+
+The implicit rate on bioeconomic products was `r pct(ta("Bioeconomía"))` in `r A`, compared to `r pct(ta(B_FUE))` in products outside the bioeconomy, and was higher in all years of the period (@fig-tasas). @vargas2023 They had already pointed out that Argentina had the highest rate of the thirteen countries studied. It should be specified what this figure means. It is not the result of a tax policy towards the bioeconomy, which does not exist as such, but the net sum of instruments created for different purposes and at different times.
+
+Disaggregating it helps interpret it. Tobacco, alcoholic beverages, beer and non-alcoholic beverages contribute `r pct(peso_exc)` of what is collected on bioeconomic products, and their taxes are mainly in line with public health objectives. Without them, the rate drops to `r pct(tasa_sin)`, which remains higher than that of the rest of the economy. Part of the remaining difference is concentrated in products with strong export orientation, such as oils and oilcake, suggesting that there are export duties. The SUT, however, records net taxes without distinguishing instruments, and that hypothesis can only be verified with tax data.
+
+```{r}
+#| label: fig-tasas
+#| fig-cap: !expr paste0("Argentina’s implicit tax rate on products, ", periodo)
+g_tasas(r$tasas, base = 12)
+```
+
+## Value-chain linkages
+
+The multipliers show that dependence on bioeconomic inputs is not limited to the primary sector. `r gr$n[1]` highly dependent activities include the meat industry, animal feed, dairy, leather, oils and restaurants, i.e. much of agro-industry and some services. Overall, activities that exceed the median by more than one MAD generate `r pct(por_encima)` of the value added (@tbl-mult).
+
+The demand multiplier, which measures the total production required throughout the economy for each peso of final demand of an activity, is on average higher in bioeconomic activities (`r num(md_bio, 2)`) than in activities outside the bioeconomy (`r num(md_nob, 2)`). The result coincides in direction with that obtained for Costa Rica [@vargas2022], although, as explained, the levels are overestimated because the tables do not separate the imported inputs.
+
+::: {#tbl-mult}
+```{r}
+m |>
+  arrange(desc(m_total)) |>
+  slice(1:12) |>
+  transmute(
+    Actividad = unname(english$activities[Código]),
+    Section = Seccion,
+    Multiplier = num(m_total, 2),
+    `Value added (billions of pesos)` = num(va)
+  ) |>
+  tabla_simple("cou")
+```
+
+Argentina: activities with greater direct and indirect use of inputs of bioeconomy and partial bioeconomy, `r A` (weights per peso of final demand)
+:::
+
+## Key inputs
+
+Unlike the bioeconomy, the partial bioeconomy has a negative trade balance: its imports exceed its exports, and some of its products depend largely on the outside. The most relevant case for primary production is that of fertilizers and pesticides, whose imports amount to `r pct(abono_m)` of the supply at basic prices. The figure should be read carefully, because that row of the SUT groups products of different origin. Still, it points out an important exposure for the agricultural sector, which is at the same time the core of the bioeconomy and a large buyer of biological inputs: `r pct(r$va_ci$pct_bio[r$va_ci$Seccion == "A"])` of its intermediate consumption are bioeconomic products.
+
+# Public policy implications
+
+An account describes an economic structure; it does not say what to do with it. Policy decisions depend in addition to the objectives that are set, on current regulations and on sectoral evidence that exceeds any macroeconomic picture. What the account can do is to make the questions more precise, to indicate where the risks are concentrated and to offer a way to track the effects of policies over time. This section covers six areas in which the above results have direct implications.
+
+A useful framework for their management are the ten high-level principles on bioeconomy agreed by the G20 in 2024, under the presidency of Brazil [@g20gib2024]. They are volunteers and range from hunger eradication and inclusion to climate, biodiversity and international cooperation. Three of them relate directly to an account like this. The seventh calls for bioeconomy to be supported by robust and coherent policy frameworks that promote trade, decent employment and local value creation. The eighth calls for transparent, comparable and measurable criteria and methodologies to assess its sustainability along value chains. The fifth calls for the promotion of sustainable patterns and efficient and circular use of biological resources.
+
+The OECD adds a warning that goes through all areas: the bioeconomy is "not inherently sustainable" [@oecd2019]. Its expansion can compete with food production for land and biomass, or pressure on soils and water, if it is not accompanied by incentives for sustainable practices. A larger bioeconomy alone is not a policy objective.
+
+The classification assumptions behind each of the following fields can be tested in the [bioeconomy tool](../../../tool.qmd){target="_blank"}, which recalculates the shares, the implicit rate, the value added and multipliers when a product or activity is reclassified.
+
+## Tax coherence
+
+The bioeconomy contributes `r pct(sh("Impuestos menos subvenciones"))` of net taxes on products, after having reached `r pct(sh("Impuestos menos subvenciones", a = 2021))` in 2021, with an implicit rate of `r pct(ta("Bioeconomía"))` compared to `r pct(ta(B_FUE))` in the rest of the economy. @vargas2023 They conclude that it is necessary to delve into this issue to design incentives that balance the development of the bioeconomy with the objectives of public finances.
+
+The starting point is to recognize that the current burden does not respond to a design. On bioeconomic products, instruments come together for different purposes: general collection, stabilization of domestic food prices through export duties and public health in the case of tobacco and beverages. Each can be justified separately, and yet its sum can discourage activities that other policies seek to promote. That is precisely the lack of coherence that principle 7 of the G20 asks to avoid. The policy question, then, is not whether the rate is high or low in abstract, but whether the combined burden that each chain supports is consistent with the objectives that the country sets itself for it.
+
+Testing the effects of a tax change requires separating export duties, VAT, domestic excise taxes, and subsidies. The SNA includes export duties in taxes on products, so they enter the implicit rate. In 2026, Argentina set a phased timetable for soybean export duties at 24% in 2026, 21% toward the end of 2027, and 15% from late 2028 [@retenciones2026]. If export duties explain part of the high rate on oilseed products, the implicit rate on oils and oilcake should fall in those years, lowering the rate for the bioeconomy as a whole. Tracking it over time would help test the hypothesis and assess how much of the revenue change is offset by higher output.
+
+## Diversification and circularity
+
+A surplus concentrated in five products provides Argentina with foreign exchange and exposes it to changes in commodity prices and weather. The 2023 drought illustrated that risk when the bioeconomy surplus fell to `r pct(sp("Bioeconomía", 2023))` of GDP. A bioeconomy strategy could reduce this exposure by supporting value chains with a smaller export base, helping producers meet buyers’ standards and traceability requirements, and finding uses for agro-industrial waste.
+
+According to the OECD, the most widely used for promoting bio-based products are labels, standards and certifications, and green public purchases [@oecd2019]. ECLAC's regional vision emphasizes, for its part, that strategies must be based on the structural conditions of each country and not on the replica of external models [@rodriguez2019], in line with G20 principle 10. In the case of Argentina, these conditions include a large and competitive agro-industrial base, which is the natural starting point for diversifying towards higher-processing products.
+
+The circular economy enters this agenda through principle 5 of the G20: to recover agricultural, agro-industrial and forestry waste rather than discard it. Here the account finds a limit, because the SUT records monetary transactions and not the physical flows of biomass that are not sold. A residual biomass account, compatible with the SNA and with the System of Environmental-Economic Accounting (SEEA), would be its natural complement. It should also be remembered that processing more biomass in the country requires energy, logistics and scale, so that the convenience of each chain requires its own evaluation.
+
+## Inputs and bioinputs
+
+The dependence on imported fertilizers and pesticides, which represent `r pct(abono_m)` of supply at basic prices, raises a different policy issue: to replace some of these inputs with bioinputs, i.e. by products of biological origin such as inoculators, biofertilizers or biological pest control agents; such a substitution would reduce external exposure and potentially the environmental impact of agricultural production.
+
+Argentina has an institutional track record in this area. In 2020, the Ministry of Agriculture approved an action plan for the sector of bioinputs for agricultural use. In 2021 it created the Program of Argentine Agropecuario Bioinsumes (PROBIAAR) [@probiaar2021]. In 2023, SENASA approved a specific procedure for registering them in the National Registers of Plant Therapeutics [@senasa2023], and in 2026 the country adopted the common definition of bioinputs agreed in Mercosur. It is an agenda that relates to principles 5 and 6 of the G20, on the circular use of biological resources and the scientific evaluation of new technologies.
+
+The account could be used to follow that process: if the adoption progresses, it should be reflected in the composition of the fertilizer and pesticide row and in the weight of its imports. But an important measuring limit appears here. The SUT groups synthesis pesticides and biological pesticides into a single row, classified as partial bioeconomy, so that a substitution of one by another does not change the classification or, necessarily, the value of the row. As long as that row is not disaggregated, the success or failure of a bioinput policy will be invisible in the national accounts. To this is added a condition that no table can verify: substitution is only desirable if it retains the yields, and that evidence has to come from field trials.
+
+## Value-chain linkages
+
+The activities with very high dependence on bioeconomic inputs are those in which a change in the supply of these inputs, or in their final demand, is transmitted more strongly along the chain, which is why they are natural candidates for supplier development programmes, for public food purchases or for instruments with a regional focus, which seek to translate greater activity in one link into more local production in the others.
+
+A high multiplier, however, is not in itself a priority criterion. It indicates how much an activity carries, but not whether it does so efficiently or sustainably. Prior to prioritizing sectors with this criterion, it would be necessary to know the employment and emissions associated with each activity, in line with principles 1 and 3 of the G20 on sustainable development and climate change, and to have multipliers that separate national inputs from those imported.
+
+## Investment and innovation
+
+Only `r pct(sh("Formación bruta de capital"))` of the gross capital formation corresponds to bioeconomic products. The figure should not be read as an indicator of how much the bioeconomy invests. In the SUTs, the investment is classified by the type of capital acquired, such as machinery, construction or equipment, and not by the activity that acquires it. A tractor purchased by an agricultural producer or a bioreactor purchased by a biotechnology company counts as goods outside the bioeconomy. To know the investment of the bio economic activities would need an investment matrix by activity.
+
+The problem is greater in the case of innovation. According to @vargas2023, much of the innovation in bioeconomy is materialized in intellectual property products, such as research and development, software or plant varieties, a type of asset that companies in the region register with difficulty. Principle 6 of the G20 also calls for the benefits and risks of new technologies to be evaluated scientifically. Both presuppose a measurement that does not exist today, and better measure that investment is a requirement to finance it well.
+
+## A permanent information system
+
+The above areas share one condition: they all need to follow the bioeconomy over time with a stable and accepted measure. The OECD notes that the lack of a consensus definition makes it difficult to set objectives and evaluate policies, and recommends agreeing on a definition that would also allow comparison of countries [@oecd2019]. Principle 8 of the G20 points in the same direction when it calls for transparent and comparable methodologies. Argentina is in a good position to do so: INDEC publishes the SUTs needed to update this account each year, and 2025 SNA offers an internationally recognized framework in thematic accounts [@sna2025];
+
+Turning the account into a permanent information system means moving forward on three fronts. The first is the classification, which should be agreed with the sectors involved and published with its validity per year, as does the correlation table accompanying this document, so that any change is documented. The second is the expansion of the data: progressively incorporating employment, estimates at constant prices, a matrix of domestic input–output and physical and environmental accounts, including that of residual biomass, in line with the complementary indicators recommended by the 2025 SNA. The third is the opening: a classification is always a questionable technical decision, and its legitimacy depends on whether anyone can examine it, question it and see what happens with the results if it is modified. The tool accompanying this paper is a small example of that transparency.
+
+## Questions for discussion
+
+1. With the tool, remove fertilizers and pesticides from the partial bioeconomy. What indicator changes the most? Would your reading of bioinput policy change?
+2. If soy export duties fall to 15%, what do you expect to happen to the implicit rate of bioeconomy? And with your share of taxes?
+3. What principle of the G20 is worst covered by the information available in Argentina? What data would be needed?
+4. The OECD warns that the bioeconomy is not inherently sustainable. What indicator would you add to this account to find out if it is?
+
+# Limitations
+
+The results of this document should be read with several limitations in mind. The first is that they are at current prices, in a period that included high inflation, strong changes in the exchange rate, pandemic and drought of 2023. The shares therefore mix changes in volumes with changes in relative prices, and a part of the variations between years can be due only to the latter.
+
+The second is that the account does not include employment or environmental indicators. It measures the size of the bioeconomy and its relations with the rest of the economy, but not if it is sustainable, and, as the OECD warns, a large bioeconomy is not necessarily a sustainable bioeconomy.
+
+The third concerns classification, which is a technical decision and, as such, questionable, especially in chemicals, pharmaceuticals, textiles and plastics. Each SUT product groups goods with and without biological basis, and the account assigns each whole group to a single category. Partial bioeconomy categories mitigate the problem, but they do not solve it.
+
+The fourth relates to multipliers, which measure the total use of domestic and imported inputs at purchasers’ prices and under the industry technology assumption. MAD-based thresholds are a management criterion and not an impact measure. The fifth, finally, is that investment is measured by type of capital asset, so that the activity it invests is outside the measure.
+
+The figures are produced on the basis of official data and do not constitute official INDEC statistics.
+
+# Glossary
+
+**SUT.** Supply and use tables.
+
+**MAD.** Median absolute deviation, the median of the absolute distances from each value to the median.
+
+**Demand multiplier.** Total, direct and indirect production, which requires a final demand weight of an activity.
+
+**Implicit tax rate.** Taxes minus subsidies on a group of products, divided into the gross output of those products.
+
+**Gross value added.** Output less intermediate consumption.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+# Annex: Classification of products and activities {.unnumbered #anexo}
+
+```{r}
+#| include: false
+scn_a <- readRDS("data/bd/arg_scn.rds") |> filter(Año == A)
+
+an_prod <- scn_a |>
+  filter(`Tipo fila` == "Producto") |>
+  distinct(
+    Código = `Código Nomenclatura Local de Productos`,
+    Nombre = unname(english$products[`Código Nomenclatura Local de Productos`]),
+    Grupo = `CPC Grupos`,
+    Bio = `Bioeconomía Productos`
+  )
+
+an_act <- scn_a |>
+  filter(Cuadro == "Valor Agregado") |>
+  distinct(
+    Código = `Código Clasificación Actividades`,
+    Nombre = unname(english$activities[`Código Clasificación Actividades`]),
+    Grupo = `CIIU Compacto Descripción`,
+    Bio = `Bioeconomía Actividades`
+  )
+
+n_cat <- function(d, b) sum(d$Bio == b)
+
+lista_anexo <- function(d, b, grupo) {
+  d |>
+    filter(Bio == b) |>
+    select(Código, Nombre, Grupo) |>
+    rename(!!grupo := Grupo) |>
+    tabla_simple("cou anexo", izq = 3)
+}
+```
+
+This annex lists the categories for each product and activity in the `r A` supply and use tables. The English labels describe the INDEC categories. The [lookup workbook](../../../data/config/arg_lookups.xlsx) includes the original Spanish labels and codes from previous years. The [flat dataset](../../../data/bd/ARG_SCN_BD_2023.xlsx) can be filtered by code and category.
+
+Each product or activity receives a single condition, even if its name groups goods with and without biological basis. Therefore, it is advisable to review these lists when interpreting the results, in particular those of chemicals, pharmaceuticals, textiles and plastics.
+
+## Products {.unnumbered}
+
+They are `r nrow(an_prod)` products: `r n_cat(an_prod, "Bioeconomía")` bioeconomic, `r n_cat(an_prod, B_PAR)` partial bioeconomy and `r n_cat(an_prod, B_FUE)` outside the bioeconomy.
+
+::: {.panel-tabset}
+
+### Bioeconomy
+
+```{r}
+lista_anexo(an_prod, "Bioeconomía", "Product group")
+```
+
+### Partial bioeconomy
+
+```{r}
+lista_anexo(an_prod, B_PAR, "Product group")
+```
+
+### Outside the bioeconomy
+
+```{r}
+lista_anexo(an_prod, B_FUE, "Product group")
+```
+
+:::
+
+## Activities {.unnumbered}
+
+They are `r nrow(an_act)` activities: `r n_cat(an_act, "Bioeconomía")` bioeconomic, `r n_cat(an_act, B_PAR)` partial bioeconomy and `r n_cat(an_act, B_FUE)` outside the bioeconomy.
+
+::: {.panel-tabset}
+
+### Bioeconomy
+
+```{r}
+lista_anexo(an_act, "Bioeconomía", "Compact ISIC group")
+```
+
+### Partial bioeconomy
+
+```{r}
+lista_anexo(an_act, B_PAR, "Compact ISIC group")
+```
+
+### Outside the bioeconomy
+
+```{r}
+lista_anexo(an_act, B_FUE, "Compact ISIC group")
+```
+
+:::
